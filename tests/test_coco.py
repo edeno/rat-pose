@@ -1,0 +1,210 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from rat_pose.coco import body_lengths, estimate_body_length, make_box, to_coco
+from rat_pose.keypoints import KEYPOINTS, SWAP_PAIRS
+
+GREEN, TAIL, NOSE = (KEYPOINTS.index(k) for k in ("greenLED", "tailBase", "nose"))
+
+
+def tables(points):
+    images = pd.DataFrame(
+        {
+            "image_id": ["i"],
+            "path": ["i.png"],
+            "width": [800],
+            "height": [600],
+            "animal": ["r1"],
+            "environment": ["maze"],
+        }
+    )
+    columns = ["image_id", "keypoint", "x", "y", "state"]
+    return images, pd.DataFrame([("i", *p) for p in points], columns=columns)
+
+
+PLACED = [
+    ("greenLED", 350.0, 300.0, "placed"),
+    ("redLED", 360.0, 300.0, "placed"),
+    ("tailBase", 455.0, 300.0, "placed"),
+]
+
+
+def test_coco_flags():
+    hidden = ("nose", np.nan, np.nan, "hidden")
+    images, points = tables([*PLACED, hidden])
+    coco = to_coco(images, points, {("r1", "maze", 800, 600): 100.0})
+    flat = np.reshape(coco["annotations"][0]["keypoints"], (-1, 3))
+    assert flat[GREEN].tolist() == [350, 300, 2]
+    assert flat[NOSE].tolist() == [0, 0, 0]
+    unlabelled = np.delete(flat, [GREEN, KEYPOINTS.index("redLED"), TAIL, NOSE], axis=0)
+    assert (unlabelled == -1).all()
+    assert coco["categories"][0]["keypoints"] == list(KEYPOINTS)
+
+
+def test_coco_boxes_and_coordinates():
+    images, points = tables(PLACED)
+    # the second length belongs to another image size and must not be used
+    lengths = {("r1", "maze", 800, 600): 100.0, ("r1", "maze", 600, 800): 10.0}
+    whole = to_coco(images, points, lengths)["annotations"][0]
+    assert whole["bbox"] == [315, 265, 175, 70]
+    flat = np.reshape(whole["keypoints"], (-1, 3))
+    for name, x, y, _ in PLACED:
+        assert flat[KEYPOINTS.index(name)].tolist() == [x, y, 2]
+    head = to_coco(images, points[:2], lengths)["annotations"][0]
+    assert head["bbox"] == [245, 190, 220, 220]
+
+
+def test_box_with_room_for_the_tail_ignores_tail_labels():
+    """The box must not depend on whether somebody labelled the tail."""
+    lengths = {("r1", "maze", 800, 600): 100.0}
+    tail = ("tailTip", 520.0, 320.0, "placed")
+    boxes = {}
+    for room in (False, True):
+        for name, points in {"without": PLACED, "with": [*PLACED, tail]}.items():
+            coco = to_coco(*tables(points), lengths, tail_room=room)
+            boxes[room, name] = coco["annotations"][0]["bbox"]
+    assert boxes[False, "with"] != boxes[False, "without"]
+    assert boxes[True, "with"] == boxes[True, "without"] == [260, 210, 285, 180]
+    # with no other point on the body, the tail cannot say where the body is
+    head_and_tail = tables([*PLACED[:2], tail])
+    annotation = to_coco(*head_and_tail, lengths, tail_room=True)["annotations"][0]
+    assert annotation["box_source"] == "head_only"
+
+
+def test_body_length_is_led_midpoint_to_tail_base():
+    images, points = tables(PLACED)
+    assert body_lengths(images, points) == {("r1", "maze", 800, 600): 100.0}
+
+
+def test_body_length_is_the_stretched_out_length():
+    """Curled-up frames must not shrink the rat."""
+    image, points = tables(PLACED)
+    images, labels = [], []
+    for i, shrink in enumerate([1.0] * 4 + [0.4] * 6):
+        images.append(image.assign(image_id=str(i)))
+        labels.append(points.assign(image_id=str(i), x=355 + (points.x - 355) * shrink))
+    lengths = body_lengths(pd.concat(images), pd.concat(labels))
+    assert lengths["r1", "maze", 800, 600] == pytest.approx(100)
+
+
+def test_body_length_is_kept_apart_for_each_zoom():
+    """A rat filmed close up and far away has two lengths, not their average."""
+    near, points = tables(PLACED)
+    far = near.assign(image_id="j", width=400, height=300)
+    half = points.assign(image_id="j", x=points.x / 2, y=points.y / 2)
+    images = pd.concat([near, far], ignore_index=True)
+    lengths = body_lengths(images, pd.concat([points, half], ignore_index=True))
+    assert lengths == {("r1", "maze", 800, 600): 100, ("r1", "maze", 400, 300): 50}
+
+
+def test_estimated_body_length_prefers_the_closest_match():
+    lengths = {
+        ("r1", "maze", 800, 600): 100.0,
+        ("r2", "maze", 800, 600): 110.0,
+        ("r2", "maze", 400, 300): 50.0,
+    }
+    size = (800, 600)
+    assert estimate_body_length(lengths, "r1", "maze", size) == 100
+    assert estimate_body_length(lengths, "r9", "maze", size) == 105  # same camera
+    assert estimate_body_length(lengths, "r9", "maze", (999, 9)) == 100  # same rig
+    assert estimate_body_length(lengths, "r9", None, (1000, 10)) == 130  # typical
+    assert estimate_body_length(lengths, "toby", "hexmaze", size) == 135  # by eye
+
+
+def test_boxes():
+    size = (800, 600)
+    xy = np.array([[350, 300], [455, 300]])
+    assert make_box(xy, size, 100, head_only=False) == [315, 265, 175, 70]
+    # only the head is labelled: a square big enough for a rat facing any way
+    assert make_box(xy[:1], size, 100, head_only=True) == [240, 190, 220, 220]
+    # more room grows both kinds by the same amount on each side
+    assert make_box(xy, size, 100, head_only=False, margin=0.5) == [300, 250, 205, 100]
+    roomy_head = make_box(xy[:1], size, 100, head_only=True, margin=0.5)
+    assert roomy_head == [225, 175, 250, 250]
+    # clipped at the image edge
+    assert make_box(np.array([[10, 10]]), size, 100, head_only=True) == [0, 0, 120, 120]
+
+
+@pytest.fixture
+def dlc_dataset():
+    """Build DeepLabCut's own crop-based training dataset from our COCO export."""
+    pytest.importorskip("deeplabcut")
+    from deeplabcut.pose_estimation_pytorch.data.dataset import (
+        PoseDataset,
+        PoseDatasetParameters,
+    )
+    from deeplabcut.pose_estimation_pytorch.data.transforms import build_transforms
+    from deeplabcut.pose_estimation_pytorch.task import Task
+
+    def build(tmp_path, points, augmentation):
+        from PIL import Image
+
+        images, points = tables(points)
+        path = tmp_path / "i.png"
+        Image.new("RGB", (800, 600)).save(path)
+        coco = to_coco(images.assign(path=str(path)), points, {("r1", "maze"): 100.0})
+        for a in coco["annotations"]:
+            a["keypoints"] = np.array(a["keypoints"], float)
+            a["bbox"] = np.array(a["bbox"], float)
+            a["individual"] = "individual0"
+        return PoseDataset(
+            images=coco["images"],
+            annotations=coco["annotations"],
+            parameters=PoseDatasetParameters(
+                bodyparts=list(KEYPOINTS),
+                unique_bpts=[],
+                individuals=["individual0"],
+                top_down_crop_size=(256, 256),
+                top_down_crop_margin=0,
+            ),
+            transform=build_transforms({**augmentation, "normalize_images": True}),
+            mode="train",
+            task=Task.TOP_DOWN,
+        )
+
+    return build
+
+
+@pytest.mark.slow
+def test_training_target(tmp_path, dlc_dataset):
+    import torch
+    from deeplabcut.pose_estimation_pytorch.models.target_generators import (
+        heatmap_targets,
+    )
+
+    dataset = dlc_dataset(tmp_path, [*PLACED, ("nose", np.nan, np.nan, "hidden")], {})
+    keypoints = np.asarray(dataset[0]["annotations"]["keypoints"])
+    generator = heatmap_targets.HeatmapGaussianGenerator(
+        num_heatmaps=len(KEYPOINTS),
+        pos_dist_thresh=17,
+        heatmap_mode="KEYPOINT",
+        gradient_masking=False,
+        generate_locref=False,
+        locref_std=7.2801,
+    )
+    output = {"heatmap": torch.zeros(1, len(KEYPOINTS), 64, 64)}
+    labels = {"keypoints": torch.tensor(keypoints[None]).float()}
+    heatmap = generator(4, output, labels)["heatmap"]
+    peak = heatmap["target"][0].amax(dim=(1, 2))
+    weight = heatmap["weights"][0].amin(dim=(1, 2))
+    assert peak[GREEN] > 0.9 and weight[GREEN] == 1
+    assert peak[NOSE] == 0 and weight[NOSE] == 1
+    ear = KEYPOINTS.index("earL")
+    assert peak[ear] == 0 and weight[ear] == 0
+
+
+@pytest.mark.slow
+def test_left_right_flip(tmp_path, dlc_dataset):
+    sided = [(k, 350.0 + 5 * i, 300.0, "placed") for i, k in enumerate(KEYPOINTS)]
+    flip = {"hflip": {"p": 1.0, "symmetries": [list(p) for p in SWAP_PAIRS]}}
+    plain = np.asarray(dlc_dataset(tmp_path, sided, {})[0]["annotations"]["keypoints"])
+    flipped = np.asarray(
+        dlc_dataset(tmp_path, sided, flip)[0]["annotations"]["keypoints"]
+    )
+    order = np.arange(len(KEYPOINTS))
+    for a, b in SWAP_PAIRS:
+        order[[a, b]] = b, a
+    spacing = np.diff(plain[0, order, 0])
+    # cropping rounds the box to whole pixels, so the scale may differ slightly
+    np.testing.assert_allclose(np.diff(flipped[0, :, 0]), -spacing, rtol=0.01)

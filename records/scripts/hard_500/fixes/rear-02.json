@@ -1,0 +1,276 @@
+{
+ "recrop": {
+  "07": [
+   650,
+   560,
+   0.3
+  ],
+  "33": [
+   500,
+   250,
+   1.6
+  ]
+ },
+ "left_out": [],
+ "points": {
+  "01": {
+   "tailMid": [
+    273,
+    415
+   ],
+   "tailTip": [
+    207,
+    413
+   ]
+  },
+  "02": {
+   "hindJointL": [
+    404,
+    627
+   ],
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "03": {
+   "redLED_L": "drop",
+   "redLED_R": "drop",
+   "redLED": null,
+   "earL": "drop",
+   "tailBase": [
+    430,
+    293
+   ],
+   "tailMid": [
+    530,
+    297
+   ],
+   "tailTip": [
+    615,
+    365
+   ]
+  },
+  "05": {
+   "tailMid": [
+    365,
+    302
+   ]
+  },
+  "06": {
+   "redLED": null
+  },
+  "07": {
+   "greenLED": null,
+   "redLED": null,
+   "tailBase": [
+    495,
+    420
+   ],
+   "tailMid": [
+    512,
+    330
+   ],
+   "tailTip": [
+    500,
+    245
+   ]
+  },
+  "08": {
+   "tailMid": [
+    525,
+    335
+   ]
+  },
+  "09": {
+   "nose": "drop"
+  },
+  "11": {
+   "tailMid": [
+    385,
+    280
+   ]
+  },
+  "12": {
+   "tailBase": "drop"
+  },
+  "14": {
+   "greenLED": null,
+   "tailMid": [
+    478,
+    455
+   ]
+  },
+  "15": {
+   "tailMid": [
+    474,
+    652
+   ],
+   "hindJointL": [
+    435,
+    478
+   ]
+  },
+  "16": {
+   "nose": "drop",
+   "tailMid": [
+    447,
+    465
+   ],
+   "tailTip": [
+    455,
+    590
+   ]
+  },
+  "18": {
+   "nose": "drop",
+   "tailMid": [
+    412,
+    572
+   ]
+  },
+  "20": {
+   "nose": "drop",
+   "tailMid": [
+    362,
+    565
+   ]
+  },
+  "21": {
+   "tailBase": [
+    312,
+    510
+   ],
+   "tailMid": [
+    390,
+    430
+   ],
+   "tailTip": [
+    385,
+    325
+   ]
+  },
+  "24": {
+   "tailTip": [
+    337,
+    632
+   ]
+  },
+  "25": {
+   "tailMid": [
+    340,
+    508
+   ]
+  },
+  "27": {
+   "nose": "drop",
+   "tailMid": [
+    328,
+    465
+   ]
+  },
+  "28": {
+   "nose": "drop"
+  },
+  "30": {
+   "tailMid": [
+    312,
+    407
+   ]
+  },
+  "31": {
+   "tailMid": [
+    600,
+    500
+   ]
+  },
+  "32": {
+   "nose": "drop"
+  },
+  "33": {
+   "tailMid": [
+    424,
+    300
+   ],
+   "tailTip": [
+    430,
+    195
+   ]
+  },
+  "34": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "36": {
+   "nose": "drop",
+   "tailMid": "drop",
+   "tailTip": "drop"
+  },
+  "37": {
+   "tailMid": [
+    283,
+    480
+   ]
+  },
+  "38": {
+   "tailBase": [
+    331,
+    250
+   ],
+   "tailMid": [
+    320,
+    166
+   ],
+   "tailTip": [
+    303,
+    89
+   ],
+   "hindJointL": [
+    377,
+    320
+   ],
+   "hindJointR": [
+    314,
+    327
+   ]
+  },
+  "39": {
+   "tailBase": [
+    291,
+    250
+   ],
+   "tailMid": [
+    281,
+    172
+   ],
+   "tailTip": [
+    339,
+    109
+   ],
+   "hindJointL": [
+    309,
+    316
+   ],
+   "hindJointR": [
+    255,
+    322
+   ]
+  },
+  "41": {
+   "tailMid": [
+    345,
+    440
+   ]
+  },
+  "42": {
+   "tailMid": [
+    450,
+    352
+   ]
+  },
+  "43": {
+   "greenLED": [
+    572,
+    642
+   ]
+  }
+ }
+}

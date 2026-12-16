@@ -1,0 +1,1619 @@
+{
+ "frames": {
+  "000": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 415,
+    "y": 305,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 400,
+    "y": 305,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 430,
+    "y": 305,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 515,
+    "y": 362,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 515,
+    "y": 252,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 612,
+    "y": 310,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "001": {
+   "greenLED": {
+    "state": "placed",
+    "x": 248.29356241226196,
+    "y": 455.26406049728394,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 265,
+    "y": 385,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 262,
+    "y": 398,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 268,
+    "y": 370,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 364.3190349340439,
+    "y": 174.78284192085266,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "002": {
+   "greenLED": {
+    "state": "placed",
+    "x": 365,
+    "y": 171,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 400,
+    "y": 221,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 415,
+    "y": 270,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 411,
+    "y": 258,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 419,
+    "y": 282,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 360,
+    "y": 345,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 497,
+    "y": 345,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 447,
+    "y": 428,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 487,
+    "y": 520,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 442,
+    "y": 602,
+    "confidence": 1.0
+   }
+  },
+  "003": {
+   "greenLED": {
+    "state": "placed",
+    "x": 374.3190349340439,
+    "y": 654.3190349340439,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "placed",
+    "x": 457,
+    "y": 523,
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "placed",
+    "x": 367,
+    "y": 528,
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 311,
+    "y": 502,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 328,
+    "y": 512,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 291,
+    "y": 488,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 400,
+    "y": 425,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 236,
+    "y": 355,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 440,
+    "y": 338,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 456,
+    "y": 425,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 440,
+    "y": 496,
+    "confidence": 1.0
+   }
+  },
+  "004": {
+   "greenLED": {
+    "state": "placed",
+    "x": 517,
+    "y": 391,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 465,
+    "y": 391,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 395,
+    "y": 415,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 412,
+    "y": 410,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 380,
+    "y": 418,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 295,
+    "y": 347,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 285,
+    "y": 500,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 187,
+    "y": 412,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "005": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 159,
+    "y": 575,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 245,
+    "y": 525,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 232,
+    "y": 533,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 262,
+    "y": 517,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 345,
+    "y": 577,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 345,
+    "y": 432,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 470,
+    "y": 478,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "006": {
+   "greenLED": {
+    "state": "placed",
+    "x": 476,
+    "y": 355,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 440,
+    "y": 353,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 414,
+    "y": 333,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 421,
+    "y": 337,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 406,
+    "y": 329,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 378,
+    "y": 262,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 348,
+    "y": 355,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 312,
+    "y": 283,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "007": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 400,
+    "y": 325,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 393,
+    "y": 335,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 412,
+    "y": 315,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 450,
+    "y": 370,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 445,
+    "y": 262,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 517,
+    "y": 300,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 595,
+    "y": 300,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 663,
+    "y": 313,
+    "confidence": 1.0
+   }
+  },
+  "008": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 360.4947428703308,
+    "y": 492.57962146401405,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 264.7173261940479,
+    "y": 533.8693047761917,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 292,
+    "y": 440,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 233,
+    "y": 290,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 169.8552279472351,
+    "y": 135.36193013191223,
+    "confidence": 1.0
+   }
+  },
+  "009": {
+   "greenLED": {
+    "state": "placed",
+    "x": 375,
+    "y": 562,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 330,
+    "y": 482,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "010": {
+   "greenLED": {
+    "state": "placed",
+    "x": 383,
+    "y": 604,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 384,
+    "y": 523,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 390,
+    "y": 467,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 388,
+    "y": 483,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 392,
+    "y": 450,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 487,
+    "y": 368,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 315,
+    "y": 375,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 405,
+    "y": 240,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "011": {
+   "greenLED": {
+    "state": "placed",
+    "x": 451,
+    "y": 615,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 478,
+    "y": 550,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 478,
+    "y": 563,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 478,
+    "y": 542,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 525,
+    "y": 498,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 425,
+    "y": 498,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 477,
+    "y": 422,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 490,
+    "y": 290,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 483,
+    "y": 168,
+    "confidence": 1.0
+   }
+  },
+  "012": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 325,
+    "y": 450,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 315,
+    "y": 438,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 336,
+    "y": 461,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 348,
+    "y": 515,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 430,
+    "y": 455,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 465,
+    "y": 585,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 545,
+    "y": 695,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "013": {
+   "greenLED": {
+    "state": "placed",
+    "x": 533,
+    "y": 407,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 512,
+    "y": 330,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 518,
+    "y": 345,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 507,
+    "y": 315,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 535,
+    "y": 272,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 443,
+    "y": 270,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 452,
+    "y": 188,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "014": {
+   "greenLED": {
+    "state": "placed",
+    "x": 450,
+    "y": 342,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 378,
+    "y": 315,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "015": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 461,
+    "y": 326,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 482.66487860679626,
+    "y": 428.39142096042633,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 476.0857903957367,
+    "y": 410.92761397361755,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 486.63538777828217,
+    "y": 448.07238602638245,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 345,
+    "y": 540,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 543,
+    "y": 530,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 430,
+    "y": 665,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "016": {
+   "greenLED": {
+    "state": "placed",
+    "x": 379,
+    "y": 357,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 274,
+    "y": 404,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 185,
+    "y": 397,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 203,
+    "y": 396,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 165,
+    "y": 398,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  },
+  "017": {
+   "greenLED": {
+    "state": "placed",
+    "x": 393,
+    "y": 481,
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 403,
+    "y": 443,
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 415,
+    "y": 390,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 412,
+    "y": 402,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 420,
+    "y": 378,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 517,
+    "y": 345,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 370,
+    "y": 340,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 482,
+    "y": 236,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 650,
+    "y": 206,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 786,
+    "y": 246,
+    "confidence": 1.0
+   }
+  },
+  "019": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "nose": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "earR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hoodBase": {
+    "state": "placed",
+    "x": 485,
+    "y": 330,
+    "confidence": 1.0
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 495,
+    "y": 343,
+    "confidence": 1.0
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 474,
+    "y": 317,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 476.4932978153229,
+    "y": 235.18766725063324,
+    "confidence": 1.0
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 403.174262881279,
+    "y": 307.63806986808777,
+    "confidence": 1.0
+   },
+   "hindlimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "hindlimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbL": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "forelimbR": {
+    "state": "hidden",
+    "confidence": 1.0
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 368,
+    "y": 186,
+    "confidence": 1.0
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 290,
+    "y": 75,
+    "confidence": 1.0
+   },
+   "tailTip": {
+    "state": "hidden",
+    "confidence": 1.0
+   }
+  }
+ },
+ "accepted": [
+  "000",
+  "001",
+  "002",
+  "003",
+  "004",
+  "005",
+  "006",
+  "007",
+  "008",
+  "009",
+  "010",
+  "011",
+  "012",
+  "013",
+  "014",
+  "015",
+  "016",
+  "017",
+  "019"
+ ]
+}

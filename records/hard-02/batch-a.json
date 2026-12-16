@@ -1,0 +1,710 @@
+{
+ "frames": {
+  "200": {
+   "greenLED": {
+    "state": "placed",
+    "x": 595,
+    "y": 463,
+    "confidence": 0.95
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 530,
+    "y": 428,
+    "confidence": 0.9
+   }
+  },
+  "201": {
+   "greenLED": {
+    "state": "placed",
+    "x": 430,
+    "y": 578,
+    "confidence": 0.85
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 464,
+    "y": 575,
+    "confidence": 0.9
+   }
+  },
+  "202": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.6
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 507,
+    "y": 415,
+    "confidence": 0.85
+   }
+  },
+  "203": {
+   "greenLED": {
+    "state": "placed",
+    "x": 473,
+    "y": 418,
+    "confidence": 0.85
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 403,
+    "y": 447,
+    "confidence": 0.5
+   }
+  },
+  "204": {
+   "greenLED": {
+    "state": "placed",
+    "x": 237,
+    "y": 325,
+    "confidence": 0.8
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 232,
+    "y": 293,
+    "confidence": 0.92
+   }
+  },
+  "205": {
+   "greenLED": {
+    "state": "placed",
+    "x": 413,
+    "y": 309,
+    "confidence": 0.88
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 0.6
+   }
+  },
+  "206": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.65
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 264,
+    "y": 574,
+    "confidence": 0.85
+   }
+  },
+  "207": {
+   "greenLED": {
+    "state": "placed",
+    "x": 362,
+    "y": 410,
+    "confidence": 0.75
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 365,
+    "y": 380,
+    "confidence": 0.75
+   }
+  },
+  "208": {
+   "greenLED": {
+    "state": "placed",
+    "x": 404,
+    "y": 448,
+    "confidence": 0.5
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 410,
+    "y": 523,
+    "confidence": 0.65
+   }
+  },
+  "209": {
+   "greenLED": {
+    "state": "placed",
+    "x": 258,
+    "y": 345,
+    "confidence": 0.7
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 258,
+    "y": 377,
+    "confidence": 0.85
+   }
+  },
+  "210": {
+   "greenLED": {
+    "state": "placed",
+    "x": 289,
+    "y": 474,
+    "confidence": 0.55
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 0.45
+   }
+  },
+  "211": {
+   "greenLED": {
+    "state": "placed",
+    "x": 433,
+    "y": 357,
+    "confidence": 0.93
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 339,
+    "y": 448,
+    "confidence": 0.93
+   }
+  },
+  "212": {
+   "greenLED": {
+    "state": "placed",
+    "x": 481,
+    "y": 428,
+    "confidence": 0.75
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 493,
+    "y": 513,
+    "confidence": 0.82
+   }
+  },
+  "213": {
+   "greenLED": {
+    "state": "placed",
+    "x": 238,
+    "y": 440,
+    "confidence": 0.97
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 246,
+    "y": 351,
+    "confidence": 0.97
+   }
+  },
+  "214": {
+   "greenLED": {
+    "state": "placed",
+    "x": 399,
+    "y": 463,
+    "confidence": 0.88
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 434,
+    "y": 426,
+    "confidence": 0.93
+   }
+  },
+  "215": {
+   "greenLED": {
+    "state": "placed",
+    "x": 447,
+    "y": 316,
+    "confidence": 0.85
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 507,
+    "y": 327,
+    "confidence": 0.9
+   }
+  },
+  "216": {
+   "greenLED": {
+    "state": "placed",
+    "x": 499,
+    "y": 413,
+    "confidence": 0.85
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 0.75
+   }
+  },
+  "217": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.75
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 470,
+    "y": 487,
+    "confidence": 0.6
+   }
+  },
+  "218": {
+   "greenLED": {
+    "state": "placed",
+    "x": 372,
+    "y": 372,
+    "confidence": 0.88
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 0.7
+   }
+  },
+  "219": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.8
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 313,
+    "y": 575,
+    "confidence": 0.88
+   }
+  },
+  "220": {
+   "greenLED": {
+    "state": "placed",
+    "x": 444,
+    "y": 448,
+    "confidence": 0.65
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 416,
+    "y": 417,
+    "confidence": 0.9
+   }
+  },
+  "221": {
+   "greenLED": {
+    "state": "placed",
+    "x": 352,
+    "y": 287,
+    "confidence": 0.88
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 0.8
+   }
+  },
+  "222": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.72
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 366,
+    "y": 405,
+    "confidence": 0.88
+   }
+  },
+  "223": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.55
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 487,
+    "y": 657,
+    "confidence": 0.65
+   }
+  },
+  "224": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.65
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 490,
+    "y": 312,
+    "confidence": 0.75
+   }
+  },
+  "225": {
+   "greenLED": {
+    "state": "placed",
+    "x": 426,
+    "y": 457,
+    "confidence": 0.55
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 355,
+    "y": 502,
+    "confidence": 0.88
+   }
+  },
+  "226": {
+   "greenLED": {
+    "state": "placed",
+    "x": 621,
+    "y": 585,
+    "confidence": 0.96
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 552,
+    "y": 557,
+    "confidence": 0.95
+   }
+  },
+  "227": {
+   "greenLED": {
+    "state": "placed",
+    "x": 107,
+    "y": 308,
+    "confidence": 0.95
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 180,
+    "y": 336,
+    "confidence": 0.97
+   }
+  },
+  "228": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.6
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 451,
+    "y": 446,
+    "confidence": 0.92
+   }
+  },
+  "229": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.6
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 478,
+    "y": 456,
+    "confidence": 0.5
+   }
+  },
+  "230": {
+   "greenLED": {
+    "state": "placed",
+    "x": 595,
+    "y": 340,
+    "confidence": 0.72
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 668,
+    "y": 326,
+    "confidence": 0.9
+   }
+  },
+  "231": {
+   "greenLED": {
+    "state": "placed",
+    "x": 283,
+    "y": 554,
+    "confidence": 0.97
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 271,
+    "y": 475,
+    "confidence": 0.96
+   }
+  },
+  "232": {
+   "greenLED": {
+    "state": "placed",
+    "x": 382,
+    "y": 612,
+    "confidence": 0.96
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 414,
+    "y": 545,
+    "confidence": 0.95
+   }
+  },
+  "233": {
+   "greenLED": {
+    "state": "placed",
+    "x": 507,
+    "y": 460,
+    "confidence": 0.45
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 526,
+    "y": 503,
+    "confidence": 0.85
+   }
+  },
+  "234": {
+   "greenLED": {
+    "state": "placed",
+    "x": 163,
+    "y": 360,
+    "confidence": 0.96
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 224,
+    "y": 407,
+    "confidence": 0.97
+   }
+  },
+  "235": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.85
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 293,
+    "y": 491,
+    "confidence": 0.65
+   }
+  },
+  "236": {
+   "greenLED": {
+    "state": "placed",
+    "x": 406,
+    "y": 330,
+    "confidence": 0.97
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 422,
+    "y": 403,
+    "confidence": 0.96
+   }
+  },
+  "237": {
+   "greenLED": {
+    "state": "placed",
+    "x": 218,
+    "y": 443,
+    "confidence": 0.95
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 276,
+    "y": 452,
+    "confidence": 0.95
+   }
+  },
+  "238": {
+   "greenLED": {
+    "state": "placed",
+    "x": 497,
+    "y": 424,
+    "confidence": 0.85
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 456,
+    "y": 417,
+    "confidence": 0.9
+   }
+  },
+  "239": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.65
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 438,
+    "y": 276,
+    "confidence": 0.72
+   }
+  },
+  "240": {
+   "greenLED": {
+    "state": "placed",
+    "x": 457,
+    "y": 172,
+    "confidence": 0.88
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 524,
+    "y": 228,
+    "confidence": 0.95
+   }
+  },
+  "241": {
+   "greenLED": {
+    "state": "placed",
+    "x": 326,
+    "y": 264,
+    "confidence": 0.95
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 300,
+    "y": 347,
+    "confidence": 0.95
+   }
+  },
+  "242": {
+   "greenLED": {
+    "state": "hidden",
+    "confidence": 0.55
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 491,
+    "y": 514,
+    "confidence": 0.85
+   }
+  },
+  "243": {
+   "greenLED": {
+    "state": "placed",
+    "x": 436,
+    "y": 617,
+    "confidence": 0.96
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 387,
+    "y": 559,
+    "confidence": 0.96
+   }
+  }
+ },
+ "tags": {
+  "200": [
+   "wire_near",
+   "tail_hidden"
+  ],
+  "201": [],
+  "202": [
+   "led_tilted"
+  ],
+  "203": [
+   "led_covered"
+  ],
+  "204": [],
+  "205": [],
+  "206": [
+   "led_tilted"
+  ],
+  "207": [
+   "reflection"
+  ],
+  "208": [],
+  "209": [],
+  "210": [
+   "reflection",
+   "tail_hidden"
+  ],
+  "211": [
+   "reflection",
+   "tail_hidden"
+  ],
+  "212": [],
+  "213": [
+   "wire_near",
+   "reflection"
+  ],
+  "214": [],
+  "215": [
+   "tail_hidden"
+  ],
+  "216": [
+   "led_covered",
+   "reflection"
+  ],
+  "217": [
+   "led_tilted",
+   "tail_hidden"
+  ],
+  "218": [
+   "led_tilted"
+  ],
+  "219": [
+   "led_tilted"
+  ],
+  "220": [],
+  "221": [
+   "led_tilted"
+  ],
+  "222": [
+   "led_tilted"
+  ],
+  "223": [
+   "led_tilted"
+  ],
+  "224": [
+   "led_tilted"
+  ],
+  "225": [],
+  "226": [
+   "wire_near",
+   "tail_hidden"
+  ],
+  "227": [
+   "reflection"
+  ],
+  "228": [
+   "led_tilted",
+   "tail_hidden"
+  ],
+  "229": [
+   "led_tilted"
+  ],
+  "230": [],
+  "231": [
+   "wire_near",
+   "reflection"
+  ],
+  "232": [
+   "wire_near",
+   "reflection",
+   "tail_hidden"
+  ],
+  "233": [],
+  "234": [
+   "reflection"
+  ],
+  "235": [
+   "led_covered"
+  ],
+  "236": [
+   "reflection"
+  ],
+  "237": [
+   "wire_near"
+  ],
+  "238": [
+   "reflection"
+  ],
+  "239": [
+   "led_tilted"
+  ],
+  "240": [
+   "wire_near",
+   "reflection"
+  ],
+  "241": [
+   "wire_near"
+  ],
+  "242": [
+   "led_tilted"
+  ],
+  "243": [
+   "wire_near"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "run": "overfit20",
+ "part": "pose",
+ "epochs": "400",
+ "batch": "8",
+ "images": "20",
+ "blank_leds": "hidden",
+ "seed": "0",
+ "workers": "0",
+ "data": "data",
+ "runs": "runs/shared",
+ "commit": "082b6cd1d310e1c0cfcff5b31fb4cb6e8e426780",
+ "points_md5": "eb03f072b780dde159b11393194967a8",
+ "animals": [
+  "bs28",
+  "charlie",
+  "chimi",
+  "fig",
+  "j16",
+  "james",
+  "peter",
+  "rs12",
+  "rs21",
+  "rs24",
+  "rs34",
+  "rs35",
+  "rs50",
+  "sc1002",
+  "sc127"
+ ],
+ "entries": 20
+}

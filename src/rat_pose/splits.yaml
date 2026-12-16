@@ -1,0 +1,18 @@
+# "excluded" and images without a confirmed top view come first, then the first matching line.
+# fork-track and maze (mostly a W-track) appear to share one room, so both are held out.
+# fork-maze is the same track as fork-track in another room, and trains.
+test_new_rig: [hexmaze, fork-track, maze]  # environments
+test_new_animal: [rs53, rs58, rs60, mango, sc137, sc157]  # animals
+val: [rs45, sc142, sc131]
+# Only a single white LED is labelled on these animals, so their boxes would be centred on the
+# light instead of the rat.
+excluded: [banner, bilbo, frodo, odins, olive, totoro, wallie, winnie, yoshi]
+# Animals recorded in these test environments may train on their other videos.
+may_span: [fork-track, maze]
+# Every other environment. A name in neither list stops the build.
+other_rigs: [fork-maze, haight-left, haight-right, home-box, linear-track, open-field, saleft, saright,
+  sleep-box, w-track, y-maze]
+# A practice test of new rigs, so that settings can be compared without the real test rigs. The four
+# W-tracks share a room layout, so they are left out of training together.
+practice_new_rig: [haight-left, haight-right, saleft, saright]
+practice_unnamed: [fig, sc38]  # their frames without an environment show the haight tracks

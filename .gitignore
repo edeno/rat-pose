@@ -1,0 +1,14 @@
+# Lab images, labels and model weights stay out of git
+/data/
+/runs/
+*.pkl
+*.png
+*.pt
+.venv/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.superpowers/
+
+# Where this lab keeps its files
+lab.yaml

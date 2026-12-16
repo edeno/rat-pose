@@ -1,0 +1,192 @@
+{
+ "000": {
+  "image_id": "761788a86543baedfddd722585b009df",
+  "guess": "led_covered",
+  "animal": "peter",
+  "split": "test_new_rig",
+  "x": 17.129471233141558,
+  "y": 279.552406254046,
+  "side": 229.5204053050122,
+  "size": 800
+ },
+ "001": {
+  "image_id": "56730970b5010857d36f4dbddae0b5fb",
+  "guess": "led_tilted",
+  "animal": "sc137",
+  "split": "test_new_animal",
+  "x": -18.2474757341613,
+  "y": 106.79052272683208,
+  "side": 295.49506116368457,
+  "size": 800
+ },
+ "002": {
+  "image_id": "d7095971124fcf54f78f890e7dc667b7",
+  "guess": "reflection",
+  "animal": "sc137",
+  "split": "test_new_animal",
+  "x": -40.42627688036585,
+  "y": 62.41352242270332,
+  "side": 295.49506116368457,
+  "size": 800
+ },
+ "003": {
+  "image_id": "3fb8eb98bacaed379f79c178dd813d64",
+  "guess": "reflection",
+  "animal": "sc157",
+  "split": "test_new_animal",
+  "x": 31.454558458792178,
+  "y": -48.637388654929964,
+  "side": 547.6869254901084,
+  "size": 800
+ },
+ "004": {
+  "image_id": "4628a9ec5e68057a01ebe0f9553e24ec",
+  "guess": "reflection",
+  "animal": "sc137",
+  "split": "test_new_animal",
+  "x": 52.59170510657532,
+  "y": -4.967271845840742,
+  "side": 295.49506116368457,
+  "size": 800
+ },
+ "005": {
+  "image_id": "a17d8b1f11046cabc67e38abd29ee30d",
+  "guess": "led_tilted",
+  "animal": "rs45",
+  "split": "val",
+  "x": 194.14073214590562,
+  "y": 218.37236504006498,
+  "side": 211.64418603992698,
+  "size": 800
+ },
+ "006": {
+  "image_id": "adf49d032f3e79f4a32e99f04b0c5fbf",
+  "guess": "led_tilted",
+  "animal": "sc137",
+  "split": "test_new_animal",
+  "x": -30.998351850669494,
+  "y": 156.20168527353655,
+  "side": 295.49506116368457,
+  "size": 800
+ },
+ "007": {
+  "image_id": "214ca1ed19cf7aee558f7a39c75f2874",
+  "guess": "led_covered",
+  "animal": "embry",
+  "split": "test_new_rig",
+  "x": 121.64023409091405,
+  "y": 344.2541998285508,
+  "side": 254.82271712451762,
+  "size": 800
+ },
+ "008": {
+  "image_id": "3a05ab4bb3fee4786962bd20342e5952",
+  "guess": "led_covered",
+  "animal": "quil",
+  "split": "test_new_rig",
+  "x": 281.5936521549455,
+  "y": 516.8410319693018,
+  "side": 247.15431479541365,
+  "size": 800
+ },
+ "009": {
+  "image_id": "d95c1c53f6220b578d0f5a9b180ac47c",
+  "guess": "reflection",
+  "animal": "sc157",
+  "split": "test_new_animal",
+  "x": 7.342170081777965,
+  "y": 5.860404352142325,
+  "side": 547.6869254901084,
+  "size": 800
+ },
+ "010": {
+  "image_id": "aba2f098cb5ed30989f104fd18b800ed",
+  "guess": "reflection",
+  "animal": "rs45",
+  "split": "val",
+  "x": 106.0989383534151,
+  "y": 305.79741601996113,
+  "side": 211.64418603992698,
+  "size": 800
+ },
+ "011": {
+  "image_id": "63a84e023f86bcac85caccd2aad01a90",
+  "guess": "led_tilted",
+  "animal": "rs53",
+  "split": "test_new_animal",
+  "x": 534.8090368614281,
+  "y": 83.54886957322441,
+  "side": 283.2873475646202,
+  "size": 800
+ },
+ "012": {
+  "image_id": "4efb8b7eae673aa6238b3b9b7d1fd0d0",
+  "guess": "led_covered",
+  "animal": "marcus",
+  "split": "test_new_rig",
+  "x": 359.91848292011525,
+  "y": 362.80879801911215,
+  "side": 226.5146656044738,
+  "size": 800
+ },
+ "013": {
+  "image_id": "d4c59af6bcc40d1d957e9445a30b6244",
+  "guess": "led_covered",
+  "animal": "quil",
+  "split": "test_new_rig",
+  "x": 198.60306058011636,
+  "y": 454.26263630851497,
+  "side": 247.15431479541365,
+  "size": 800
+ },
+ "014": {
+  "image_id": "031cffc8426e056a82f47f4789d1e0ba",
+  "guess": "reflection",
+  "animal": "sc142",
+  "split": "val",
+  "x": 19.870027336035605,
+  "y": 262.5535739495601,
+  "side": 539.1420928535255,
+  "size": 800
+ },
+ "015": {
+  "image_id": "e9eb3ba5485a2ef31a4ed965f0cdc590",
+  "guess": "led_tilted",
+  "animal": "rs45",
+  "split": "val",
+  "x": 83.93801862823679,
+  "y": 295.3735097316792,
+  "side": 211.64418603992698,
+  "size": 800
+ },
+ "016": {
+  "image_id": "508228ae78e9056d5bf6d5bdc6c6c8e1",
+  "guess": "reflection",
+  "animal": "mango",
+  "split": "test_new_animal",
+  "x": 123.5014094077172,
+  "y": -1.5787641357016895,
+  "side": 241.81770858205596,
+  "size": 800
+ },
+ "017": {
+  "image_id": "c4d4298490f5a21945f8289f4d7ee0ce",
+  "guess": "reflection",
+  "animal": "sc157",
+  "split": "test_new_animal",
+  "x": -66.02041125269722,
+  "y": 3.520790475531385,
+  "side": 547.6869254901084,
+  "size": 800
+ },
+ "019": {
+  "image_id": "dfb9896bb1d24a8d55701ad26f2b3650",
+  "guess": "led_covered",
+  "animal": "marcus",
+  "split": "test_new_rig",
+  "x": 61.73350548374799,
+  "y": 331.4876121350086,
+  "side": 226.5146656044738,
+  "size": 800
+ }
+}

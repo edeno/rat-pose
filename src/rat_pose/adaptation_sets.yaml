@@ -1,0 +1,8 @@
+# Videos that supply labelled frames when a model is adapted to a held-out animal.
+# Their frames are never used for scoring, whichever model is scored. An environment is
+# listed only if the animal has other videos there to test on.
+mango: [20211129_mango_7, 20211129_mango_11]
+sc137: [20260219_sc137_6, 20260219_sc137_3, 20260219_sc137_8, 20260219_sc137_10]
+sc157: [20261015_sc157_5, 20261018_sc157_1, 20261016_sc157_4, 20261017_sc157_2]
+# A validation animal, for choosing training settings.
+rs45: [20250729_rs45_4, 20250729_rs45_5, 20250804_rs45_2, 20250729_rs45_10, 20250729_rs45_11]

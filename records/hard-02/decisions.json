@@ -1,0 +1,83 @@
+{
+ "254": {
+  "greenLED": "claude",
+  "redLED": "claude"
+ },
+ "268": {
+  "greenLED": "claude"
+ },
+ "282": {
+  "redLED": "claude"
+ },
+ "289": {
+  "redLED": "claude"
+ },
+ "319": {
+  "greenLED": "claude"
+ },
+ "323": {
+  "redLED": "claude"
+ },
+ "326": {
+  "redLED": "claude"
+ },
+ "250": {
+  "redLED": "older"
+ },
+ "296": {
+  "greenLED": "older"
+ },
+ "203": {
+  "redLED": "claude"
+ },
+ "262": {
+  "greenLED": "claude",
+  "redLED": "claude"
+ },
+ "266": {
+  "greenLED": "claude",
+  "redLED": "claude"
+ },
+ "317": {
+  "greenLED": "claude"
+ },
+ "208": {
+  "greenLED": "not scored"
+ },
+ "212": {
+  "greenLED": "not scored"
+ },
+ "220": {
+  "greenLED": "not scored"
+ },
+ "230": {
+  "greenLED": "not scored"
+ },
+ "233": {
+  "greenLED": "not scored"
+ },
+ "235": {
+  "redLED": "not scored"
+ },
+ "244": {
+  "greenLED": "not scored"
+ },
+ "273": {
+  "greenLED": "not scored"
+ },
+ "274": {
+  "greenLED": "not scored"
+ },
+ "294": {
+  "greenLED": "not scored"
+ },
+ "312": {
+  "greenLED": "not scored"
+ },
+ "327": {
+  "greenLED": "not scored"
+ },
+ "328": {
+  "redLED": "not scored"
+ }
+}

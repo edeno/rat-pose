@@ -1,0 +1,12 @@
+# Where this lab keeps its files. Copy to lab.yaml, which git ignores, and fill in.
+# Only read from; nothing is ever written to these folders.
+projects:            # folders that hold DeepLabCut projects, for build-dataset
+  - /path/to/deeplabcut/projects
+raw: /path/to/nwb/raw               # NWB recordings, with sensors and port events
+analysis: /path/to/nwb/analysis     # stored tracks of the lab's own models
+videos: /path/to/nwb/video          # recordings as .h264
+project_videos:                     # videos the labelled frames were taken from
+  - /path/to/deeplabcut/video
+# Who made which DeepLabCut project: the name in keypoints.yaml, and the name in the folder.
+labellers:
+  labeller1: their-username

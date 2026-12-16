@@ -1,0 +1,925 @@
+image_id,recording,frame,keypoint,state,x,y,labeler,labeler_kind,checked_by
+907f73e05d1fa80a5faf99c6561e9173,20211128_CH65_01_r1,977,greenLED,placed,565.21,401.12,practice_vary,shared model,edeno
+907f73e05d1fa80a5faf99c6561e9173,20211128_CH65_01_r1,977,redLED,placed,580.56,399.53,practice_vary,shared model,edeno
+907f73e05d1fa80a5faf99c6561e9173,20211128_CH65_01_r1,977,tailBase,placed,533.82,399.44,claude,claude,edeno
+907f73e05d1fa80a5faf99c6561e9173,20211128_CH65_01_r1,977,tailMid,placed,499.89,399.44,claude,claude,edeno
+907f73e05d1fa80a5faf99c6561e9173,20211128_CH65_01_r1,977,tailTip,placed,471.57,389.69,claude,claude,edeno
+8ff2bb7e3b3d66adb6ce8d3cc254f45c,20250616_SC104_05_s3,2923,greenLED,placed,164.02,258.04,practice_vary,shared model,edeno
+8ff2bb7e3b3d66adb6ce8d3cc254f45c,20250616_SC104_05_s3,2923,redLED,hidden,,,edeno,human,edeno
+8ff2bb7e3b3d66adb6ce8d3cc254f45c,20250616_SC104_05_s3,2923,tailBase,placed,211.61,287.63,claude,claude,edeno
+8ff2bb7e3b3d66adb6ce8d3cc254f45c,20250616_SC104_05_s3,2923,tailMid,placed,236.22,318.88,claude,claude,edeno
+8ff2bb7e3b3d66adb6ce8d3cc254f45c,20250616_SC104_05_s3,2923,tailTip,placed,262.47,275.41,practice_vary,shared model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,earL,placed,184.22,375.29,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,earR,placed,168.93,386.28,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,greenLED,placed,184.63,399.92,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,hindJointL,hidden,,,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,hindJointR,placed,153.99,377.91,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,redLED,placed,177.04,380.78,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,spine1,placed,173.62,367.49,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,spine2,placed,168.46,360.34,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,tailBase,placed,139.0,381.53,20241118_rs24_8--RS2420241117_complexrun_tutorial_01,lab model,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,tailMid,placed,103.84,377.25,claude,claude,edeno
+cf37f928867e7fa326e47e8c401f436e,20241118_RS24_08_r4,4694,tailTip,placed,77.08,340.29,claude,claude,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,earL,placed,771.28,350.14,20250228_rs34_4--RS3420250223_complexrun_tutorial_01,lab model,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,earR,placed,749.94,346.99,20250228_rs34_4--RS3420250223_complexrun_tutorial_01,lab model,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,greenLED,placed,754.52,364.61,20250228_rs34_4--RS3420250223_complexrun_tutorial_01,lab model,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,redLED,placed,761.87,347.38,20250228_rs34_4--RS3420250223_complexrun_tutorial_01,lab model,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,spine1,placed,763.78,339.14,20250228_rs34_4--RS3420250223_complexrun_tutorial_01,lab model,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,spine2,placed,769.63,331.02,20250228_rs34_4--RS3420250223_complexrun_tutorial_01,lab model,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,tailBase,placed,715.44,324.31,claude,claude,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,tailMid,placed,676.67,322.5,claude,claude,edeno
+9e2761420207946438b63cfbd4cc0d72,20250228_RS34_04_r2,5781,tailTip,placed,633.38,319.16,claude,claude,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,earL,placed,292.11,41.13,practice_vary,shared model,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,earR,placed,294.33,21.72,practice_vary,shared model,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,greenLED,placed,277.61,29.83,20250630_sc101_10--IHKA_run_SA_SA_params_01,lab model,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,hindJointL,placed,291.27,56.74,20250630_sc101_10--IHKA_run_SA_SA_params_01,lab model,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,redLED,placed,293.75,30.09,20250630_sc101_10--IHKA_run_SA_SA_params_01,lab model,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,tailBase,placed,299.53,80.68,20250630_sc101_10--IHKA_run_SA_SA_params_01,lab model,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,tailMid,placed,301.26,113.68,claude,claude,edeno
+72d87b43154dbd6ca4c3022ea88c864d,20250630_SC101_10_r5,5862,tailTip,placed,303.48,145.57,claude,claude,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,greenLED,placed,287.3,176.59,practice_vary,shared model,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,hindJointL,hidden,,,claude,claude,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,hindJointR,placed,251.41,194.59,claude,claude,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,nose,placed,299.2,220.79,claude,claude,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,redLED,placed,294.06,172.19,practice_vary,shared model,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,spine2,placed,282.03,166.29,20250521_rs38_10--RS3820250521_complexrun_tutorial_01,lab model,edeno
+03f1c143fc50a6e5de7c828b3bf310d5,20250521_RS38_10_r5,4166,tailBase,placed,232.26,183.44,claude,claude,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,earL,placed,445.92,562.31,practice_vary,shared model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,earR,placed,430.46,577.51,practice_vary,shared model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,greenLED,placed,444.38,587.45,20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01,lab model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,hindJointR,placed,411.25,539.68,20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01,lab model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,redLED,placed,442.57,573.31,20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01,lab model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,spine1,placed,431.04,562.11,practice_vary,shared model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,spine2,placed,426.07,555.89,practice_vary,shared model,edeno
+f70ccd221ddfa5423560d7f1af014e17,20260416_SC144_10_r5,3943,tailBase,hidden,,,20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01,lab model,edeno
+fcc25bb8c5ec54abc2e204307bfa64be,20230909_SC1000_02_r1,7269,greenLED,placed,220.51,410.65,20230909_sc1000_2--allRuns_allRuns_00,lab model,edeno
+fcc25bb8c5ec54abc2e204307bfa64be,20230909_SC1000_02_r1,7269,redLED,placed,215.92,419.5,20230909_sc1000_2--allRuns_allRuns_00,lab model,edeno
+fcc25bb8c5ec54abc2e204307bfa64be,20230909_SC1000_02_r1,7269,spine2,placed,222.76,446.86,practice_vary,shared model,edeno
+fcc25bb8c5ec54abc2e204307bfa64be,20230909_SC1000_02_r1,7269,tailBase,placed,234.87,484.06,claude,claude,edeno
+fcc25bb8c5ec54abc2e204307bfa64be,20230909_SC1000_02_r1,7269,tailMid,placed,233.7,511.86,claude,claude,edeno
+fcc25bb8c5ec54abc2e204307bfa64be,20230909_SC1000_02_r1,7269,tailTip,placed,216.83,536.51,claude,claude,edeno
+0d1713ee08a180a7c03b08cf75cd7de5,20230607_SC38_06_r3,5088,greenLED,placed,1038.87,596.96,20230607_sc38_6--SC38_run_SC38_run_00,lab model,edeno
+0d1713ee08a180a7c03b08cf75cd7de5,20230607_SC38_06_r3,5088,redLED,placed,1053.85,609.08,20230607_sc38_6--SC38_run_SC38_run_00,lab model,edeno
+0d1713ee08a180a7c03b08cf75cd7de5,20230607_SC38_06_r3,5088,tailBase,placed,1126.41,614.21,claude,claude,edeno
+0d1713ee08a180a7c03b08cf75cd7de5,20230607_SC38_06_r3,5088,tailMid,placed,1122.36,582.07,edeno,human,edeno
+0d1713ee08a180a7c03b08cf75cd7de5,20230607_SC38_06_r3,5088,tailTip,placed,1097.39,543.23,edeno,human,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,earL,placed,232.58,116.35,practice_vary,shared model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,earR,placed,253.28,114.5,practice_vary,shared model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,greenLED,placed,240.77,92.72,20250217_sc92_11--IHKA_run_SA_SA_params_01,lab model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,hindJointL,placed,229.55,158.26,practice_vary,shared model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,hindJointR,placed,255.25,156.51,20250217_sc92_11--IHKA_run_SA_SA_params_01,lab model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,redLED,placed,241.74,110.97,20250217_sc92_11--IHKA_run_SA_SA_params_01,lab model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,spine1,placed,242.74,127.11,practice_vary,shared model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,spine2,placed,242.6,134.63,practice_vary,shared model,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,tailBase,placed,249.88,179.68,claude,claude,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,tailMid,placed,247.38,213.04,claude,claude,edeno
+9a3551ac65805497c4df12016ba99b6f,20250217_SC92_11_r5,6478,tailTip,placed,247.43,244.17,claude,claude,edeno
+5e8bfe091578c6125dea12c855b3aa00,20201028_senor_04_r2,5839,greenLED,placed,318.48,170.49,20201028_senor_4--fix_tracking_ELD_r50-sh1-ti0-g9-default-9b0375_01,lab model,edeno
+5e8bfe091578c6125dea12c855b3aa00,20201028_senor_04_r2,5839,redLED,placed,297.67,158.98,20201028_senor_4--fix_tracking_ELD_r50-sh1-ti0-g9-default-9b0375_01,lab model,edeno
+5e8bfe091578c6125dea12c855b3aa00,20201028_senor_04_r2,5839,tailBase,hidden,,,claude,claude,edeno
+5e8bfe091578c6125dea12c855b3aa00,20201028_senor_04_r2,5839,tailMid,hidden,,,claude,claude,edeno
+5e8bfe091578c6125dea12c855b3aa00,20201028_senor_04_r2,5839,tailTip,hidden,,,claude,claude,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,greenLED,placed,1068.59,641.75,20230606_sc38_2--allRuns_allRuns_00,lab model,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,hindJointL,placed,1100.19,597.24,claude,claude,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,hindJointR,placed,1069.6,595.48,claude,claude,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,redLED,placed,1083.77,634.99,20230606_sc38_2--allRuns_allRuns_00,lab model,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,tailBase,placed,1080.4,571.19,claude,claude,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,tailMid,placed,1082.3,520.35,20230606_sc38_2--allRuns_allRuns_00,lab model,edeno
+d8573a201177aa8f521768b060683f14,20230606_SC38_02_r1,6258,tailTip,placed,1078.17,486.32,20230606_sc38_2--allRuns_allRuns_00,lab model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,earL,placed,635.68,390.9,20251121_rs50_4--RS5020251121_run_tutorial_01,lab model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,earR,placed,609.2,394.73,20251121_rs50_4--RS5020251121_run_tutorial_01,lab model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,greenLED,placed,613.83,415.03,20251121_rs50_4--RS5020251121_run_tutorial_01,lab model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,hindJointL,placed,613.79,327.57,claude,claude,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,hindJointR,placed,601.97,363.89,claude,claude,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,redLED,placed,621.15,389.71,20251121_rs50_4--RS5020251121_run_tutorial_01,lab model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,spine1,placed,623.06,378.97,20251121_rs50_4--RS5020251121_run_tutorial_01,lab model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,spine2,placed,638.46,367.76,practice_vary,shared model,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,tailBase,placed,597.74,336.86,claude,claude,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,tailMid,placed,546.22,335.17,claude,claude,edeno
+9f9b31a4c3b423a684a8587c0d1c3029,20251121_RS50_04_r2,4451,tailTip,placed,495.54,341.93,claude,claude,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,earL,placed,492.53,357.58,practice_vary,shared model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,earR,placed,478.85,344.17,practice_vary,shared model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,greenLED,placed,468.8,364.05,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,hindJointL,placed,511.02,312.02,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,hindJointR,placed,488.4,315.04,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,redLED,placed,479.8,353.68,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,spine1,placed,490.71,344.33,practice_vary,shared model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,spine2,placed,493.63,339.94,practice_vary,shared model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,tailBase,placed,505.04,285.04,claude,claude,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,tailMid,placed,503.39,257.5,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+74d114c2bc1f73a6178692b1ca7b1339,20241111_SC85_02_r1,6155,tailTip,placed,487.84,238.64,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,earL,placed,734.66,370.44,practice_vary,shared model,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,earR,placed,747.46,358.62,practice_vary,shared model,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,greenLED,placed,751.77,375.21,20250628_sc104_6--content_discrimination_practice4_tutorial_donghoon4_01,lab model,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,redLED,placed,738.7,362.59,20250628_sc104_6--content_discrimination_practice4_tutorial_donghoon4_01,lab model,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,spine2,placed,758.54,386.3,practice_vary,shared model,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,tailBase,placed,793.96,431.33,claude,claude,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,tailMid,placed,813.89,449.33,claude,claude,edeno
+3049218bd6e164aaadc1cc7329295d4d,20250628_SC104_06_r3,2608,tailTip,placed,818.78,473.56,claude,claude,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,earL,hidden,,,practice_vary,shared model,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,earR,hidden,,,practice_vary,shared model,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,greenLED,placed,168.68,119.56,practice_vary,shared model,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,hindJointL,placed,213.89,210.49,practice_vary,shared model,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,hindJointR,placed,253.94,181.43,practice_vary,shared model,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,redLED,placed,177.73,153.62,practice_vary,shared model,edeno
+334adeb6d6eb29e5f14008b8fc662241,20220413_june_05_s3,10111,spine2,placed,216.4,173.79,practice_vary,shared model,edeno
+0362edb068506a9e5fb3c45115654b10,20211103_fig_04_r2,8627,earL,placed,127.48,256.62,practice_vary,shared model,edeno
+0362edb068506a9e5fb3c45115654b10,20211103_fig_04_r2,8627,earR,placed,94.22,239.13,practice_vary,shared model,edeno
+0362edb068506a9e5fb3c45115654b10,20211103_fig_04_r2,8627,greenLED,placed,103.34,274.36,practice_vary,shared model,edeno
+0362edb068506a9e5fb3c45115654b10,20211103_fig_04_r2,8627,redLED,placed,110.68,245.72,practice_vary,shared model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,earL,placed,794.81,358.33,practice_vary,shared model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,earR,placed,809.28,366.16,practice_vary,shared model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,greenLED,placed,813.4,345.64,20230909_sc1001_2--IHKA_run_SA_SA_params_01,lab model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,hindJointL,placed,776.49,392.99,20230909_sc1001_2--IHKA_run_SA_SA_params_01,lab model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,hindJointR,placed,800.19,396.35,20230909_sc1001_2--IHKA_run_SA_SA_params_01,lab model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,redLED,placed,802.7,353.99,20230909_sc1001_2--IHKA_run_SA_SA_params_01,lab model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,spine1,placed,798.82,369.1,practice_vary,shared model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,spine2,placed,795.48,375.83,practice_vary,shared model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,tailBase,placed,784.52,426.46,claude,claude,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,tailMid,placed,780.44,449.73,20230909_sc1001_2--IHKA_run_SA_SA_params_01,lab model,edeno
+a7e38a2905a755492e1634dce45853b3,20230909_SC1001_02_r1,3148,tailTip,placed,783.32,479.68,claude,claude,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,earL,placed,379.85,163.76,practice_vary,shared model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,earR,hidden,,,practice_vary,shared model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,greenLED,placed,345.27,152.77,20240812_rs12_8--RS1220240812_run_tutorial_01,lab model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,hindJointL,placed,425.59,175.66,practice_vary,shared model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,hindJointR,placed,447.64,141.3,practice_vary,shared model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,redLED,placed,370.08,150.22,20240812_rs12_8--RS1220240812_run_tutorial_01,lab model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,spine2,placed,413.52,149.46,practice_vary,shared model,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,tailBase,placed,465.98,181.41,claude,claude,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,tailMid,placed,477.13,229.71,claude,claude,edeno
+6c600e9e9f4e5e9ef7e9c35234771ee8,20240812_RS12_08_r4,4514,tailTip,placed,473.08,278.62,claude,claude,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,greenLED,placed,542.08,406.74,practice_vary_room,shared model,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,hindJointL,placed,526.54,387.71,practice_vary_room,shared model,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,hindJointR,placed,510.78,409.2,practice_vary_room,shared model,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,nose,hidden,,,practice_vary_room,shared model,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,redLED,placed,560.32,408.84,practice_vary_room,shared model,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,tailBase,placed,494.21,394.45,practice_vary_room,shared model,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,tailMid,hidden,,,claude,claude,edeno
+3682fa1ef6ee25885c01ad555c5b9e40,20211128_CH65_01_r1,4329,tailTip,hidden,,,claude,claude,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,greenLED,placed,188.69,146.9,practice_vary_room,shared model,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,hindJointL,hidden,,,claude,claude,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,hindJointR,hidden,,,practice_vary_room,shared model,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,nose,hidden,,,practice_vary_room,shared model,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,redLED,placed,194.05,172.77,practice_vary_room,shared model,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,spine1,hidden,,,practice_vary_room,shared model,edeno
+80430c31d4793bd291d24cab2f8668a8,20220413_june_05_s3,14579,spine2,hidden,,,practice_vary_room,shared model,edeno
+f63b8a265888f5d842ee7259736f8cfc,20250616_SC104_05_s3,2191,greenLED,placed,133.59,134.87,practice_vary_room,shared model,edeno
+f63b8a265888f5d842ee7259736f8cfc,20250616_SC104_05_s3,2191,redLED,hidden,,,edeno,human,edeno
+f63b8a265888f5d842ee7259736f8cfc,20250616_SC104_05_s3,2191,tailBase,placed,216.11,116.24,claude,claude,edeno
+f63b8a265888f5d842ee7259736f8cfc,20250616_SC104_05_s3,2191,tailMid,placed,254.77,114.13,claude,claude,edeno
+f63b8a265888f5d842ee7259736f8cfc,20250616_SC104_05_s3,2191,tailTip,placed,287.98,140.69,claude,claude,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,earL,hidden,,,20250521_rs38_10--RS3820250521_complexrun_tutorial_01,lab model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,earR,placed,329.96,163.92,practice_vary_room,shared model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,greenLED,placed,306.65,164.76,practice_vary_room,shared model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,redLED,placed,328.11,169.19,practice_vary_room,shared model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,spine1,hidden,,,20250521_rs38_10--RS3820250521_complexrun_tutorial_01,lab model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,tailBase,placed,301.23,177.34,practice_vary_room,shared model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,tailMid,placed,265.88,182.83,practice_vary_room,shared model,edeno
+f40e5a36b4477f2fe86691c6c475192e,20250521_RS38_10_r5,8532,tailTip,placed,253.04,206.45,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,earL,hidden,,,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,earR,placed,748.19,342.08,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,greenLED,placed,752.77,364.39,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,hindJointR,placed,741.63,328.21,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,redLED,placed,756.47,343.76,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,spine1,placed,761.45,333.82,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,spine2,placed,768.2,326.76,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,tailBase,placed,706.28,320.76,practice_vary_room,shared model,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,tailMid,placed,664.12,315.53,claude,claude,edeno
+1df3d6330638308ae25690382a20524e,20250228_RS34_04_r2,2279,tailTip,placed,626.23,313.71,practice_vary_room,shared model,edeno
+64910e85349c298ef12ae004cfe482a7,20241001_SC80_06_r3,1274,greenLED,placed,380.16,141.66,practice_vary_room,shared model,edeno
+64910e85349c298ef12ae004cfe482a7,20241001_SC80_06_r3,1274,redLED,hidden,,,edeno,human,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,greenLED,hidden,,,edeno,human,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,hindJointL,hidden,,,20250616_sc104_6--IHKA_run_SA_SA_params_01,lab model,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,hindJointR,hidden,,,20250616_sc104_6--IHKA_run_SA_SA_params_01,lab model,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,redLED,hidden,,,edeno,human,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,tailBase,placed,800.32,627.2,claude,claude,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,tailMid,placed,807.5,608.91,claude,claude,edeno
+92f08a06639a103a06ab1f61c7f0e3ab,20250616_SC104_06_r3,4922,tailTip,placed,805.65,584.69,claude,claude,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,earL,placed,145.24,164.15,practice_vary_room,shared model,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,earR,placed,126.74,167.7,practice_vary_room,shared model,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,greenLED,placed,146.65,184.26,practice_vary_room,shared model,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,hindJointR,placed,145.71,142.91,practice_vary_room,shared model,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,redLED,placed,135.6,163.45,practice_vary_room,shared model,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,tailBase,placed,187.91,159.85,practice_vary_room,shared model,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,tailMid,placed,225.9,155.0,claude,claude,edeno
+a77cce8e21dd4da968d8707b39c52740,20240627_RS10_06_r3,8133,tailTip,placed,267.28,151.87,practice_vary_room,shared model,edeno
+0f18a72403ff4f1867d4c8b53ca5142f,20240812_RS12_08_r4,6154,earL,hidden,,,practice_vary_room,shared model,edeno
+0f18a72403ff4f1867d4c8b53ca5142f,20240812_RS12_08_r4,6154,greenLED,placed,247.5,169.77,practice_vary_room,shared model,edeno
+0f18a72403ff4f1867d4c8b53ca5142f,20240812_RS12_08_r4,6154,hindJointL,hidden,,,practice_vary_room,shared model,edeno
+0f18a72403ff4f1867d4c8b53ca5142f,20240812_RS12_08_r4,6154,redLED,placed,268.71,153.89,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,earL,placed,908.01,165.65,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,earR,placed,909.94,148.58,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,greenLED,placed,894.33,159.69,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,hindJointL,placed,920.28,179.78,20250519_sc100_6--IHKA_run_SA_SA_params_01,lab model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,redLED,placed,909.36,156.27,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,spine1,placed,916.71,158.56,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,spine2,placed,923.93,159.5,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,tailBase,placed,925.68,206.07,practice_vary_room,shared model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,tailMid,placed,929.01,236.57,20250519_sc100_6--IHKA_run_SA_SA_params_01,lab model,edeno
+1207a983ba9a63049c052dacfda1d9d9,20250519_SC100_06_r3,2564,tailTip,placed,927.36,279.51,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,earL,placed,639.43,392.05,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,earR,placed,618.55,382.42,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,greenLED,placed,614.17,405.88,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,hindJointL,placed,644.78,344.86,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,hindJointR,placed,614.18,363.3,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,nose,hidden,,,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,redLED,placed,629.18,386.42,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,spine1,placed,633.1,377.1,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,spine2,placed,634.77,367.1,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,tailBase,placed,602.12,339.52,practice_vary_room,shared model,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,tailMid,placed,559.62,320.89,claude,claude,edeno
+775b079f46e652a5c55c28ce597f6e44,20251121_RS50_04_r2,336,tailTip,placed,518.69,321.88,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,earL,placed,175.89,254.49,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,earR,placed,174.89,282.33,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,greenLED,placed,199.51,277.35,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,hindJointR,placed,155.09,291.06,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,redLED,placed,180.86,267.45,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,spine1,placed,162.51,258.73,practice_vary_room,shared model,edeno
+56a856d52b9ce667f96dd5f2b95d0aab,20260504_RS63_08_r4,8282,spine2,placed,151.09,258.11,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,earL,placed,125.41,533.63,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,earR,hidden,,,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,greenLED,placed,130.13,544.0,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,redLED,placed,117.89,538.13,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,spine1,placed,117.89,531.98,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,tailBase,placed,113.09,493.72,practice_vary_room,shared model,edeno
+ea98f71c1aa913168e0a3622b03e4438,20230909_SC1000_02_r1,2793,tailMid,placed,113.61,475.47,20230909_sc1000_2--allRuns_allRuns_00,lab model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,earL,hidden,,,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,earR,hidden,,,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,greenLED,hidden,,,edeno,human,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,hindJointL,placed,303.2,54.62,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,redLED,placed,289.05,30.56,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,spine1,placed,296.96,24.05,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,spine2,placed,301.87,21.67,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,tailBase,placed,319.07,69.04,practice_vary_room,shared model,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,tailMid,placed,324.23,101.04,claude,claude,edeno
+420248dff41b650eb6a6a58dd30ce5e5,20250630_SC101_10_r5,9979,tailTip,placed,311.7,126.72,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,earL,hidden,,,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,earR,hidden,,,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,greenLED,placed,807.18,118.42,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,hindJointL,placed,788.51,197.37,claude,claude,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,hindJointR,placed,815.86,194.31,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,redLED,placed,810.98,142.35,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,spine1,placed,808.86,159.72,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,tailBase,placed,799.47,227.07,practice_vary_room,shared model,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,tailMid,placed,802.03,257.72,claude,claude,edeno
+2f71494603be96c6c4de4aef34c42392,20211111_fig_12_r6,159,tailTip,placed,794.66,288.7,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,earL,placed,300.75,31.71,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,earR,placed,318.49,29.04,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,greenLED,placed,308.18,15.31,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,hindJointL,hidden,,,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,hindJointR,hidden,,,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,redLED,placed,309.44,31.0,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,spine1,placed,312.05,37.43,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,spine2,placed,315.0,43.01,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,tailBase,placed,299.45,83.91,practice_vary_room,shared model,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,tailMid,placed,301.99,125.3,claude,claude,edeno
+8566a7c74f82ead7af861c119250a40d,20250630_SC101_10_r5,12421,tailTip,placed,302.8,157.86,claude,claude,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,earL,hidden,,,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,earR,hidden,,,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,greenLED,placed,240.97,115.58,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,hindJointL,placed,228.54,171.92,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,hindJointR,placed,251.37,172.47,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,redLED,placed,241.34,132.4,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,spine1,placed,240.18,143.38,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,spine2,placed,237.65,150.53,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,tailBase,placed,241.02,207.69,practice_vary_room,shared model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,tailMid,placed,244.65,234.35,20250217_sc92_11--IHKA_run_SA_SA_params_01,lab model,edeno
+4b0b1ebd06c92f6bcd5c9ea71fe6ba20,20250217_SC92_11_r5,5215,tailTip,placed,231.44,263.3,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,earL,hidden,,,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,earR,hidden,,,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,greenLED,placed,246.33,123.05,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,hindJointL,placed,246.62,195.1,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,hindJointR,placed,273.49,192.5,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,redLED,placed,245.3,138.27,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,spine1,placed,253.5,160.73,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,spine2,placed,254.18,170.67,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,tailBase,placed,263.89,219.75,practice_vary_room,shared model,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,tailMid,placed,270.21,254.89,claude,claude,edeno
+6c2c224b4d1be3d0676bb9db91491cba,20211103_fig_04_r2,173,tailTip,placed,256.55,280.71,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,greenLED,placed,508.28,393.91,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,hindJointL,placed,480.51,395.71,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,hindJointR,placed,491.12,414.38,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,redLED,placed,530.17,395.79,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,spine1,placed,501.02,393.11,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,spine2,placed,496.35,393.89,practice_vary_room,shared model,edeno
+e8bf5b999522339df7514a146d6bc86c,20211128_CH65_01_r1,2099,tailBase,placed,463.69,417.61,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,earL,hidden,,,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,earR,hidden,,,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,greenLED,placed,372.37,138.52,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,hindJointL,placed,375.7,213.24,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,hindJointR,placed,396.33,211.35,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,redLED,placed,377.58,160.4,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,spine1,placed,381.04,177.76,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,spine2,placed,382.36,188.15,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,tailBase,placed,389.75,241.26,practice_vary_room,shared model,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,tailMid,placed,397.35,266.73,claude,claude,edeno
+aba4bd97ee9172f7c7eadd046017dbad,20210529_J16_02_r1,2408,tailTip,placed,379.32,288.46,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,earL,hidden,,,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,earR,hidden,,,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,greenLED,placed,270.41,643.2,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,redLED,placed,294.69,655.18,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,spine1,placed,302.6,662.53,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,spine2,placed,308.49,664.19,practice_vary_room,shared model,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,tailBase,placed,333.2,658.96,claude,claude,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,tailMid,placed,357.76,636.87,claude,claude,edeno
+ae4def5d56ba75ad24bbe612c2a7a65b,20201028_senor_04_r2,4310,tailTip,placed,356.75,611.15,claude,claude,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,earL,hidden,,,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,earR,hidden,,,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,greenLED,placed,886.4,174.45,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,hindJointL,placed,928.54,180.65,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,redLED,placed,901.25,164.97,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,spine1,placed,914.27,156.38,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,spine2,placed,926.21,154.4,practice_vary_room,shared model,edeno
+4a25e82f0c5c9f97136abdde94411b59,20250616_SC104_06_r3,1349,tailBase,hidden,,,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,earL,hidden,,,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,greenLED,placed,950.2,407.63,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,hindJointL,placed,916.6,338.57,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,hindJointR,placed,912.48,359.98,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,redLED,placed,950.05,392.17,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,tailBase,placed,879.99,346.27,practice_vary_room,shared model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,tailMid,placed,841.67,347.21,20230606_sc38_2--allRuns_allRuns_00,lab model,edeno
+7dabd95884e862b137905e42acbc9572,20230606_SC38_02_r1,3566,tailTip,placed,809.17,358.98,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,earL,placed,277.16,113.17,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,earR,placed,268.97,131.81,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,greenLED,placed,285.23,133.01,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,redLED,placed,275.0,123.77,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,spine1,placed,264.81,116.93,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,spine2,placed,257.4,117.15,practice_vary_room,shared model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,tailBase,placed,236.09,146.99,20231007_sc1002_10--allRuns_allRuns_00,lab model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,tailMid,placed,242.64,172.25,20231007_sc1002_10--allRuns_allRuns_00,lab model,edeno
+e4b7b4ae2546c7e9772ec63f48b1bf6d,20231007_SC1002_10_r5,4043,tailTip,placed,245.54,193.25,claude,claude,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,earL,placed,470.52,494.09,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,earR,placed,473.6,515.24,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,greenLED,placed,499.24,502.56,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,hindJointL,placed,417.76,487.99,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,hindJointR,placed,416.07,520.16,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,redLED,placed,480.57,504.49,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,spine1,placed,459.24,505.0,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,spine2,placed,448.85,506.35,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,tailBase,placed,379.28,501.84,practice_vary_room,shared model,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,tailMid,placed,331.36,502.69,claude,claude,edeno
+40855ac9e0946c2015e9dbb072372204,20250228_RS34_04_r2,8545,tailTip,placed,287.7,497.83,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,earL,hidden,,,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,earR,hidden,,,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,greenLED,placed,235.86,565.58,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,hindJointL,placed,235.96,526.16,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,redLED,placed,234.45,553.34,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,spine1,placed,231.81,546.15,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,tailBase,placed,232.43,505.14,practice_vary_room,shared model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,tailMid,placed,229.94,476.94,20230909_sc1000_2--allRuns_allRuns_00,lab model,edeno
+2890e587420657b9807a02c956f219fd,20230909_SC1000_02_r1,5573,tailTip,placed,230.79,454.89,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,earL,placed,235.01,107.38,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,earR,placed,252.26,93.52,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,greenLED,placed,230.36,82.14,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,hindJointL,placed,247.46,134.45,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,hindJointR,placed,261.49,132.09,20241111_sc85_2--IHKA_run_SA_SA_params_01,lab model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,redLED,placed,239.78,96.7,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,spine1,placed,249.25,110.76,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,spine2,placed,250.95,118.91,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,tailBase,placed,251.94,161.34,practice_vary_room,shared model,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,tailMid,placed,245.12,193.03,claude,claude,edeno
+edbcdd63752fce02ac2cd605a680a826,20241111_SC85_02_r1,2049,tailTip,placed,250.57,222.46,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,earL,placed,1071.41,600.32,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,earR,hidden,,,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,greenLED,placed,1090.53,585.17,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,hindJointL,placed,1063.88,645.47,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,hindJointR,placed,1091.88,642.79,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,redLED,placed,1085.32,599.9,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,spine1,placed,1080.21,612.39,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,spine2,placed,1079.72,621.18,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,tailBase,placed,1091.66,690.17,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,tailMid,placed,1120.79,693.24,practice_vary_room,shared model,edeno
+30aafa42d12ac164b04a938aa42e5512,20250519_SC100_06_r3,3786,tailTip,placed,1128.76,665.18,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,earL,placed,140.39,137.55,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,earR,placed,146.09,157.38,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,greenLED,placed,166.51,142.06,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,hindJointL,placed,102.95,184.02,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,hindJointR,placed,136.74,182.31,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,redLED,placed,147.24,144.53,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,spine1,placed,132.87,147.33,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,spine2,placed,124.01,153.24,practice_vary_room,shared model,edeno
+e1269b879ce7e91e5b57e2d3c0f8d6e2,20241118_RS24_08_r4,8712,tailBase,placed,129.41,226.48,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,earL,placed,633.44,423.95,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,earR,placed,608.89,420.79,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,greenLED,placed,609.4,440.71,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,hindJointL,placed,595.08,372.28,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,hindJointR,placed,594.75,404.78,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,nose,placed,628.2,454.54,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,redLED,placed,618.7,423.08,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,spine1,placed,624.55,407.97,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,spine2,placed,622.28,398.88,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,tailBase,placed,549.9,387.33,practice_vary_room,shared model,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,tailMid,placed,503.36,389.44,claude,claude,edeno
+991894dbe56075c98ba75e12a006c506,20250521_RS38_10_r5,7258,tailTip,placed,462.56,387.95,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,earL,placed,102.39,529.7,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,earR,placed,93.71,514.81,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,greenLED,placed,80.86,534.39,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,hindJointL,placed,130.02,528.59,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,hindJointR,placed,123.44,500.34,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,redLED,placed,96.17,520.8,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,spine1,placed,103.19,519.37,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,spine2,placed,108.57,515.9,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,tailBase,placed,159.79,509.43,practice_vary_room,shared model,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,tailMid,placed,195.94,523.17,claude,claude,edeno
+4ab74e08ac1c21915b8babb2b28302fb,20250129_RS25_04_r2,3553,tailTip,placed,231.38,528.18,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,earL,hidden,,,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,earR,hidden,,,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,greenLED,placed,1112.06,547.65,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,hindJointL,placed,1078.38,600.41,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,hindJointR,placed,1100.08,604.49,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,redLED,placed,1103.51,561.13,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,spine1,placed,1096.46,574.6,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,spine2,placed,1093.07,582.26,practice_vary_room,shared model,edeno
+603adc855ef4057b11680159326b415e,20230909_SC1001_02_r1,1699,tailBase,placed,1085.56,630.17,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,earL,placed,284.82,248.51,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,earR,placed,265.77,247.69,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,greenLED,placed,273.72,264.59,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,hindJointL,placed,288.21,212.1,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,hindJointR,placed,267.09,212.13,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,redLED,placed,275.44,249.34,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,spine1,placed,277.56,239.71,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,spine2,placed,278.02,231.4,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,tailBase,placed,277.19,183.13,practice_vary_room,shared model,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,tailMid,placed,282.15,135.2,claude,claude,edeno
+042bfa2326388fce8145ad40ad8fdb9f,20260416_SC144_10_r5,6717,tailTip,placed,283.12,66.3,claude,claude,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,greenLED,placed,171.47,114.35,practice_vary_room,shared model,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,hindJointL,placed,214.11,209.37,practice_vary_room,shared model,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,hindJointR,placed,247.63,179.11,practice_vary_room,shared model,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,redLED,placed,178.03,150.03,practice_vary_room,shared model,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,spine1,placed,202.76,163.89,practice_vary_room,shared model,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,spine2,placed,212.0,174.55,practice_vary_room,shared model,edeno
+3d7e817014bef299562b18a36477608e,20220413_june_05_s3,8126,tailBase,placed,246.83,217.58,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,earL,hidden,,,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,earR,placed,792.18,624.44,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,greenLED,placed,808.2,636.51,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,hindJointL,placed,818.8,601.04,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,hindJointR,placed,788.27,594.19,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,redLED,placed,805.73,623.64,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,spine1,placed,799.57,618.39,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,spine2,placed,798.23,610.72,practice_vary_room,shared model,edeno
+a0541ded959e086a5a27d30ce05689f1,20230607_SC38_06_r3,2081,tailBase,placed,809.8,567.41,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,earL,placed,753.22,590.07,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,earR,placed,769.0,581.22,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,greenLED,placed,750.43,565.59,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,hindJointL,placed,786.67,630.51,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,hindJointR,placed,806.85,608.17,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,redLED,placed,752.82,575.46,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,spine1,placed,768.21,597.4,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,spine2,placed,775.02,603.5,practice_vary_room,shared model,edeno
+4f8917d0549d786149ba3f3f8bda11e4,20230606_SC38_02_r1,2723,tailBase,placed,815.43,644.83,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,earL,hidden,,,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,earR,hidden,,,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,greenLED,placed,404.03,130.71,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,redLED,placed,392.77,123.03,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,spine1,placed,383.61,123.94,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,spine2,placed,376.03,123.06,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,tailBase,hidden,,,practice_vary_room,shared model,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,tailMid,hidden,,,claude,claude,edeno
+b5515a9ac1476d432f451944df5e5fa4,20231007_SC1002_10_r5,4483,tailTip,hidden,,,practice_vary_room,shared model,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,earL,hidden,,,practice_vary_room,shared model,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,greenLED,placed,695.16,724.76,practice_vary_room,shared model,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,hindJointL,placed,681.54,642.78,claude,claude,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,hindJointR,placed,659.69,645.2,claude,claude,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,redLED,placed,703.6,703.85,practice_vary_room,shared model,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,tailBase,hidden,,,claude,claude,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,tailMid,placed,661.77,589.36,claude,claude,edeno
+28c0079b5ebbb7d27b2f546bbaea99d1,20211111_fig_12_r6,8362,tailTip,placed,655.87,562.65,claude,claude,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,greenLED,placed,389.46,312.07,practice_vary_room,shared model,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,hindJointL,placed,396.45,244.65,claude,claude,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,hindJointR,placed,377.13,246.8,claude,claude,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,redLED,placed,389.38,284.91,practice_vary_room,shared model,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,tailBase,placed,388.3,220.49,claude,claude,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,tailMid,placed,385.23,192.44,claude,claude,edeno
+fc3bb10e7359fd1273ecddc3b6fd7e19,20210529_J16_02_r1,12207,tailTip,placed,405.09,169.52,claude,claude,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,earL,hidden,,,practice_vary_room,shared model,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,earR,hidden,,,practice_vary_room,shared model,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,greenLED,placed,209.61,428.87,practice_vary_room,shared model,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,hindJointL,placed,214.64,374.04,practice_vary_room,shared model,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,hindJointR,placed,194.48,373.12,practice_vary_room,shared model,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,redLED,placed,200.23,413.27,practice_vary_room,shared model,edeno
+dec27a5690da793a0703511dd04bfe61,20201028_senor_04_r2,5395,spine1,placed,203.31,393.62,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,earL,hidden,,,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,earR,placed,658.65,470.1,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,greenLED,placed,671.17,453.53,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,hindJointL,placed,616.24,450.38,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,hindJointR,placed,615.66,480.31,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,nose,hidden,,,20250602_rs39_6--RS3920250602_complexrun_tutorial_01,lab model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,redLED,placed,648.11,456.99,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,spine1,placed,646.24,466.46,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,spine2,placed,638.02,467.38,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,tailBase,placed,573.21,465.42,practice_vary_room,shared model,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,tailMid,placed,522.3,454.63,claude,claude,edeno
+0430ff5f0dfbb5267f8a6f05d44348cb,20250602_RS39_06_r3,5541,tailTip,placed,485.19,431.55,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,earL,placed,188.1,251.05,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,earR,hidden,,,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,greenLED,placed,161.83,219.44,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,hindJointL,placed,245.53,260.0,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,hindJointR,placed,247.11,223.53,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,nose,placed,159.12,242.49,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,redLED,placed,191.57,229.12,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,spine1,placed,206.07,238.51,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,spine2,placed,219.32,237.83,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,tailBase,placed,297.46,250.54,practice_vary_room,shared model,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,tailMid,placed,352.82,253.13,claude,claude,edeno
+0365d4ccd681e9ecd451811767b7f813,20250413_RS35_06_r3,4569,tailTip,placed,396.9,249.65,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,earL,hidden,,,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,greenLED,placed,437.57,335.06,claude,claude,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,hindJointL,hidden,,,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,hindJointR,hidden,,,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,redLED,placed,451.04,318.22,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,spine1,hidden,,,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,spine2,hidden,,,practice_vary_room,shared model,edeno
+bc6cbba6508f0e4f0d9faa76666b90d4,20261109_Aro_03_s2,1937,tailBase,hidden,,,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,earL,hidden,,,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,earR,hidden,,,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,greenLED,placed,260.65,425.47,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,hindJointL,placed,267.33,345.85,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,hindJointR,placed,233.6,345.21,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,redLED,placed,247.65,411.3,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,spine1,placed,249.15,387.55,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,spine2,placed,250.59,376.68,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,tailBase,placed,232.03,302.02,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,tailMid,placed,185.67,334.28,practice_vary_room,shared model,edeno
+f04bb8b910d8f862ec24da5c4ce99c74,20231107_BS28_05_s3,9138,tailTip,placed,174.29,393.25,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,greenLED,hidden,,,edeno,human,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,hindJointL,placed,244.26,192.04,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,hindJointR,placed,274.4,185.02,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,redLED,placed,254.87,123.65,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,spine1,placed,255.58,152.5,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,spine2,placed,252.28,161.52,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,tailBase,placed,265.56,222.34,practice_vary_room,shared model,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,tailMid,placed,261.45,248.39,claude,claude,edeno
+b701c799bee30bf15e34127b5446b8a7,20211103_fig_04_r2,1121,tailTip,hidden,,,claude,claude,edeno
+ad10a76078b09b439004e0bdb7790fd2,20260920_Peter_03_s2,17355,greenLED,hidden,,,edeno,human,edeno
+ad10a76078b09b439004e0bdb7790fd2,20260920_Peter_03_s2,17355,redLED,placed,322.69,262.59,practice_vary_room,shared model,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,greenLED,hidden,,,edeno,human,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,hindJointL,placed,522.19,121.28,practice_vary_room,shared model,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,redLED,placed,497.65,136.71,practice_vary_room,shared model,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,spine1,placed,500.54,121.71,practice_vary_room,shared model,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,spine2,placed,501.81,115.2,practice_vary_room,shared model,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,tailBase,placed,539.99,118.96,practice_vary_room,shared model,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,tailMid,placed,538.65,144.81,claude,claude,edeno
+70d8e29f8339a1b2a30b995559a591ad,20241111_SC85_02_r1,1038,tailTip,placed,517.71,167.01,claude,claude,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,greenLED,hidden,,,edeno,human,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,hindJointL,placed,178.97,394.28,practice_vary_room,shared model,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,hindJointR,placed,160.89,373.08,practice_vary_room,shared model,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,redLED,placed,116.4,396.36,practice_vary_room,shared model,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,spine1,placed,140.76,393.81,practice_vary_room,shared model,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,spine2,placed,150.44,393.07,practice_vary_room,shared model,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,tailBase,placed,195.03,360.16,practice_vary_room,shared model,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,tailMid,placed,221.08,346.21,claude,claude,edeno
+ecdf0bf12ef0892305260711bf0f681c,20210711_j16_04_r2,7036,tailTip,placed,244.89,335.03,practice_vary_room,shared model,edeno
+dca033f5494c439f2b1259b96586366a,20230607_SC38_06_r3,1651,greenLED,placed,735.9,590.88,claude,claude,edeno
+dca033f5494c439f2b1259b96586366a,20230607_SC38_06_r3,1651,hindJointR,placed,797.02,594.76,claude,claude,edeno
+dca033f5494c439f2b1259b96586366a,20230607_SC38_06_r3,1651,redLED,placed,739.78,586.03,claude,claude,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,greenLED,placed,149.67,280.85,claude,claude,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,hindJointL,hidden,,,practice_vary_room,shared model,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,hindJointR,hidden,,,practice_vary_room,shared model,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,redLED,hidden,,,edeno,human,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,tailBase,placed,240.7,258.98,practice_vary_room,shared model,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,tailMid,placed,254.53,298.2,practice_vary_room,shared model,edeno
+3ccd311e407ec30094376f2902abaee2,20250616_SC104_05_s3,16,tailTip,placed,240.61,327.13,practice_vary_room,shared model,edeno
+78c1419943da6aeef0f7cd883f9f07bc,20260920_Peter_03_s2,12102,greenLED,placed,295.62,225.29,practice_vary_room,shared model,edeno
+78c1419943da6aeef0f7cd883f9f07bc,20260920_Peter_03_s2,12102,redLED,placed,316.8,229.14,practice_vary_room,shared model,edeno
+78c1419943da6aeef0f7cd883f9f07bc,20260920_Peter_03_s2,12102,tailBase,placed,368.4,220.34,practice_vary_room,shared model,edeno
+78c1419943da6aeef0f7cd883f9f07bc,20260920_Peter_03_s2,12102,tailMid,placed,414.46,174.05,claude,claude,edeno
+78c1419943da6aeef0f7cd883f9f07bc,20260920_Peter_03_s2,12102,tailTip,placed,432.47,257.92,claude,claude,edeno
+cc24dc32bba7835759f942fbdd5c986a,20231107_BS28_08_r4,2544,greenLED,placed,445.93,200.39,practice_vary_room,shared model,edeno
+cc24dc32bba7835759f942fbdd5c986a,20231107_BS28_08_r4,2544,redLED,placed,448.38,207.62,practice_vary_room,shared model,edeno
+cc24dc32bba7835759f942fbdd5c986a,20231107_BS28_08_r4,2544,tailBase,placed,445.23,182.62,practice_vary_room,shared model,edeno
+cc24dc32bba7835759f942fbdd5c986a,20231107_BS28_08_r4,2544,tailMid,placed,445.35,147.29,practice_vary_room,shared model,edeno
+cc24dc32bba7835759f942fbdd5c986a,20231107_BS28_08_r4,2544,tailTip,placed,413.21,116.42,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,greenLED,placed,1048.03,735.66,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,hindJointL,placed,1018.77,699.15,claude,claude,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,hindJointR,placed,1011.06,721.31,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,redLED,placed,1067.71,742.11,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,spine1,placed,1031.79,724.16,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,spine2,placed,1027.21,721.2,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,tailBase,placed,988.27,695.66,practice_vary_room,shared model,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,tailMid,placed,957.34,670.22,claude,claude,edeno
+bf888024df69a230dd090ebc93db8b08,20250628_SC104_06_r3,750,tailTip,placed,928.46,644.53,practice_vary_room,shared model,edeno
+59e66ea33aa7c7e603d1d8d1d3495dbd,20211110_fig_11_s6,1110,greenLED,placed,158.49,109.92,practice_vary_room,shared model,edeno
+59e66ea33aa7c7e603d1d8d1d3495dbd,20211110_fig_11_s6,1110,redLED,placed,154.02,149.59,practice_vary_room,shared model,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,greenLED,placed,406.13,545.78,practice_vary_room,shared model,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,hindJointL,placed,504.94,470.73,practice_vary_room,shared model,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,hindJointR,placed,499.36,386.55,practice_vary_room,shared model,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,redLED,hidden,,,edeno,human,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,spine1,placed,428.67,441.75,practice_vary_room,shared model,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,spine2,placed,443.76,425.94,practice_vary_room,shared model,edeno
+1be362d5162cd51d923579a11baf6797,20260417_SC144_13_h1,8220,tailBase,placed,580.93,410.38,practice_vary_room,shared model,edeno
+b8345162874665fe39c4accd5e2fa857,20211128_CH65_01_r1,2970,greenLED,placed,466.71,415.31,practice_vary_room,shared model,edeno
+b8345162874665fe39c4accd5e2fa857,20211128_CH65_01_r1,2970,hindJointL,placed,475.1,407.42,practice_vary_room,shared model,edeno
+b8345162874665fe39c4accd5e2fa857,20211128_CH65_01_r1,2970,redLED,placed,476.47,434.62,practice_vary_room,shared model,edeno
+b8345162874665fe39c4accd5e2fa857,20211128_CH65_01_r1,2970,tailBase,placed,480.42,384.82,practice_vary_room,shared model,edeno
+b8345162874665fe39c4accd5e2fa857,20211128_CH65_01_r1,2970,tailMid,placed,501.23,381.94,edeno,human,edeno
+b8345162874665fe39c4accd5e2fa857,20211128_CH65_01_r1,2970,tailTip,placed,530.15,395.2,edeno,human,edeno
+97a64d8aae58728e5c29f66223b48d8c,20211110_fig_11_s6,1590,greenLED,placed,158.1,110.25,practice_vary_room,shared model,edeno
+97a64d8aae58728e5c29f66223b48d8c,20211110_fig_11_s6,1590,redLED,placed,154.65,149.56,practice_vary_room,shared model,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,greenLED,placed,408.02,545.24,practice_vary_room,shared model,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,hindJointL,placed,505.21,473.64,practice_vary_room,shared model,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,hindJointR,placed,495.43,387.42,practice_vary_room,shared model,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,redLED,hidden,,,edeno,human,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,spine1,placed,429.09,444.37,practice_vary_room,shared model,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,spine2,placed,444.14,427.71,practice_vary_room,shared model,edeno
+1e83701abd9b92f0e46dd24b443ad904,20260417_SC144_13_h1,2310,tailBase,placed,584.41,411.87,practice_vary_room,shared model,edeno
+0cf4e6d93f2108c72bac1c3fae12c154,20260223_Charlie_03_s2,12515,greenLED,placed,454.35,412.1,practice_vary_room,shared model,claude
+0cf4e6d93f2108c72bac1c3fae12c154,20260223_Charlie_03_s2,12515,redLED,hidden,,,claude,human,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,greenLED,hidden,,,claude,human,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,hindJointL,placed,234.21,462.66,practice_vary_room,shared model,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,hindJointR,placed,263.03,457.14,practice_vary_room,shared model,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,redLED,placed,202.62,419.16,practice_vary_room,shared model,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,spine2,placed,243.67,440.7,practice_vary_room,shared model,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,tailBase,placed,243.25,493.71,practice_vary_room,shared model,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,tailMid,placed,244.28,528.72,claude,claude,claude
+4d9e6925db1b0f0da03a957071e7c0c1,20201103_peanut_04_r2,6134,tailTip,placed,247.09,563.02,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,earL,placed,367.01,155.37,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,earR,placed,386.83,138.44,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,greenLED,hidden,,,claude,human,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,hindJointL,placed,404.86,193.96,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,hindJointR,placed,426.36,160.87,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,redLED,placed,372.25,135.05,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,spine1,placed,386.09,157.15,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,spine2,placed,395.81,162.08,practice_vary_room,shared model,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,tailBase,placed,451.44,200.38,claude,claude,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,tailMid,placed,489.87,183.89,claude,claude,claude
+8e51e6ac77716a601243209a6d33653e,20250521_RS38_10_r5,5808,tailTip,placed,528.91,186.26,claude,claude,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,greenLED,hidden,,,claude,human,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,hindJointL,placed,780.55,327.74,practice_vary_room,shared model,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,hindJointR,placed,785.34,362.79,practice_vary_room,shared model,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,redLED,placed,840.89,333.4,practice_vary_room,shared model,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,spine1,placed,823.42,338.83,practice_vary_room,shared model,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,spine2,placed,814.9,342.66,practice_vary_room,shared model,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,tailBase,placed,738.75,348.56,practice_vary_room,shared model,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,tailMid,placed,692.2,351.93,claude,claude,claude
+05cfb97b77f7ea84c0e3d4102ac8bad1,20240812_RS12_08_r4,7341,tailTip,placed,646.21,355.64,practice_vary_room,shared model,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,greenLED,placed,750.71,384.41,practice_vary_room,shared model,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,hindJointL,placed,763.25,408.92,claude,claude,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,redLED,hidden,,,claude,human,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,spine1,placed,763.87,384.68,practice_vary_room,shared model,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,spine2,placed,769.44,389.6,practice_vary_room,shared model,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,tailBase,placed,792.36,435.23,practice_vary_room,shared model,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,tailMid,placed,817.59,464.23,claude,claude,claude
+0b50596ef8b46fad74647738ca3192db,20250628_SC104_06_r3,3623,tailTip,placed,828.3,500.27,claude,claude,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,greenLED,placed,320.08,261.19,practice_vary_room,shared model,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,hindJointL,placed,323.34,307.6,practice_vary_room,shared model,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,hindJointR,placed,355.39,318.39,practice_vary_room,shared model,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,redLED,hidden,,,claude,human,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,spine1,placed,340.39,287.88,practice_vary_room,shared model,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,spine2,placed,343.42,293.05,practice_vary_room,shared model,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,tailBase,placed,319.5,346.89,practice_vary_room,shared model,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,tailMid,placed,310.11,376.45,claude,claude,claude
+314f564c22338edae4208e6ac749365e,20250922_SC127_10_r5,7733,tailTip,placed,281.88,383.99,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,earL,placed,427.51,282.66,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,earR,placed,451.04,284.19,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,greenLED,placed,438.59,255.02,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,hindJointL,placed,420.21,330.58,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,hindJointR,placed,448.94,330.99,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,redLED,placed,440.62,279.28,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,spine1,placed,438.19,293.87,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,spine2,placed,437.7,303.02,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,tailBase,placed,431.44,369.44,practice_vary_room,shared model,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,tailMid,placed,427.09,407.89,claude,claude,claude
+f497630c6420548446c2d2ef6ae4e414,20250129_RS25_04_r2,7617,tailTip,placed,429.58,446.35,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,earL,placed,109.07,480.2,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,earR,placed,105.77,454.92,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,greenLED,hidden,,,claude,human,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,hindJointL,placed,162.82,483.78,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,hindJointR,placed,163.4,447.85,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,redLED,placed,99.09,463.91,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,spine1,placed,117.28,467.28,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,spine2,placed,128.46,466.1,practice_vary_room,shared model,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,tailBase,placed,213.53,468.39,claude,claude,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,tailMid,placed,252.19,473.48,claude,claude,claude
+56a812921027f6ff2ffe6993859649d4,20260504_RS63_08_r4,1923,tailTip,placed,291.2,470.11,claude,claude,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,greenLED,hidden,,,claude,human,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,hindJointL,placed,262.46,416.72,practice_vary_room,shared model,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,hindJointR,placed,264.03,388.32,practice_vary_room,shared model,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,redLED,placed,208.59,363.59,practice_vary_room,shared model,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,spine1,placed,229.93,389.07,practice_vary_room,shared model,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,spine2,placed,240.28,394.93,practice_vary_room,shared model,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,tailBase,placed,300.57,406.5,practice_vary_room,shared model,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,tailMid,placed,334.0,405.34,claude,claude,claude
+a8db1027ee6268fe1624ed409693b793,20210529_J16_02_r1,7871,tailTip,placed,366.54,401.14,practice_vary_room,shared model,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,greenLED,hidden,,,claude,human,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,hindJointL,placed,921.08,654.54,practice_vary_room,shared model,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,hindJointR,placed,948.51,673.35,practice_vary_room,shared model,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,redLED,placed,942.6,614.84,practice_vary_room,shared model,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,spine1,placed,949.1,631.0,practice_vary_room,shared model,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,spine2,placed,953.24,638.79,practice_vary_room,shared model,claude
+46059196f2fd18dc240a932125e3c316,20250519_SC100_06_r3,1820,tailBase,placed,909.26,687.83,practice_vary_room,shared model,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,greenLED,hidden,,,claude,human,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,hindJointL,placed,1086.82,686.19,claude,claude,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,hindJointR,placed,1057.78,673.75,claude,claude,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,redLED,placed,1055.7,718.56,claude,claude,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,tailBase,placed,1074.37,632.25,claude,claude,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,tailMid,placed,1070.1,597.03,claude,claude,claude
+3eda580480db0bb49812877661e4aebe,20250616_SC104_06_r3,2704,tailTip,placed,1073.54,561.72,claude,claude,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,greenLED,placed,305.36,15.23,practice_vary_room,shared model,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,hindJointL,placed,295.97,54.49,practice_vary_room,shared model,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,hindJointR,placed,322.22,60.39,practice_vary_room,shared model,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,redLED,hidden,,,claude,human,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,spine1,placed,313.66,38.53,practice_vary_room,shared model,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,spine2,placed,312.86,41.86,practice_vary_room,shared model,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,tailBase,placed,300.32,91.02,practice_vary_room,shared model,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,tailMid,placed,299.08,124.62,claude,claude,claude
+25c56d0764c7b4516824b821a1d0d652,20250630_SC101_10_r5,4408,tailTip,placed,307.68,155.88,claude,claude,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,earL,placed,223.14,574.24,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,earR,placed,224.81,548.04,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,greenLED,hidden,,,claude,human,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,hindJointL,placed,281.38,575.26,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,hindJointR,placed,280.59,540.56,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,redLED,placed,213.42,559.38,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,spine1,placed,237.86,561.25,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,spine2,placed,250.22,559.62,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,tailBase,placed,324.24,555.01,practice_vary_room,shared model,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,tailMid,placed,363.67,551.12,claude,claude,claude
+a21dc7d5d4a96355e0454c91a769e97f,20251121_RS50_04_r2,2461,tailTip,placed,389.3,552.84,practice_vary_room,shared model,claude
+b833bb672a4949acde0d43d78ba030ef,20230909_SC1000_02_r1,626,greenLED,hidden,,,claude,human,claude
+b833bb672a4949acde0d43d78ba030ef,20230909_SC1000_02_r1,626,redLED,placed,240.82,82.38,20230909_sc1000_2--allRuns_allRuns_00,lab model,claude
+b833bb672a4949acde0d43d78ba030ef,20230909_SC1000_02_r1,626,tailBase,placed,232.61,150.25,20230909_sc1000_2--allRuns_allRuns_00,lab model,claude
+b833bb672a4949acde0d43d78ba030ef,20230909_SC1000_02_r1,626,tailMid,placed,231.99,176.46,claude,claude,claude
+b833bb672a4949acde0d43d78ba030ef,20230909_SC1000_02_r1,626,tailTip,placed,226.5,201.78,20230909_sc1000_2--allRuns_allRuns_00,lab model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,earL,placed,166.98,510.85,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,earR,placed,176.95,529.03,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,greenLED,hidden,,,claude,human,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,hindJointL,placed,126.3,533.73,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,hindJointR,placed,156.73,549.5,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,redLED,placed,177.55,511.24,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,spine1,placed,160.85,523.33,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,spine2,placed,152.08,527.64,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,tailBase,placed,144.78,583.14,practice_vary_room,shared model,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,tailMid,placed,177.36,611.3,claude,claude,claude
+d2ed5804c63899ff03b24cd6ea79df76,20241020_RS21_06_r3,5339,tailTip,placed,222.38,603.65,practice_vary_room,shared model,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,greenLED,hidden,,,claude,human,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,hindJointL,placed,491.18,399.05,practice_vary_room,shared model,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,hindJointR,placed,466.47,397.19,practice_vary_room,shared model,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,redLED,placed,476.74,425.37,practice_vary_room,shared model,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,spine1,placed,473.47,413.91,practice_vary_room,shared model,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,spine2,placed,471.54,403.92,practice_vary_room,shared model,claude
+6127c38cacb604ef609ee3885c760ccc,20211128_CH65_01_r1,3710,tailBase,placed,480.06,381.07,practice_vary_room,shared model,claude
+0bf7098fa75d8f997104e109e8afe871,20260223_Charlie_03_s2,13813,greenLED,placed,468.88,421.25,practice_vary_room,shared model,claude
+0bf7098fa75d8f997104e109e8afe871,20260223_Charlie_03_s2,13813,redLED,placed,475.63,410.85,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,greenLED,placed,80.91,172.32,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,hindJointR,placed,145.73,209.25,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,redLED,placed,90.21,176.69,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,spine1,placed,115.4,189.15,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,spine2,placed,122.33,194.04,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,tailBase,placed,135.87,249.92,practice_vary_room,shared model,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,tailMid,placed,132.97,281.3,claude,claude,claude
+6a4fbe11e8ebb37a0cb23f7de0f4e386,20210529_J16_02_r1,5058,tailTip,placed,125.27,310.68,practice_vary_room,shared model,claude
+c988ae91c45aa743f632750224e044a0,20211111_fig_12_r6,4664,greenLED,placed,738.25,668.08,practice_vary_room,shared model,claude
+c988ae91c45aa743f632750224e044a0,20211111_fig_12_r6,4664,redLED,placed,729.96,662.44,practice_vary_room,shared model,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,greenLED,placed,725.53,407.93,claude,claude,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,hindJointL,placed,680.38,384.9,claude,claude,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,hindJointR,placed,663.66,397.85,practice_vary_room,shared model,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,redLED,placed,714.16,411.0,claude,claude,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,spine1,placed,693.53,401.28,practice_vary_room,shared model,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,spine2,placed,684.34,398.16,practice_vary_room,shared model,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,tailBase,placed,642.32,373.11,practice_vary_room,shared model,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,tailMid,placed,618.04,358.64,claude,claude,claude
+4bdaf21438ff6ff550b9594ccbf63c92,20201028_senor_04_r2,7350,tailTip,placed,602.36,335.5,practice_vary_room,shared model,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,greenLED,hidden,,,claude,human,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,hindJointL,placed,137.65,358.58,practice_vary_room,shared model,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,hindJointR,placed,139.46,322.46,practice_vary_room,shared model,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,redLED,placed,67.08,318.53,practice_vary_room,shared model,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,spine2,placed,117.75,335.76,practice_vary_room,shared model,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,tailBase,placed,181.59,343.84,practice_vary_room,shared model,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,tailMid,placed,221.96,342.5,claude,claude,claude
+b0bd86c01b107c103eb0f5894ddadf4f,20240812_RS12_08_r4,6620,tailTip,placed,257.61,359.67,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,earL,placed,368.18,601.02,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,earR,placed,362.32,615.3,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,greenLED,placed,372.77,607.22,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,hindJointL,placed,355.34,583.72,20241001_sc80_6--IHKA_run_SA_SA_params_01,lab model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,hindJointR,placed,337.05,600.45,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,redLED,placed,364.67,605.46,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,spine1,placed,359.38,607.75,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,spine2,placed,353.16,607.29,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,tailBase,placed,352.22,558.72,practice_vary_room,shared model,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,tailMid,placed,351.02,526.17,claude,claude,claude
+e6b0cc1f9c23df57a8774e3377123ab5,20241001_SC80_06_r3,3572,tailTip,placed,354.33,494.28,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,greenLED,placed,770.66,307.1,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,hindJointL,placed,783.98,370.56,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,hindJointR,placed,810.4,365.72,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,redLED,placed,775.23,311.43,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,spine1,placed,787.73,334.62,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,spine2,placed,792.17,341.9,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,tailBase,placed,800.04,401.6,practice_vary_room,shared model,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,tailMid,placed,801.87,439.1,claude,claude,claude
+aec2566944057337d5f7b408faf5c6f9,20230607_SC38_06_r3,3794,tailTip,placed,798.31,475.83,claude,claude,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,greenLED,placed,198.95,332.64,practice_vary_room,shared model,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,hindJointL,placed,176.32,322.73,practice_vary_room,shared model,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,hindJointR,placed,180.07,350.98,practice_vary_room,shared model,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,redLED,placed,199.85,326.18,practice_vary_room,shared model,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,tailBase,placed,144.29,357.24,practice_vary_room,shared model,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,tailMid,placed,143.42,383.63,claude,claude,claude
+c6b488dc17d5297806e93eeb6e459557,20240627_RS10_06_r3,2778,tailTip,placed,167.92,393.24,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,greenLED,placed,212.12,144.25,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,hindJointL,placed,261.07,184.99,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,hindJointR,placed,276.85,167.5,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,redLED,placed,220.16,145.69,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,spine1,placed,242.67,157.18,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,spine2,placed,251.03,159.37,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,tailBase,placed,287.71,200.93,practice_vary_room,shared model,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,tailMid,placed,289.21,230.83,claude,claude,claude
+4185348811c33e3ee2e6cfd1643a949d,20210711_j16_04_r2,4698,tailTip,placed,283.48,259.57,claude,claude,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,greenLED,placed,812.86,119.46,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,hindJointL,placed,788.03,188.25,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,hindJointR,placed,820.71,195.94,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,nose,placed,800.27,118.53,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,redLED,placed,813.82,142.25,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,spine1,placed,811.01,158.35,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,tailBase,placed,798.02,227.2,practice_vary_room,shared model,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,tailMid,placed,798.02,261.41,claude,claude,claude
+f090c5b6a353fb5c050b2aa8d7509173,20211111_fig_12_r6,11220,tailTip,placed,804.17,293.91,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,greenLED,placed,250.53,124.31,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,hindJointL,placed,246.79,195.81,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,hindJointR,placed,276.74,191.74,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,redLED,placed,247.29,138.57,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,spine1,placed,253.71,160.34,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,spine2,placed,253.63,170.47,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,tailBase,placed,263.94,225.71,practice_vary_room,shared model,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,tailMid,placed,268.66,254.92,claude,claude,claude
+4cb31be1c89da6ad1a66026a1ce4aff2,20211103_fig_04_r2,12060,tailTip,placed,252.46,281.09,claude,claude,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,greenLED,placed,774.95,678.58,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,hindJointL,placed,792.12,633.6,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,hindJointR,placed,770.72,633.08,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,redLED,placed,776.67,665.54,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,spine1,placed,779.23,656.44,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,spine2,placed,780.5,649.68,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,tailBase,placed,782.67,603.61,practice_vary_room,shared model,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,tailMid,placed,776.26,570.71,claude,claude,claude
+34603ad6267ed4602e24efac3d5fd7cf,20250519_SC100_06_r3,4890,tailTip,placed,770.66,537.62,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,greenLED,placed,274.43,127.31,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,hindJointL,placed,243.64,192.12,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,hindJointR,placed,271.18,193.83,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,redLED,placed,266.54,146.72,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,spine1,placed,260.09,163.48,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,spine2,placed,257.11,173.75,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,tailBase,placed,257.91,227.48,practice_vary_room,shared model,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,tailMid,placed,254.59,259.15,claude,claude,claude
+6409e61717e2689a6b913fa970778851,20201103_peanut_04_r2,7950,tailTip,placed,253.65,291.21,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,greenLED,placed,260.75,424.73,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,hindJointL,placed,268.92,346.5,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,hindJointR,placed,228.35,345.78,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,redLED,placed,247.09,411.57,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,spine1,placed,248.82,385.29,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,spine2,placed,248.09,374.35,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,tailBase,placed,230.56,301.1,practice_vary_room,shared model,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,tailMid,placed,187.21,335.85,claude,claude,claude
+b99c672c49d306b2baad2bee15fb45bb,20231107_BS28_05_s3,9630,tailTip,placed,173.92,395.29,claude,claude,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,greenLED,placed,677.99,462.79,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,hindJointL,placed,655.98,541.08,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,hindJointR,placed,685.2,539.77,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,redLED,placed,676.16,485.45,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,spine1,placed,671.19,504.74,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,spine2,placed,669.81,515.86,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,tailBase,placed,669.57,576.68,practice_vary_room,shared model,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,tailMid,placed,665.25,618.97,claude,claude,claude
+15bc35267955e9cf41111d5473b9f8d7,20220422_june_02_r1,5880,tailTip,placed,657.05,659.93,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,greenLED,placed,137.57,565.59,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,hindJointL,placed,138.84,522.73,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,hindJointR,placed,111.46,520.5,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,redLED,placed,136.12,549.69,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,spine1,placed,125.96,546.05,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,spine2,placed,123.42,539.45,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,tailBase,placed,124.19,486.19,practice_vary_room,shared model,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,tailMid,placed,128.19,452.43,claude,claude,claude
+db3b1d8978585ee2758498925d30c842,20250922_SC127_10_r5,30,tailTip,placed,133.66,419.23,practice_vary_room,shared model,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,greenLED,placed,188.43,214.65,practice_vary_room,shared model,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,hindJointL,placed,156.19,195.83,practice_vary_room,shared model,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,hindJointR,placed,173.24,226.43,practice_vary_room,shared model,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,redLED,hidden,,,claude,human,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,tailBase,placed,144.41,247.02,practice_vary_room,shared model,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,tailMid,placed,127.58,301.49,claude,claude,claude
+e1cd6a119d9ca2c1c6fd4e5f5d91f3ab,20250616_SC104_05_s3,1560,tailTip,placed,187.19,320.47,claude,claude,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,earL,placed,220.2,352.64,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,earR,placed,226.84,325.12,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,greenLED,placed,192.47,329.04,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,hindJointL,placed,276.62,362.86,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,hindJointR,placed,273.72,330.12,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,redLED,placed,220.46,333.51,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,spine1,placed,235.87,344.69,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,spine2,placed,246.87,345.59,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,tailBase,placed,320.09,346.5,practice_vary_room,shared model,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,tailMid,placed,365.12,348.95,claude,claude,claude
+d42f05acb8a61a1da9e35b12bee19514,20251121_RS50_04_r2,7650,tailTip,placed,408.9,352.46,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,earL,placed,94.45,523.05,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,earR,placed,102.12,503.47,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,greenLED,placed,75.34,505.56,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,hindJointL,placed,138.68,529.5,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,hindJointR,placed,127.55,503.08,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,redLED,placed,97.53,510.07,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,spine1,placed,105.28,519.93,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,spine2,placed,113.16,522.74,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,tailBase,placed,166.24,510.27,practice_vary_room,shared model,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,tailMid,placed,203.5,512.09,claude,claude,claude
+7a14ae6824fb49aa2158d569fc061b5a,20250129_RS25_04_r2,6750,tailTip,placed,240.07,512.46,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,greenLED,placed,140.65,560.02,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,hindJointL,placed,146.54,499.36,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,hindJointR,placed,123.05,502.9,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,redLED,placed,136.06,544.1,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,spine1,placed,133.06,532.6,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,spine2,placed,131.59,524.2,practice_vary_room,shared model,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,tailBase,placed,130.17,462.78,claude,claude,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,tailMid,placed,132.64,430.18,claude,claude,claude
+c808b2d491221ddbc7e3aaf08ba523ff,20260416_SC144_10_r5,2730,tailTip,placed,146.41,400.53,claude,claude,claude

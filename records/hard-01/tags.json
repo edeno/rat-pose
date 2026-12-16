@@ -1,0 +1,65 @@
+{
+ "000": [
+  "led_covered",
+  "wire_near"
+ ],
+ "001": [
+  "led_tilted"
+ ],
+ "002": [
+  "reflection"
+ ],
+ "003": [
+  "reflection"
+ ],
+ "004": [
+  "reflection"
+ ],
+ "005": [
+  "led_tilted"
+ ],
+ "006": [
+  "reflection"
+ ],
+ "007": [
+  "led_covered",
+  "wire_near"
+ ],
+ "008": [
+  "led_covered"
+ ],
+ "009": [
+  "reflection",
+  "tail_hidden"
+ ],
+ "010": [
+  "reflection"
+ ],
+ "011": [],
+ "012": [
+  "led_covered",
+  "wire_near"
+ ],
+ "013": [
+  "led_covered"
+ ],
+ "014": [
+  "reflection",
+  "tail_hidden"
+ ],
+ "015": [
+  "reflection",
+  "led_tilted"
+ ],
+ "016": [
+  "reflection",
+  "tail_hidden"
+ ],
+ "017": [
+  "reflection"
+ ],
+ "019": [
+  "led_covered",
+  "wire_near"
+ ]
+}

@@ -1,0 +1,35 @@
+# The model's output order. Append only: reordering breaks trained models.
+# aliases: names used for the same point in the lab's DeepLabCut projects.
+# part: "head" points sit on the head or implant; "body" points do not.
+keypoints:
+  - {name: greenLED, tier: core, part: head}
+  - {name: redLED, tier: core, part: head, aliases: [redLED_C]}
+  - {name: redLED_L, tier: provisional, part: head}
+  - {name: redLED_R, tier: provisional, part: head}
+  - {name: whiteLED, tier: provisional, part: head, aliases: [WhiteLED]}
+  - {name: tailBase, tier: core, part: body}
+  - {name: tailMid, tier: provisional, part: body}
+  - {name: tailTip, tier: provisional, part: body}
+  - {name: nose, tier: provisional, part: head}
+  - {name: earL, tier: provisional, part: head}
+  - {name: earR, tier: provisional, part: head}
+  - {name: head, tier: provisional, part: head}
+  - {name: back, tier: provisional, part: body}
+  - {name: hoodBase, tier: provisional, part: head, aliases: [hood base]}
+  - {name: spine1, tier: provisional, part: body}
+  - {name: spine2, tier: provisional, part: body}
+  - {name: spine3, tier: provisional, part: body}
+  - {name: spine4, tier: provisional, part: body}
+  - {name: spine5, tier: provisional, part: body}
+  - {name: forelimbL, tier: provisional, part: body, aliases: [forepawL]}
+  - {name: forelimbR, tier: provisional, part: body, aliases: [forepawR]}
+  - {name: hindlimbL, tier: provisional, part: body, aliases: [hindpawL]}
+  - {name: hindlimbR, tier: provisional, part: body, aliases: [hindpawR]}
+  - {name: hindJointL, tier: provisional, part: body}
+  - {name: hindJointR, tier: provisional, part: body}
+# Names that mean another point in the projects of one scorer. DeepLabCut project folders are
+# called task-scorer-date; lab.yaml says which scorer is labeller1. Their hindlimb is the hip,
+# and everybody else's is the paw.
+by_scorer:
+  labeller1: {hindlimbL: hindJointL, hindlimbR: hindJointR}
+dropped: [body, tail, jaw, driveFront, driveBack]
