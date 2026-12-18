@@ -27,6 +27,8 @@ uv run python records/scripts/compare_hard_02.py
 uv run python records/scripts/write_hard_set.py
 ```
 
+They use the older name `redLED`, so run them on a dataset that still has it, or change the name.
+
 Not kept: the guide used for the pilot, which was revised after it; how the 19 frames of `hard-01` were
 picked from its two candidate lists; and `examples.png`, which `choose_trial.py` draws again.
 

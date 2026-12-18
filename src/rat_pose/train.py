@@ -1,5 +1,6 @@
 """Prepare training data and settings for the shared two-step model."""
 
+import json
 import math
 from pathlib import Path
 
@@ -7,18 +8,25 @@ import numpy as np
 import pandas as pd
 
 from rat_pose.keypoints import HEAD, KEYPOINTS, LEDS
+from rat_pose.splits import TEST
 
 SUPERANIMAL = "superanimal_topviewmouse"
 POSE_NET, DETECTOR_NET = "hrnet_w32", "fasterrcnn_resnet50_fpn_v2"
 MAX_REPEATS = 3
+SCENE_BACKBONE = "HRNetWithScene"  # defined in rat_pose.scene
 SNAPSHOTS = 5  # kept from each run, evenly spaced
 SEVERAL_RATS = {"20211128_ch65_1"}  # videos with rats that nobody labelled
 USUALLY_LABELLED = 0.3  # share of a recording's frames in which an LED is labelled
 
 
-def select_training(images: pd.DataFrame) -> pd.DataFrame:
-    """The images that models may learn from."""
-    return images[images.split == "train"]
+def select_training(images: pd.DataFrame, every_split: bool = False) -> pd.DataFrame:
+    """The images that models may learn from.
+
+    ``every_split`` adds the validation and test images. That is for the model that is
+    given out, after the same training without them was scored.
+    """
+    splits = ["train", "val", *TEST] if every_split else ["train"]
+    return images[images.split.isin(splits)]
 
 
 def finder_images(images: pd.DataFrame, points: pd.DataFrame) -> pd.DataFrame:
@@ -42,12 +50,16 @@ def hide_led_blanks(
     Labelling projects do not say why a point is blank. LEDs are the exception: when a
     recording normally has the label, a missing one mostly means the LED was covered or
     turned away. LEDs in ``disputed`` (image_id, keypoint) are left unlabelled: people
-    placed them, but not in the same spot.
+    placed them, but not in the same spot. So are red LEDs beside another labelled red
+    LED, because people often label only one of a holder.
     """
     labelled = points.groupby(["image_id", "keypoint"]).size().unstack()
     labelled = labelled.reindex(index=images.image_id, columns=LEDS).notna()
     share = labelled.groupby(images.video.to_numpy()).transform("mean")
-    blank = (~labelled & (share >= USUALLY_LABELLED)).stack()
+    red = [k for k in labelled if k.startswith("redLED")]
+    teach = ~labelled & (share >= USUALLY_LABELLED)
+    teach[red] = teach[red].mul(~labelled[red].any(axis=1), axis=0)
+    blank = teach.stack()
     hidden = blank[blank].index.to_frame(index=False)
     hidden.columns = ["image_id", "keypoint"]
     pairs = pd.MultiIndex.from_frame(disputed[["image_id", "keypoint"]])
@@ -56,7 +68,25 @@ def hide_led_blanks(
     return pd.concat([points, hidden], ignore_index=True)
 
 
-def balance(coco: dict, animals: dict[str, str]) -> dict:
+def hide_lab_blanks(
+    images: pd.DataFrame,
+    points: pd.DataFrame,
+    disputed: pd.DataFrame,
+    corrections: pd.DataFrame,
+) -> pd.DataFrame:
+    """``hide_led_blanks`` where a blank tells something.
+
+    In the frames we labelled ourselves a hidden LED is marked, so a blank means not
+    judged. A label that a correction removed was wrong, which says nothing either.
+    """
+    removed = corrections[corrections.x.isna()]
+    lab = images[images.project_count > 0]
+    return hide_led_blanks(lab, points, pd.concat([disputed, removed]))
+
+
+def balance(
+    coco: dict, animals: dict[str, str], more: dict[str, int] | None = None
+) -> dict:
     """Repeat the images of rats that have few.
 
     Each rat is brought towards the median number of images, at most ``MAX_REPEATS``
@@ -68,18 +98,36 @@ def balance(coco: dict, animals: dict[str, str]) -> dict:
         With exactly one annotation per image.
     animals : dict
         The rat in each image, by file name.
+    more : dict, optional
+        How many times as often to show an image, by file name, on top of that.
     """
+    more = more or {}
     count = pd.Series([animals[i["file_name"]] for i in coco["images"]]).value_counts()
     repeats = (count.median() / count).round().clip(1, MAX_REPEATS).astype(int)
     by_image = {a["image_id"]: a for a in coco["annotations"]}
     images, annotations = [], []
     for image in coco["images"]:
-        for _ in range(repeats[animals[image["file_name"]]]):
+        name = image["file_name"]
+        for _ in range(repeats[animals[name]] * more.get(name, 1)):
             number = len(images) + 1
             images.append({**image, "id": number})
             annotation = by_image[image["id"]]
             annotations.append({**annotation, "id": number, "image_id": number})
     return {**coco, "images": images, "annotations": annotations}
+
+
+def mirror_images() -> dict:
+    """DeepLabCut's setting that mirrors half of the images.
+
+    Left and right points swap their names. The LEDs keep theirs, as neither colour
+    has a fixed side of the rat.
+    """
+    pairs = [
+        [i, KEYPOINTS.index(name[:-1] + "R")]
+        for i, name in enumerate(KEYPOINTS)
+        if name.endswith("L")
+    ]
+    return {"p": 0.5, "symmetries": pairs}
 
 
 def varied_transform(settings: dict):
@@ -112,6 +160,35 @@ def varied_transform(settings: dict):
     )
 
 
+def lr_drops(epochs: int) -> list[int]:
+    """Epochs after which the learning rate drops: 80% and 95% of training."""
+    return [math.ceil(0.8 * epochs), math.ceil(0.95 * epochs)]
+
+
+def write_annotations(folder: Path, coco: dict) -> None:
+    """Write what DeepLabCut trains on.
+
+    It also requires a test file. That gets a few of the same images, because saved
+    versions are scored separately.
+    """
+    folder = Path(folder) / "annotations"
+    folder.mkdir(parents=True)
+    (folder / "train.json").write_text(json.dumps(coco))
+    few = {k: coco[k][:8] for k in ("images", "annotations")}
+    (folder / "test.json").write_text(json.dumps({**coco, **few}))
+
+
+def saved_version(part: Path, epoch: int) -> Path:
+    """The weights that one part of a run, ``pose`` or ``detector``, had at an epoch."""
+    (path,) = (Path(part) / "train").glob(f"*-{epoch:03}.pt")
+    return path
+
+
+def uses_scene(settings: dict) -> bool:
+    """Whether a pose model's settings ask for the scene channel."""
+    return settings["model"]["backbone"]["type"] == SCENE_BACKBONE
+
+
 def build_config(
     folder: Path,
     epochs: int,
@@ -120,6 +197,7 @@ def build_config(
     batch: int = 8,
     workers: int = 8,
     crop: int = 256,
+    scene: bool = False,
 ) -> dict:
     """Settings for the rat finder and the pose model, saved in ``folder/train``.
 
@@ -134,6 +212,8 @@ def build_config(
         starts fresh, because SuperAnimal has no LEDs. None starts from ImageNet.
     crop : int
         Width and height in pixels that each box is resized to for the pose model.
+    scene : bool
+        Give the pose model the fourth input channel of ``rat_pose.scene``.
     """
     from deeplabcut.core.weight_init import WeightInitialization
     from deeplabcut.pose_estimation_pytorch.config import PoseConfig
@@ -167,6 +247,8 @@ def build_config(
     config["detector"]["train_settings"]["weight_init"] = config["train_settings"][
         "weight_init"
     ]
+    if scene:
+        config["model"]["backbone"]["type"] = SCENE_BACKBONE
     target = config["model"]["heads"]["bodypart"]["target_generator"]
     target["gradient_masking"] = False
     for mode in ("train", "inference"):
@@ -176,9 +258,8 @@ def build_config(
         settings["epochs"], settings["seed"] = epochs, seed
         settings["dataloader_workers"] = workers
         settings["batch_size"] = batch
-        drops = [math.ceil(0.8 * epochs), math.ceil(0.95 * epochs)]
         schedule = runner["scheduler"]["params"]
-        schedule["milestones"] = drops[: len(schedule["lr_list"])]
+        schedule["milestones"] = lr_drops(epochs)[: len(schedule["lr_list"])]
         # snapshots are compared afterwards with our own scores
         runner["eval_interval"] = epochs
         runner["snapshots"]["save_epochs"] = max(1, epochs // SNAPSHOTS)

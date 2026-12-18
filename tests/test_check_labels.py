@@ -30,7 +30,7 @@ def folder(tmp_path):
 
 
 def write(path, second):
-    frames = {"000": {"nose": PLACED, "redLED": HIDDEN}, "001": {"nose": second}}
+    frames = {"000": {"nose": PLACED, "redLED_C": HIDDEN}, "001": {"nose": second}}
     path.write_text(json.dumps({"frames": frames}))
     return path
 
@@ -48,7 +48,7 @@ def test_only_accepted_frames_are_read_back(folder, tmp_path):
     frames = json.loads((tmp_path / "checked.json").read_text())["frames"]
     assert list(frames) == ["000"]
     assert (frames["000"]["nose"]["x"], frames["000"]["nose"]["y"]) == (100, 200)
-    assert frames["000"]["redLED"]["state"] == "hidden"
+    assert frames["000"]["redLED_C"]["state"] == "hidden"
 
 
 def test_a_bad_point_leaves_nothing_loaded(folder, tmp_path):

@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from rat_pose.keypoints import canonical_name
+from rat_pose.keypoints import name_points
 from rat_pose.metadata import parse_video
 
 MAX_DISAGREEMENT_PX = 10.0
@@ -44,13 +44,7 @@ def merge_labels(
         source_projects=("source_project", lambda p: sorted(set(p))),
     )
 
-    named = ["source_keypoint", "source_project"]
-    names = sources[named].drop_duplicates()
-    names = names.assign(
-        keypoint=[canonical_name(*row) for row in names.itertuples(index=False)]
-    )
-    labels = sources.merge(names, on=named, how="left", validate="many_to_one")
-    labels = labels.dropna(subset="keypoint")
+    labels = name_points(sources)
     key = ["image_id", "keypoint"]
     distinct = labels.drop_duplicates([*key, "x", "y"])
 

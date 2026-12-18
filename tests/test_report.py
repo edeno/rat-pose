@@ -8,7 +8,10 @@ from rat_pose.report import (
     from_tensorflow,
     score_run,
     scoring_images,
+    summarize_at,
+    summarize_hard,
     summarize_run,
+    with_checked_leds,
 )
 
 
@@ -43,7 +46,7 @@ def test_tensorflow_names_become_ours():
         }
     )
     table = from_tensorflow(raw, "")
-    assert table.keypoint.tolist() == ["redLED", "hoodBase"]
+    assert table.keypoint.tolist() == ["redLED_C", "hoodBase"]
     with pytest.raises(ValueError, match="twice"):
         from_tensorflow(pd.concat([raw, raw]), "")
 
@@ -62,6 +65,7 @@ def data(tmp_path):
             "split": ["val", "val", "test_new_rig", "test_new_animal"],
             "width": 800,
             "height": 600,
+            "project_count": 1,
         }
     )
     images.assign(all_videos=[[v] for v in images.video]).to_parquet(
@@ -77,7 +81,39 @@ def data(tmp_path):
     pd.DataFrame(
         {"image_id": ["t1"], "source_project": ["/p/run-ab12-2025-01-01"]}
     ).to_parquet(folder / "sources.parquet")
+    pd.DataFrame({"image_id": [], "keypoint": []}).to_csv(
+        folder / "conflicts.csv", index=False
+    )
     return folder
+
+
+def test_a_dataset_with_older_names_is_scored_on_every_point(data, tmp_path):
+    points = pd.read_parquet(data / "points.parquet")
+    red = points[points.keypoint == "greenLED"].assign(keypoint="redLED")
+    points = pd.concat([points, red.assign(y=red.y + 20)])
+    points.to_parquet(data / "points.parquet")
+    run = tmp_path / "ours"
+    run.mkdir()
+    now = points.assign(keypoint=points.keypoint.replace("redLED", "redLED_C"))
+    now.assign(confidence=0.9).to_parquet(run / "predictions.parquet")
+    scored = score_run(run, data)
+    assert (scored.keypoint == "redLED_C").sum() == 4
+
+
+def test_blank_leds_in_our_own_frames_are_not_judged(data, tmp_path):
+    images = pd.read_parquet(data / "images.parquet").assign(video="v")
+    points = pd.read_parquet(data / "points.parquet")
+    run = tmp_path / "ours"
+    run.mkdir()
+    points.assign(confidence=0.9).to_parquet(run / "predictions.parquet")
+    blank = points.image_id.isin(["v1", "v2"]) & (points.keypoint == "greenLED")
+    points[~blank].to_parquet(data / "points.parquet")
+    ours = images.image_id == "v1"
+    images["project_count"] = (~ours).astype(int)
+    images.to_parquet(data / "images.parquet")
+    scored = score_run(run, data, hide_blanks=True)
+    leds = scored[scored.keypoint == "greenLED"].set_index("image_id").placed
+    assert leds.to_dict() == {"v2": False, "t1": True, "t2": True}
 
 
 def test_a_lab_model_is_scored_on_rats_it_has_not_seen(data, tmp_path, monkeypatch):
@@ -155,7 +191,7 @@ def test_inventing_a_blank_led_counts_as_wrong(data, tmp_path):
     )
     images.to_parquet(data / "images.parquet")
     points = pd.read_parquet(data / "points.parquet")
-    red = points[points.keypoint == "greenLED"].assign(keypoint="redLED")
+    red = points[points.keypoint == "greenLED"].assign(keypoint="redLED_C")
     labelled = pd.concat([points, red[red.image_id != "t2"]])
     labelled.to_parquet(data / "points.parquet")
     pd.DataFrame(columns=["image_id", "keypoint"]).to_csv(
@@ -169,7 +205,7 @@ def test_inventing_a_blank_led_counts_as_wrong(data, tmp_path):
     assert not score_run(run, data).wrong.any()
     scored = score_run(run, data, hide_blanks=True)
     wrong = scored[scored.wrong]
-    assert wrong[["image_id", "keypoint"]].values.tolist() == [["t2", "redLED"]]
+    assert wrong[["image_id", "keypoint"]].values.tolist() == [["t2", "redLED_C"]]
 
 
 def test_overall_score_skips_rare_points():
@@ -195,8 +231,100 @@ def test_hidden_points_do_not_make_a_keypoint_common():
         {
             "animal": "r1",
             "environment": "maze",
-            "keypoint": "redLED",
+            "keypoint": "redLED_C",
             "placed": [True] * 5 + [False] * 30,
         }
     )
     assert common_points(scored).empty
+
+
+def test_predictions_saved_with_older_names_are_scored(data, tmp_path):
+    run = tmp_path / "old"
+    run.mkdir()
+    points = pd.read_parquet(data / "points.parquet")
+    points = pd.concat(
+        [points, points[points.keypoint == "greenLED"].assign(keypoint="redLED_C")]
+    )
+    points.to_parquet(data / "points.parquet")
+    old = points.assign(
+        keypoint=points.keypoint.replace({"redLED_C": "redLED"}), confidence=0.9
+    )
+    old.to_parquet(run / "predictions.parquet")
+    assert "redLED_C" in set(score_run(run, data).keypoint)
+
+
+def test_checked_leds_replace_the_older_labels_of_hard_frames():
+    points = pd.DataFrame(
+        [
+            ("h", "greenLED", 10.0, 10.0, "placed"),
+            ("h", "redLED_C", 30.0, 10.0, "placed"),
+            ("h", "tailBase", 50.0, 50.0, "placed"),
+            ("u", "greenLED", 5.0, 5.0, "placed"),
+            ("other", "greenLED", 1.0, 1.0, "placed"),
+        ],
+        columns=["image_id", "keypoint", "x", "y", "state"],
+    )
+    checked = pd.DataFrame(
+        [
+            ("h", "greenLED", "placed", 12.0, 11.0),
+            ("h", "redLED_C", "hidden", None, None),
+            ("u", "greenLED", "unclear", None, None),
+            ("u", "redLED_C", "placed", 7.0, 7.0),
+            ("absent", "greenLED", "placed", 1.0, 1.0),
+        ],
+        columns=["image_id", "keypoint", "state", "x", "y"],
+    )
+    table = with_checked_leds(points, checked).set_index(["image_id", "keypoint"])
+    assert table.loc[("h", "greenLED"), ["x", "y"]].tolist() == [12.0, 11.0]
+    assert table.loc[("h", "redLED_C"), "state"] == "hidden"
+    assert table.loc[("h", "tailBase"), "x"] == 50.0  # body points are kept
+    assert ("u", "greenLED") not in table.index  # unclear: not judged
+    assert table.loc[("u", "redLED_C"), "x"] == 7.0  # the older label left it blank
+    assert table.loc[("other", "greenLED"), "x"] == 1.0
+    assert "absent" not in table.index.get_level_values("image_id")
+    assert len(table) == 5 and table.index.is_unique
+
+
+def test_rates_at_one_confidence_come_with_a_range_over_animals_and_videos():
+    rows = [
+        (f"{animal}{video}{i}", animal, f"{animal}{video}", k, True, c, ok, not ok)
+        for animal, good in (("r1", 10), ("r2", 6))
+        for video in "ab"
+        for i in range(10)
+        for k, c in (("greenLED", 0.9), ("tailBase", 0.3))
+        for ok in [i < good]
+    ]
+    columns = ["image_id", "animal", "video", "keypoint", "placed", "confidence"]
+    scored = pd.DataFrame(rows, columns=[*columns, "usable", "wrong"])
+    table = summarize_at(scored, 0.5, draws=200).set_index("keypoint")
+    led = table.loc["greenLED"]
+    assert (led.animals, led.points) == (2, 40)
+    assert led.usable == pytest.approx(0.8) and led.wrong == pytest.approx(0.2)
+    # the draws hold one rat twice, or both
+    assert (led.usable_low, led.usable_high) == pytest.approx((0.6, 1.0))
+    tail = table.loc["tailBase"]  # never confident
+    assert (tail.usable, tail.wrong, tail.usable_high) == (0, 0, 0)
+    assert table.loc["all", ["points", "usable", "wrong"]].tolist() == [80, 0.4, 0.1]
+
+
+def test_hard_frames_are_counted_for_each_kind_of_difficulty():
+    columns = ["image_id", "keypoint", "placed", "confidence", "usable", "wrong"]
+    rows = [
+        ("a", "greenLED", True, 0.9, True, False),
+        ("a", "redLED_C", False, 0.9, False, True),  # found though hidden
+        ("b", "greenLED", True, 0.2, True, False),  # right, but not confident
+        ("b", "redLED_C", False, 0.2, False, True),
+        ("b", "tailBase", True, 0.9, True, False),  # not an LED
+        ("c", "greenLED", True, 0.9, True, False),  # not a hard frame
+    ]
+    tags = pd.DataFrame(
+        {"image_id": ["a", "b", "a"], "tag": ["wire_near", "wire_near", "reflection"]}
+    )
+    scored = pd.DataFrame(rows, columns=columns)
+    table = summarize_hard(scored, tags, 0.5).set_index("tag")
+    wire = table.loc["wire_near"]
+    assert wire[["frames", "points", "placed", "usable", "wrong"]].tolist() == [
+        *(2, 4, 2, 1, 1)
+    ]
+    assert (wire.usable_rate, wire.wrong_rate) == (0.5, 0.25)
+    assert table.loc["reflection", "points"] == 2

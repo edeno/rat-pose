@@ -1,8 +1,10 @@
 # rat-pose
 
 One DeepLabCut model for the lab's implanted rats, built from labels people have already
-made. A first model is trained and scored on the validation rats, but not yet on the test rats or
-released: see [docs/notes.md](docs/notes.md). [docs/baselines.md](docs/baselines.md) has the scores a shared model must beat.
+made. The first model, `shared-1`, is described in its [model card](docs/model-card.md): for a new rat in a rig
+it knows, the LEDs are usable in 97 to 99% of frames without labelling; a rig it has not seen can need 10
+to 50 labelled frames. [docs/notes.md](docs/notes.md) says how it was made and what we learned, and
+[docs/baselines.md](docs/baselines.md) has the scores it had to beat. The weights are not in this repo.
 
 ## Setup
 
@@ -11,6 +13,11 @@ uv sync
 uv run pytest                 # -m "not slow" skips the slowest ones
 cp lab.example.yaml lab.yaml  # then fill in where your lab keeps its files; git ignores it
 ```
+
+## Track your own videos
+
+[docs/using-the-model.md](docs/using-the-model.md) explains how to track a video, and how to adapt the
+model to a new rat with a few labelled frames.
 
 ## Build the dataset
 

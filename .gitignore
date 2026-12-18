@@ -1,5 +1,5 @@
 # Lab images, labels and model weights stay out of git
-/data/
+/data*/
 /runs/
 *.pkl
 *.png

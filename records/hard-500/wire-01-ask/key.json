@@ -1,0 +1,220 @@
+{
+ "14-wire-sc1002": {
+  "image_id": "fb52fc20628be48ebb783f750b43fc33",
+  "video": "20231007_sc1002_10",
+  "recording": "20231007_SC1002_10_r5",
+  "frame": 880,
+  "why": "wire",
+  "lab_track": "20231007_sc1002_10--allRuns_allRuns_00",
+  "model": "practice_vary_room",
+  "from": {
+   "redLED": "shared model",
+   "tailBase": "shared model",
+   "tailMid": "claude",
+   "tailTip": "claude"
+  },
+  "x": 143.614050864258,
+  "y": 67.82823965642042,
+  "side": 205.20000000000002,
+  "size": 800
+ },
+ "18-wire-sc144": {
+  "image_id": "97ccadae98d429caee20490248a1278e",
+  "video": "20260416_sc144_10",
+  "recording": "20260416_SC144_10_r5",
+  "frame": 4330,
+  "why": "wire",
+  "lab_track": "20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "nose": "shared model",
+   "earL": "shared model",
+   "earR": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model",
+   "tailBase": "shared model",
+   "tailTip": "shared model",
+   "tailMid": "claude"
+  },
+  "x": 299.328716467307,
+  "y": 388.8337783941975,
+  "side": 220.1472,
+  "size": 800
+ },
+ "19-wire-sc101": {
+  "image_id": "97b437171b70263e114c16a5058f865d",
+  "video": "20250630_sc101_10",
+  "recording": "20250630_SC101_10_r5",
+  "frame": 3020,
+  "why": "wire",
+  "lab_track": "20250630_sc101_10--IHKA_run_SA_SA_params_01",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model"
+  },
+  "x": 209.5026263337772,
+  "y": -38.23820949211499,
+  "side": 221.87520000000004,
+  "size": 800
+ },
+ "23-wire-senor": {
+  "image_id": "4d689857ee2319fa1169b37a99ca23c7",
+  "video": "20201028_senor_4",
+  "recording": "20201028_senor_04_r2",
+  "frame": 2210,
+  "why": "wire",
+  "lab_track": "20201028_senor_4--fix_tracking_ELD_r50-sh1-ti0-g9-default-9b0375_01",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "tailTip": "shared model",
+   "tailBase": "claude",
+   "tailMid": "claude"
+  },
+  "x": 69.953073532145,
+  "y": 234.11317633216242,
+  "side": 245.69280000000003,
+  "size": 800
+ },
+ "29-wire-sc1002": {
+  "image_id": "d2f46799060acaff283596ae1f6ee9f8",
+  "video": "20231007_sc1002_10",
+  "recording": "20231007_SC1002_10_r5",
+  "frame": 6080,
+  "why": "wire",
+  "lab_track": "20231007_sc1002_10--allRuns_allRuns_00",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model"
+  },
+  "x": 141.97278270834636,
+  "y": 23.366330155792355,
+  "side": 205.20000000000002,
+  "size": 800
+ },
+ "40-wire-sc85": {
+  "image_id": "121a73119969d3b85e5e3a313c2ecff1",
+  "video": "20241111_sc85_2",
+  "recording": "20241111_SC85_02_r1",
+  "frame": 3580,
+  "why": "wire",
+  "lab_track": "20241111_sc85_2--IHKA_run_SA_SA_params_01",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model",
+   "tailMid": "claude"
+  },
+  "x": 400.7951872396924,
+  "y": 60.16423432993729,
+  "side": 217.8432,
+  "size": 800
+ },
+ "43-wire-fig": {
+  "image_id": "4c787161783e07b6d76d196565d3284d",
+  "video": "20211111_fig_12",
+  "recording": "20211111_fig_12_r6",
+  "frame": 6300,
+  "why": "wire",
+  "lab_track": null,
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "tailBase": "claude",
+   "tailTip": "claude",
+   "hindJointL": "claude",
+   "hindJointR": "claude",
+   "tailMid": "claude"
+  },
+  "x": 537.2821178058358,
+  "y": 455.29572983030414,
+  "side": 277.51680000000005,
+  "size": 800
+ },
+ "46-wire-sc104": {
+  "image_id": "31bed61533730b0befcbd51c64c412ec",
+  "video": "20250628_sc104_6",
+  "recording": "20250628_SC104_06_r3",
+  "frame": 2130,
+  "why": "wire",
+  "lab_track": "20250628_sc104_6--content_discrimination_practice4_tutorial_member_01",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "tailBase": "shared model",
+   "tailTip": "shared model",
+   "tailMid": "claude"
+  },
+  "x": 858.3684158954809,
+  "y": 580.4296750118756,
+  "side": 221.44320000000002,
+  "size": 800
+ },
+ "08-covered-rs34": {
+  "image_id": "90de1c89ff3cb58a46c805d0bdda17d9",
+  "video": "20250228_rs34_4",
+  "recording": "20250228_RS34_04_r2",
+  "frame": 4600,
+  "why": "covered",
+  "lab_track": "20250228_rs34_4--RS3420250223_complexrun_tutorial_01",
+  "model": "practice_vary_room",
+  "from": {
+   "redLED": "shared model",
+   "earL": "shared model",
+   "earR": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model",
+   "tailBase": "shared model",
+   "tailTip": "shared model",
+   "tailMid": "claude"
+  },
+  "x": 48.496525488658165,
+  "y": 213.0086436879934,
+  "side": 302.1493211786401,
+  "size": 800
+ },
+ "45-reflection-sc144": {
+  "image_id": "a023ab5527fda23cb1626292c06455b3",
+  "video": "20260416_sc144_10",
+  "recording": "20260416_SC144_10_r5",
+  "frame": 7860,
+  "why": "reflection",
+  "lab_track": "20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01",
+  "model": "practice_vary_room",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model",
+   "tailBase": "shared model",
+   "tailMid": "lab model",
+   "tailTip": "shared model"
+  },
+  "x": 36.30463695496351,
+  "y": 363.65862896756227,
+  "side": 220.13662236484413,
+  "size": 800
+ }
+}

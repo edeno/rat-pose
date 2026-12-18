@@ -15,7 +15,6 @@ import time
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 import torch
 from deeplabcut.pose_estimation_pytorch.apis.analyze_images import analyze_image_folder
 from deeplabcut.pose_estimation_pytorch.apis.training import train
@@ -25,9 +24,11 @@ from deeplabcut.pose_estimation_pytorch.task import Task
 from deeplabcut.pose_estimation_pytorch.utils import fix_seeds
 
 from rat_pose.adaptation import choose_frames, load_adaptation_videos, test_frames
+from rat_pose.build import read_dataset
 from rat_pose.coco import body_lengths, to_coco
 from rat_pose.keypoints import KEYPOINTS
-from rat_pose.predict import to_table
+from rat_pose.predict import to_table, use_one_thread
+from rat_pose.train import lr_drops
 
 
 def keep_keypoints(coco: dict, names: list[str], blanks: str) -> dict:
@@ -76,10 +77,7 @@ def build_config(
     optimizer["lr"] = rate
     scheduler["lr_list"] = [[lr * scale for lr in lrs] for lrs in scheduler["lr_list"]]
     # keep the default learning rate steps at the same share of training
-    scheduler["milestones"] = [
-        math.ceil(0.8 * epochs),
-        math.ceil(0.95 * epochs),
-    ]
+    scheduler["milestones"] = lr_drops(epochs)
     # use the final weights: picking a "best" one needs labels the model has not seen
     config["runner"]["eval_interval"] = epochs
     config["runner"]["snapshots"]["save_epochs"] = epochs
@@ -100,8 +98,7 @@ if __name__ == "__main__":
     parser.add_argument("--runs", type=Path, default=Path("runs/one_animal"))
     args = parser.parse_args()
 
-    images = pd.read_parquet(args.data / "images.parquet")
-    points = pd.read_parquet(args.data / "points.parquet")
+    images, points, _ = read_dataset(args.data)
     videos = load_adaptation_videos()[args.animal]
     chosen = choose_frames(images, videos, args.frames, args.seed)
     train_images = images[images.image_id.isin(chosen)]
@@ -142,6 +139,7 @@ if __name__ == "__main__":
     )
     held_out = test_frames(images, args.animal, videos)
     paths = dict(zip(held_out.path, held_out.image_id, strict=True))
+    use_one_thread(loader.model_cfg)
     output = analyze_image_folder(
         model_cfg=loader.model_cfg,
         images=list(paths),

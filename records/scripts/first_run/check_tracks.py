@@ -30,6 +30,7 @@ events = []
 for file in sorted(FOLDER.glob("*_r1.parquet")):
     animal, size = file.stem.split("_")[1].lower(), None
     t = pd.read_parquet(file)
+    t["keypoint"] = t.keypoint.replace("redLED_C", "redLED")  # the later name
     x, y, c = (wide(t, v) for v in ("x", "y", "confidence"))
     x, y = x.where(c >= SURE), y.where(c >= SURE)
     mine = images[

@@ -9,8 +9,8 @@ import yaml
 from conftest import VIDEO, write_csv, write_image
 
 from rat_pose import build
-from rat_pose.added import COLUMNS
-from rat_pose.keypoints import HEAD, KEYPOINTS, SWAP_PAIRS, canonical_name
+from rat_pose.added import COLUMNS, load_added
+from rat_pose.keypoints import HEAD, KEYPOINTS, canonical_name
 from rat_pose.merge import merge_labels
 from rat_pose.metadata import environment_lookup, parse_video, unify_environment
 from rat_pose.predict import SUPERANIMAL_NAMES
@@ -47,7 +47,7 @@ def test_parse_dlc_csv(tmp_path):
 
 
 def test_names_unified_dropped_and_unknown():
-    assert canonical_name("redLED_C") == "redLED"
+    assert canonical_name("redLED") == "redLED_C"
     assert canonical_name("hood base") == "hoodBase"
     assert canonical_name("body") is None
     with pytest.raises(KeyError, match="snoot"):
@@ -77,12 +77,8 @@ def test_animals_can_be_left_out():
     assert assign_splits(images, config).split.tolist() == ["train", "excluded"]
 
 
-def test_swap_pairs_cover_every_left_right_keypoint():
-    sided = {i for i, k in enumerate(KEYPOINTS) if k[-1] in "LR"}
-    assert {i for pair in SWAP_PAIRS for i in pair} == sided
-    for a, b in SWAP_PAIRS:
-        assert KEYPOINTS[a][:-1] == KEYPOINTS[b][:-1]
-    assert {"greenLED", "redLED", "nose"} <= HEAD
+def test_head_points():
+    assert {"greenLED", "redLED_C", "nose"} <= HEAD
     assert "tailBase" not in HEAD
 
 
@@ -123,7 +119,7 @@ def test_merge_duplicates(projects):
     shared = images.loc[images.project_count == 2].iloc[0]
     xy = points[points.image_id == shared.image_id].set_index("keypoint")
     assert xy.loc["greenLED", ["x", "y"]].tolist() == [52, 50]
-    assert xy.loc["redLED", ["x", "y"]].tolist() == [60, 50]
+    assert xy.loc["redLED_C", ["x", "y"]].tolist() == [60, 50]
     assert "tailBase" not in xy.index
     assert conflicts.keypoint.unique().tolist() == ["tailBase"]
     assert len(conflicts) == 2
@@ -183,14 +179,14 @@ def test_points_outside_the_image_are_reported(projects):
     """The image is 200 wide and 160 high."""
     write_csv(
         projects / "one" / "labeled-data" / VIDEO / "CollectedData_a.csv",
-        ["greenLED", "redLED"],
+        ["greenLED", "redLED_C"],
         ["img1.png"],
         [[[180, 100], [100, 180]]],
         split_index=True,
     )
     sources, report = read_sources([projects])
     assert sources.x.max() == 180
-    assert report.detail.tolist() == ["redLED at (100, 180)"]
+    assert report.detail.tolist() == ["redLED_C at (100, 180)"]
 
 
 @pytest.mark.parametrize(("apart", "kept"), [(9, 1), (11, 0)])
@@ -391,7 +387,7 @@ def test_the_build_corrects_swapped_leds_and_reports_unseen_videos(
     monkeypatch.setattr(build, "load_views", dict)
     images = build.build_dataset(out, [projects])
     points = pd.read_parquet(out / "points.parquet").set_index(["image_id", "keypoint"])
-    assert points.x[swapped, "redLED"] == 52
+    assert points.x[swapped, "redLED_C"] == 52
     assert set(images.split) == {"excluded"}
     report = pd.read_csv(out / "report.csv")
     assert "view not recorded" in set(report.problem)
@@ -404,8 +400,7 @@ DATA = Path(__file__).parents[1] / "data"
 @pytest.mark.skipif(not (DATA / "images.parquet").exists(), reason="dataset not built")
 def test_built_dataset():
     """The real dataset matches an independent count and has no leaks."""
-    images = pd.read_parquet(DATA / "images.parquet")
-    points = pd.read_parquet(DATA / "points.parquet")
+    images, points, _ = build.read_dataset(DATA)
     report = pd.read_csv(DATA / "report.csv")
     left_out = report.problem.isin(["no single animal", "no shared keypoints"]).sum()
     # 30,018 were counted by a separate script on 2026-12-15; people add labels
@@ -419,7 +414,8 @@ def test_built_dataset():
         assert (images.environment == rig).any()
     assert set(images.image_id) == set(points.image_id)
     assert not points.duplicated(["image_id", "keypoint"]).any()
-    assert points[["x", "y"]].notna().all().all()
+    located = points[["x", "y"]].notna()
+    assert located.eq(points.state == "placed", axis=0).all().all()
 
 
 def test_swapped_leds_are_corrected():
@@ -428,17 +424,17 @@ def test_swapped_leds_are_corrected():
             "image_id": ["a", "a", "a", "b", "c", "c"],
             "keypoint": [
                 "greenLED",
-                "redLED",
+                "redLED_C",
                 "nose",
                 "greenLED",
                 "greenLED",
-                "redLED",
+                "redLED_C",
             ],
             "x": range(6),
         }
     )
     fixed = build.fix_swapped_leds(points, {"a", "b"})
-    names = ["redLED", "greenLED", "nose", "redLED", "greenLED", "redLED"]
+    names = ["redLED_C", "greenLED", "nose", "redLED_C", "greenLED", "redLED_C"]
     assert fixed.keypoint.tolist() == names
     assert fixed.x.tolist() == points.x.tolist()
 
@@ -459,7 +455,7 @@ def test_left_and_right_names_stay_on_their_side():
 def test_keypoint_order_is_fixed():
     """Trained models return points in this order."""
     assert KEYPOINTS == (
-        *("greenLED", "redLED", "redLED_L", "redLED_R", "whiteLED"),
+        *("greenLED", "redLED_C", "redLED_L", "redLED_R", "whiteLED"),
         *("tailBase", "tailMid", "tailTip", "nose", "earL", "earR", "head", "back"),
         *("hoodBase", "spine1", "spine2", "spine3", "spine4", "spine5"),
         *("forelimbL", "forelimbR", "hindlimbL", "hindlimbR"),
@@ -491,8 +487,7 @@ def test_hard_frames_are_complete():
 @pytest.mark.skipif(not (DATA / "images.parquet").exists(), reason="dataset not built")
 def test_hard_frames_are_held_out_and_colours_match_the_older_labels():
     leds, _ = hard_tables()
-    images = pd.read_parquet(DATA / "images.parquet")
-    points = pd.read_parquet(DATA / "points.parquet")
+    images, points, _ = build.read_dataset(DATA)
     table = leds.merge(images[["image_id", "split", "width", "height"]])
     assert len(table) == len(leds)
     assert set(table.split) <= {"val", "test_new_rig", "test_new_animal"}
@@ -502,7 +497,7 @@ def test_hard_frames_are_held_out_and_colours_match_the_older_labels():
     ).all()
     old = points.pivot(index="image_id", columns="keypoint", values=["x", "y"])
     agreed = placed[placed.source == "agreed"]
-    other = {"greenLED": "redLED", "redLED": "greenLED"}
+    other = {"greenLED": "redLED_C", "redLED_C": "greenLED"}
 
     def distance(names):
         there = pd.MultiIndex.from_arrays([agreed.image_id, names])
@@ -537,10 +532,37 @@ def test_corrected_labels_replace_the_old_ones():
     points = pd.DataFrame(old, columns=columns).assign(state="placed")
     new = [["a", "nose", 5, 6], ["a", "tailBase", None, None], ["a", "earL", 7, 8]]
     new.append(["not in the dataset", "nose", 1, 1])
-    corrections = pd.DataFrame(new, columns=columns)
+    corrections = pd.DataFrame(new, columns=columns).assign(decided_by="claude")
     fixed = build.correct_labels(points, corrections)
     result = sorted(fixed[columns].itertuples(index=False, name=None))
     assert result == [("a", "earL", 7, 8), ("a", "nose", 5, 6), ("b", "nose", 3, 3)]
     assert (fixed.state == "placed").all()
+    assert fixed.labeler_kind.count() == (fixed.labeler_kind == "claude").sum() == 2
     with pytest.raises(ValueError, match="twice"):
         build.correct_labels(points, pd.concat([corrections, corrections]))
+
+
+def test_excluded_and_side_views_leave_held_out_splits_too():
+    images = image_table(view=["top", "side", "side", "side", "top", "top"])
+    split = assign_splits(images, {**CONFIG, "excluded": ["t3"]}).split.tolist()
+    assert split[1:5] == ["excluded"] * 4
+
+
+def test_the_build_applies_corrections_after_swapping_leds(projects, out, monkeypatch):
+    image = build.build_dataset(out, [projects]).image_id.iloc[0]
+    fix = pd.DataFrame(
+        {"image_id": [image], "keypoint": ["greenLED"], "x": [11.0], "y": [12.0]}
+    )
+    monkeypatch.setattr(build, "load_corrections", lambda: fix)
+    monkeypatch.setattr(build, "load_swapped", lambda: {image})
+    build.build_dataset(out, [projects])
+    points = pd.read_parquet(out / "points.parquet").set_index(["image_id", "keypoint"])
+    assert points.x[image, "greenLED"] == 11
+
+
+def test_corrections_name_known_points():
+    corrections = build.load_corrections()
+    assert set(corrections.keypoint) <= set(KEYPOINTS)
+    assert set(corrections.decided_by) == {"human", "claude"}
+    # our own frames are corrected in added_labels.csv; a correction would do nothing
+    assert not set(corrections.image_id) & set(load_added().image_id)

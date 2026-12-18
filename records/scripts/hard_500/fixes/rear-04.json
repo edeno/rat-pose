@@ -1,0 +1,154 @@
+{
+ "recrop": {},
+ "left_out": [],
+ "points": {
+  "02": {
+   "tailBase": "drop",
+   "tailMid": "drop"
+  },
+  "03": {
+   "tailBase": [
+    197,
+    337
+   ],
+   "tailTip": [
+    140,
+    402
+   ],
+   "hindJointR": "drop"
+  },
+  "04": {
+   "spine1": "drop",
+   "spine2": "drop",
+   "tailTip": [
+    437,
+    590
+   ]
+  },
+  "06": {
+   "tailBase": "drop"
+  },
+  "07": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailTip": [
+    520,
+    585
+   ]
+  },
+  "08": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailTip": [
+    285,
+    585
+   ]
+  },
+  "10": {
+   "earR": "drop",
+   "hindJointL": "drop",
+   "hindJointR": "drop",
+   "tailTip": [
+    435,
+    495
+   ]
+  },
+  "13": {
+   "tailTip": [
+    450,
+    222
+   ]
+  },
+  "14": {
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": "drop",
+   "tailMid": "drop"
+  },
+  "15": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "16": {
+   "earL": "drop",
+   "earR": "drop",
+   "tailMid": "drop",
+   "tailTip": "drop"
+  },
+  "17": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "18": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "19": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "20": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "21": {
+   "hindJointL": "drop"
+  },
+  "22": {
+   "earL": "drop",
+   "earR": "drop",
+   "tailMid": "drop",
+   "tailTip": "drop"
+  },
+  "23": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailMid": "drop"
+  },
+  "24": {
+   "tailTip": [
+    411,
+    347
+   ]
+  },
+  "25": {
+   "nose": "drop",
+   "tailBase": "drop"
+  },
+  "26": {
+   "nose": "drop"
+  },
+  "27": {
+   "hindJointR": "drop"
+  },
+  "28": {
+   "tailTip": [
+    497,
+    250
+   ],
+   "redLED": "drop",
+   "greenLED": "drop"
+  },
+  "29": {
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": "drop",
+   "tailMid": "drop",
+   "tailTip": "drop"
+  },
+  "31": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "32": {
+   "earL": "drop",
+   "earR": "drop"
+  }
+ }
+}

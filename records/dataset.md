@@ -1,13 +1,13 @@
-# The dataset in use
+# The datasets
 
-Built 2026-12-15 from the lab's live projects, which may change. `data/` is not in git, so this is how
-to tell whether a rebuild is the same one. `images.parquet` contains the repo's location, so its
+The first build is of 2026-12-15, from the lab's live projects, which may change. `data/` is not in git, so
+this is how to tell whether a rebuild is the same one. `images.parquet` contains the repo's location, so its
 checksum differs if the repo is elsewhere.
 
 | File | MD5 |
 | --- | --- |
 | `images.parquet` | `ca8356a5f78e3608af388d325b364d7e` |
-| `points.parquet` | `499762b7139e92e51345beaec671fa64` (until 2026-12-16 05:35: `eb03f072b780dde159b11393194967a8`) |
+| `points.parquet` | `2bb5c476b1bd7a7ffc98414b93aeea2a` since 2026-12-16 08:43 (61 names corrected). Before that `499762b7139e92e51345beaec671fa64` (five validation frames corrected), and until 05:35 `eb03f072b780dde159b11393194967a8` |
 | `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
 | `conflicts.csv` | `f3fafa305745d296303e3cf3765cf6b3` |
 | `report.csv` | `f6472606f2472eaf2deb1a9d69064d4b` |
@@ -164,3 +164,42 @@ view not recorded       1
 
 Points left out because labels disagree: 54
 ```
+
+## Later builds
+
+The same lab labels with our own 296 frames: 30,260 images, 18,153 of them for training.
+
+Every run records the checksums of its tables in `records/runs/`. `data-added` had 161 of our frames
+(`points.parquet` `9fa004bd1425d27c57bf9247731408e5`) and `data-205` had 205
+(`9e5849bc11a332f7ba0d75050fc827e7`). To build one of them again, take `added_labels.csv` from the commit in
+the run's settings.
+
+`data-296`, which the runs `all296`, `added296_*` and `scene296` used:
+
+| File | MD5 |
+| --- | --- |
+| `images.parquet` | `edfdb29e31a8082feda3c2e374035745` |
+| `points.parquet` | `164b8217198dfb776364ebe052fe43cc` |
+| `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
+| `conflicts.csv` | `f3fafa305745d296303e3cf3765cf6b3` |
+
+`data-next`: the label corrections of 2026-12-17, 40 points of our own frames changed
+from hidden to no label and 2 placed, and the red LED named `redLED_C`. Built from the branch
+`position-v2-names`.
+
+| File | MD5 |
+| --- | --- |
+| `images.parquet` | `e891f3a5ec96ce51b72e57a7b6601c72` |
+| `points.parquet` | `634966683582137df58a9ca989722251` |
+| `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
+| `conflicts.csv` | `036104884dfae1ed2e8784b12df51fe2` |
+
+`data-final`, for the final training: the images and splits of `data-next`, with 55 training labels moved and 31
+removed after the label check of 2026-12-17. `images.parquet` differs only in the paths.
+
+| File | MD5 |
+| --- | --- |
+| `images.parquet` | `5fc86af7419d7b5fb4a20768f6bbd396` |
+| `points.parquet` | `809271773a5c0e41418a861789148f1b` |
+| `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
+| `conflicts.csv` | `036104884dfae1ed2e8784b12df51fe2` |

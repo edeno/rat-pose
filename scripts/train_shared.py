@@ -14,7 +14,6 @@ import time
 from pathlib import Path
 
 import cv2
-import pandas as pd
 import torch
 from deeplabcut.pose_estimation_pytorch.apis.training import train
 from deeplabcut.pose_estimation_pytorch.data import COCOLoader
@@ -24,7 +23,10 @@ from deeplabcut.pose_estimation_pytorch.modelzoo.utils import (
 from deeplabcut.pose_estimation_pytorch.task import Task
 from deeplabcut.pose_estimation_pytorch.utils import fix_seeds
 
+from rat_pose.build import load_corrections, read_dataset
 from rat_pose.coco import BEYOND_BODY, body_lengths, to_coco
+from rat_pose.report import load_hard_frames, with_checked_leds
+from rat_pose.scene import scene_images, train_with_scene
 from rat_pose.splits import hold_out_practice_rigs, load_split_config
 from rat_pose.train import (
     DETECTOR_NET,
@@ -33,9 +35,11 @@ from rat_pose.train import (
     balance,
     build_config,
     finder_images,
-    hide_led_blanks,
+    hide_lab_blanks,
+    mirror_images,
     select_training,
     varied_transform,
+    write_annotations,
 )
 
 if __name__ == "__main__":
@@ -55,9 +59,35 @@ if __name__ == "__main__":
     )
     parser.add_argument("--vary", action="store_true", help="see varied_transform")
     parser.add_argument(
+        "--mirror", action="store_true", help="also mirror images, see mirror_images"
+    )
+    parser.add_argument(
         "--practice", action="store_true", help="leave out the practice rigs"
     )
+    parser.add_argument(
+        "--every-split",
+        action="store_true",
+        help="also learn from the validation and test images; nothing is left to score",
+    )
+    parser.add_argument(
+        "--repeat-added",
+        type=int,
+        default=1,
+        help="show the frames we labelled ourselves this many times as often",
+    )
+    parser.add_argument(
+        "--without-added",
+        nargs="*",
+        default=[],
+        metavar="RAT",
+        help="leave out the frames we labelled ourselves of these rats, or of 'all'",
+    )
     parser.add_argument("--crop", type=int, default=256, help="pose input size")
+    parser.add_argument(
+        "--scene",
+        action="store_true",
+        help="show the pose model the empty scene; needs add_scene.py",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -65,32 +95,45 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.vary and args.part == "detector":
         parser.error("--vary is only for the pose model")
+    if args.mirror and not args.vary:
+        parser.error("--mirror needs --vary")
+    if args.scene and (args.part == "detector" or not args.vary):
+        parser.error("--scene is only for the pose model, with --vary")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
-    images = pd.read_parquet(args.data / "images.parquet")
+    images, points, disputed = read_dataset(args.data)
     if args.practice:
         images = hold_out_practice_rigs(images, load_split_config())
-    points = pd.read_parquet(args.data / "points.parquet")
-    lengths = body_lengths(images, points)
-    chosen = select_training(images)
+    if args.practice and args.every_split:
+        parser.error("--practice leaves rigs out, --every-split leaves nothing out")
+    chosen = select_training(images, args.every_split)
+    lengths = body_lengths(chosen, points)
+    added = chosen.project_count == 0  # frames we labelled ourselves
+    if args.without_added:
+        unknown = set(args.without_added) - set(chosen.animal[added]) - {"all"}
+        if unknown:
+            parser.error(f"no added frames of {sorted(unknown)}")
+        everyone = "all" in args.without_added
+        chosen = chosen[~(added & (everyone | chosen.animal.isin(args.without_added)))]
     if args.blank_leds == "hidden":
-        disputed = pd.read_csv(args.data / "conflicts.csv")
-        points = hide_led_blanks(chosen, points, disputed)
+        points = hide_lab_blanks(chosen, points, disputed, load_corrections())
+    if args.every_split:  # the hard frames are validation and test images
+        points = with_checked_leds(points, load_hard_frames()[0])
     if args.part == "detector":
         # a tail label does not place the box when boxes ignore the tail
         seen = ~points.keypoint.isin(BEYOND_BODY) if args.tail_room else slice(None)
         chosen = finder_images(chosen, points[seen])
+    if args.scene:
+        chosen = scene_images(chosen, args.data)
     if args.images:
         chosen = chosen.sample(args.images, random_state=args.seed)
     coco = to_coco(chosen, points, lengths, tail_room=args.tail_room)
-    coco = balance(coco, dict(zip(chosen.path, chosen.animal, strict=True)))
+    animals = dict(zip(chosen.path, chosen.animal, strict=True))
+    more = dict.fromkeys(chosen.path[chosen.project_count == 0], args.repeat_added)
+    coco = balance(coco, animals, more)
 
     folder = (args.runs / args.run / args.part).resolve()
-    (folder / "annotations").mkdir(parents=True)
-    (folder / "annotations" / "train.json").write_text(json.dumps(coco))
-    # DeepLabCut requires a test file; snapshots are scored separately
-    few = {k: coco[k][:8] for k in ("images", "annotations")}
-    (folder / "annotations" / "test.json").write_text(json.dumps({**coco, **few}))
+    write_annotations(folder, coco)
 
     weights = None  # ImageNet
     if args.start == "superanimal":
@@ -106,6 +149,7 @@ if __name__ == "__main__":
         batch=args.batch,
         workers=args.workers,
         crop=args.crop,
+        scene=args.scene,
     )
     commit = ["git", "describe", "--always", "--dirty", "--abbrev=40"]
     tables = ("images.parquet", "points.parquet", "conflicts.csv")
@@ -130,8 +174,14 @@ if __name__ == "__main__":
     cv2.setNumThreads(1)  # loading workers otherwise compete for every core
     start = time.time()
     task = Task.DETECT if detector else Task.TOP_DOWN
-    transform = varied_transform(config["data"]["train"]) if args.vary else None
-    train(loader, config, task, device="cuda:0", transform=transform)
+    changes = config["data"]["train"]
+    if args.mirror:
+        changes = {**changes, "hflip": mirror_images()}
+    transform = varied_transform(changes) if args.vary else None
+    if args.scene:
+        train_with_scene(loader, config, "cuda:0", transform)
+    else:
+        train(loader, config, task, device="cuda:0", transform=transform)
     minutes = (time.time() - start) / 60
     memory = torch.cuda.max_memory_allocated() / 1e9
     print(

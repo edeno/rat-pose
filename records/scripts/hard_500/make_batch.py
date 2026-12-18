@@ -25,7 +25,11 @@ from rat_pose.predict import run_shared
 from rat_pose.sources import read_image
 
 # what to pick, by the first word of the batch's name
-MOMENTS = {"rear": "moments.csv", "light": "lights.csv"}
+MOMENTS = {
+    "rear": "runs/mining/moments.csv",
+    "light": "runs/mining/lights.csv",
+    "wire": "records/scripts/hard_500/wires.csv",  # chosen by eye from wires.csv in mining
+}
 SHARES = {
     "rear": {
         "curled": 14,
@@ -34,24 +38,33 @@ SHARES = {
         "rear unsure": 7,
         "ordinary": 4,
     },
+    "rear-05": {
+        "curled": 22,
+        "jump": 14,
+        "models differ": 10,
+        "rear unsure": 10,
+        "ordinary": 4,
+    },
     "light": {"covered": 22, "tilted": 12, "reflection": 18},
+    "wire": {"wire": 58},
 }
 PER_RECORDING = 2
 POINTS = ["greenLED", "redLED", "nose", "earL", "earR", "spine1", "spine2"]
 POINTS += ["hindJointL", "hindJointR", "tailBase", "tailMid", "tailTip"]
 LAB_SURE, OUR_SURE = 0.9, 0.6
+MODEL, FINDER = "added_without_a", "room"  # practice_vary_room, practice_room to rear-03
 
 name, seed = sys.argv[1], int(sys.argv[2])
 rng = np.random.default_rng(seed)
 kind = name.split("-")[0]
-moments = pd.read_csv(f"runs/mining/{MOMENTS[kind]}")
+moments = pd.read_csv(MOMENTS[kind], low_memory=False)
 recordings = pd.read_csv("runs/mining/videos.csv").set_index("video").file
 used = set()
 for old in (f for k in MOMENTS for f in Path("runs/checking").glob(f"{k}-*-key.json")):
     used |= {(k["video"], k["frame"]) for k in json.loads(old.read_text()).values()}
 taken = {}
 chosen = []
-for why, n in SHARES[kind].items():
+for why, n in SHARES.get(name, SHARES[kind]).items():
     pool = moments[moments.why == why].sample(frac=1, random_state=seed)
     # rats first, then frames, so that one bad recording cannot fill the batch
     pool = pool.assign(turn=pool.groupby("video").cumcount()).sort_values(
@@ -81,9 +94,9 @@ for r in chosen:
 shared = Path("runs/shared")
 found = run_shared(
     pd.DataFrame(pictures).drop_duplicates("image_id"),
-    shared / "practice_vary_room/pose/train/pytorch_config.yaml",
-    *(shared / "practice_vary_room/pose/train").glob("*-030.pt"),
-    *(shared / "practice_room/detector/train").glob("*-008.pt"),
+    shared / MODEL / "pose/train/pytorch_config.yaml",
+    *(shared / MODEL / "pose/train").glob("*-030.pt"),
+    *(shared / FINDER / "detector/train").glob("*-010.pt"),
     "cuda:0",
 )
 # ears are only drafted for rats whose ears people could see and label
@@ -139,7 +152,7 @@ for number, (r, picture) in enumerate(zip(chosen, pictures, strict=True), start=
         "frame": int(r.frame),
         "why": r.why,
         "lab_track": lab_name,
-        "model": "practice_vary_room",
+        "model": MODEL,
         "from": {k: v[0] for k, v in labels.items()},
         "x": crop.x,
         "y": crop.y,

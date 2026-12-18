@@ -38,7 +38,8 @@ it: the editor refuses that with "Cross-site requests are disabled".
 ## Check a frame
 
 - Drag a point to move it. To place a point that has none, select its name, then click the image.
-- **Remove point** (Delete) means hidden: the point is in the scene but cannot be seen.
+- **Remove point** (Delete) means hidden: the point is in the scene but cannot be seen. If you can see the
+  body part and are only unsure of the exact place, leave the point and say so in your notes.
 - **Accept & next** (A) when every point is right. Only accepted frames are read back.
 - Do not press **Run model** or **Run all**. They would send frames to an outside service and can
   replace your corrections. Without an API key they cannot run, so do not enter one.

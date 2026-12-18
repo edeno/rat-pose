@@ -28,7 +28,7 @@ for frame, labels in checked.items():
         x = y = None
         if label["state"] == "placed":
             x, y = crop.to_image(np.array([[label["x"], label["y"]]]))[0].round(2)
-        kind = k["from"].get(point, "human")
+        kind = k["from"].get(point, "claude" if person == "claude" else "human")
         by = {
             "lab model": k["lab_track"],
             "shared model": k.get("model", "practice_vary"),

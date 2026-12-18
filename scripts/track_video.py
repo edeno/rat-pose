@@ -12,6 +12,7 @@ from pathlib import Path
 import torch
 
 from rat_pose.predict import track_video
+from rat_pose.train import saved_version
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -23,18 +24,22 @@ if __name__ == "__main__":
     parser.add_argument("--finder-run", help="take the rat finder from another run")
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--seconds", type=float, help="only the first part")
+    parser.add_argument("--fps", type=float, help="needed for a .h264 recording")
     args = parser.parse_args()
+    if args.video.suffix == ".h264" and not args.fps:
+        parser.error("a .h264 recording needs --fps")
 
     run = Path("runs/shared") / args.run
-    (pose,) = (run / "pose/train").glob(f"*-{args.pose:03}.pt")
+    pose = saved_version(run / "pose", args.pose)
     finder_run = run.with_name(args.finder_run) if args.finder_run else run
-    (finder,) = (finder_run / "detector/train").glob(f"*-{args.finder:03}.pt")
+    finder = saved_version(finder_run / "detector", args.finder)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     video = args.video
     if video.suffix == ".h264" or args.seconds:
         video = args.out.with_suffix(".mp4")
         part = ["-t", str(args.seconds)] if args.seconds else []
-        command = ["ffmpeg", "-y", "-v", "error", "-i", str(args.video), *part]
+        rate = ["-framerate", str(args.fps)] if args.video.suffix == ".h264" else []
+        command = ["ffmpeg", "-y", "-v", "error", *rate, "-i", str(args.video), *part]
         subprocess.run([*command, "-c", "copy", str(video)], check=True)
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     config = run / "pose/train/pytorch_config.yaml"

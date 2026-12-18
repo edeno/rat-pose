@@ -14,11 +14,14 @@ import re
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
+from rat_pose.build import read_dataset
 from rat_pose.metrics import match_rate_at_wrong, right_animal_rate
 from rat_pose.predict import run_shared
 from rat_pose.report import common_points, score_run
 from rat_pose.splits import hold_out_practice_rigs, load_split_config
+from rat_pose.train import uses_scene
 
 
 def saved_versions(folder: Path) -> dict[int, Path]:
@@ -41,8 +44,7 @@ if __name__ == "__main__":
     parser.add_argument("--runs", type=Path, default=Path("runs/shared"))
     args = parser.parse_args()
     run = args.runs / args.run
-    images = pd.read_parquet(args.data / "images.parquet")
-    points = pd.read_parquet(args.data / "points.parquet")
+    images, points, _ = read_dataset(args.data)
     finder_run = args.runs / (args.finder_run or args.run)
     practice = left_out_practice_rigs(run / "pose")
     if left_out_practice_rigs(finder_run / "detector") != practice:
@@ -51,6 +53,11 @@ if __name__ == "__main__":
     if practice:
         images = hold_out_practice_rigs(images, load_split_config())
     images = images[images.split == "val"]
+    config = run / "pose" / "train" / "pytorch_config.yaml"
+    if uses_scene(yaml.safe_load(config.read_text())):
+        from rat_pose.scene import scene_images
+
+        images = scene_images(images, args.data)
     poses = saved_versions(run / "pose" / "train")
     finders = saved_versions(finder_run / "detector" / "train")
     source = f"_{args.finder_run}" if args.finder_run else ""
@@ -63,7 +70,6 @@ if __name__ == "__main__":
             file = folder / "predictions.parquet"
             if not file.exists():
                 folder.mkdir(parents=True, exist_ok=True)
-                config = run / "pose" / "train" / "pytorch_config.yaml"
                 table = run_shared(
                     images, config, poses[pose], finders[finder], "cuda:0"
                 )

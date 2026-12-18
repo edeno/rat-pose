@@ -1,0 +1,366 @@
+{
+ "frames": {
+  "02-curled-sc100": {
+   "greenLED": {
+    "state": "placed",
+    "x": 309.1758261969247,
+    "y": 373.72113983323726,
+    "confidence": 0.9761809706687927
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 351.61409188147195,
+    "y": 344.3553853626123,
+    "confidence": 1.0
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 451.5330246387741,
+    "y": 359.601290053623,
+    "confidence": 0.7085143327713013
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 485.71444599566706,
+    "y": 419.93288582071006,
+    "confidence": 0.9341881275177002
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 491.2,
+    "y": 516.2,
+    "confidence": 0.8
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 447,
+    "y": 605,
+    "confidence": 0.7
+   }
+  },
+  "03-curled-sc92": {
+   "greenLED": {
+    "state": "placed",
+    "x": 562.6568654056869,
+    "y": 214.0363963736576,
+    "confidence": 0.9741981625556946
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 503.9816100546649,
+    "y": 223.47499906281428,
+    "confidence": 0.9878627061843872
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 496.6911403514622,
+    "y": 444.81902984138026,
+    "confidence": 0.8647619485855103
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 467.4,
+    "y": 542.2,
+    "confidence": 0.8
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 453.8232134306341,
+    "y": 644.3133568288097,
+    "confidence": 0.798028826713562
+   }
+  },
+  "08-curled-ch65": {
+   "greenLED": {
+    "state": "placed",
+    "x": 224,
+    "y": 336,
+    "confidence": 0.7
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 265.48213591864476,
+    "y": 356.5927244178215,
+    "confidence": 0.846150279045105
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 268,
+    "y": 218,
+    "confidence": 0.7
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 444,
+    "y": 260,
+    "confidence": 0.7
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 371.1,
+    "y": 189.0,
+    "confidence": 0.8
+   }
+  },
+  "12-curled-rs12": {
+   "greenLED": {
+    "state": "placed",
+    "x": 326.65964054343686,
+    "y": 478.56416321899104,
+    "confidence": 0.9352138638496399
+   },
+   "redLED": {
+    "state": "hidden",
+    "confidence": 0.5
+   }
+  },
+  "19-jump-sc104": {
+   "greenLED": {
+    "state": "placed",
+    "x": 408.61617564532816,
+    "y": 466.81452590001277,
+    "confidence": 0.9970247149467468
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 365,
+    "y": 455,
+    "confidence": 0.7
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 352.0915196093209,
+    "y": 373.79960635924107,
+    "confidence": 0.8712430596351624
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 266.7885525049992,
+    "y": 473.8465674437238,
+    "confidence": 0.8616806268692017
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 330,
+    "y": 565,
+    "confidence": 0.7
+   }
+  },
+  "21-jump-sc80": {
+   "greenLED": {
+    "state": "placed",
+    "x": 378.70876476202494,
+    "y": 401.6235584209939,
+    "confidence": 0.9884546399116516
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 381.71839640560745,
+    "y": 355.82811912213145,
+    "confidence": 0.9953599572181702
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 472.4776870446033,
+    "y": 257.1206128586029,
+    "confidence": 0.8099639415740967
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 517,
+    "y": 588,
+    "confidence": 0.7
+   }
+  },
+  "22-jump-peter": {
+   "greenLED": {
+    "state": "placed",
+    "x": 541.168053067978,
+    "y": 461.186720854739,
+    "confidence": 0.9709196090698242
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 550.9768892098488,
+    "y": 527.6486561976278,
+    "confidence": 0.9604687690734863
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 503.0217668624053,
+    "y": 410.03167038784926,
+    "confidence": 0.7923358082771301
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 380,
+    "y": 350,
+    "confidence": 0.7
+   }
+  },
+  "23-jump-chimi": {
+   "greenLED": {
+    "state": "placed",
+    "x": 214.662446167884,
+    "y": 369.4980161645652,
+    "confidence": 0.9773123860359192
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 279.86812031838633,
+    "y": 416.5730118033673,
+    "confidence": 0.9694477915763855
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 398.28159853811405,
+    "y": 418.9862746968048,
+    "confidence": 0.819080650806427
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 507,
+    "y": 425,
+    "confidence": 0.7
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 465,
+    "y": 285,
+    "confidence": 0.7
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 494.8,
+    "y": 351.5,
+    "confidence": 0.8
+   }
+  },
+  "33-models-differ-sc127": {
+   "greenLED": {
+    "state": "placed",
+    "x": 608.9618220030545,
+    "y": 462.37615618597283,
+    "confidence": 0.9503339529037476
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 631.5600716117119,
+    "y": 414.2712786180951,
+    "confidence": 0.9659554362297058
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 615.5780843707234,
+    "y": 360.1021033365941,
+    "confidence": 0.6956475377082825
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 616.3551417140154,
+    "y": 331.4340455096241,
+    "confidence": 0.6675951480865479
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 552.6707722937499,
+    "y": 247.68559839300454,
+    "confidence": 0.7235110998153687
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 521.6762403326069,
+    "y": 363.47189122727536,
+    "confidence": 0.8397901654243469
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 453.58478765045777,
+    "y": 348.1878843175851,
+    "confidence": 0.9523725509643555
+   },
+   "tailMid": {
+    "state": "placed",
+    "x": 302.9,
+    "y": 420.5,
+    "confidence": 0.8
+   },
+   "tailTip": {
+    "state": "placed",
+    "x": 158,
+    "y": 532,
+    "confidence": 0.7
+   }
+  },
+  "36-rear-unsure-peter": {
+   "greenLED": {
+    "state": "placed",
+    "x": 455.295899683981,
+    "y": 393.91887192385354,
+    "confidence": 0.7327625155448914
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 543.2702778552398,
+    "y": 372.32432983645003,
+    "confidence": 0.9709521532058716
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 336.4766355955023,
+    "y": 334.22819893433024,
+    "confidence": 0.7573578357696533
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 310.448634724544,
+    "y": 264.231088597963,
+    "confidence": 0.7733478546142578
+   }
+  },
+  "40-rear-unsure-sc144": {
+   "greenLED": {
+    "state": "placed",
+    "x": 296.4118755980736,
+    "y": 356.29008163705873,
+    "confidence": 0.9815183877944946
+   },
+   "redLED": {
+    "state": "placed",
+    "x": 323.97565751849396,
+    "y": 409.11189644798316,
+    "confidence": 0.9690984487533569
+   },
+   "spine1": {
+    "state": "placed",
+    "x": 342.93139290533077,
+    "y": 436.7979571128305,
+    "confidence": 0.8972654938697815
+   },
+   "spine2": {
+    "state": "placed",
+    "x": 350.03968277125585,
+    "y": 456.19711497223,
+    "confidence": 0.8815357685089111
+   },
+   "hindJointL": {
+    "state": "placed",
+    "x": 291.8795561617651,
+    "y": 525.0018069512602,
+    "confidence": 0.8737539649009705
+   },
+   "hindJointR": {
+    "state": "placed",
+    "x": 383.9545010985484,
+    "y": 534.7641714864823,
+    "confidence": 0.8635429739952087
+   },
+   "tailBase": {
+    "state": "placed",
+    "x": 343,
+    "y": 605,
+    "confidence": 0.7
+   }
+  }
+ }
+}

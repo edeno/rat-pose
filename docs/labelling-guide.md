@@ -7,12 +7,14 @@ its left is on the left; if it faces right, its left is at the top.
 
 ## Placed, hidden, or left out
 
-- **placed**: you can see the point, or it is covered by something thin and its position is clear
+- **placed**: you can see the point, or its edges show around something thin and its position is clear
   to within about a tenth of the body length.
 - **hidden**: it is covered, dark or outside the picture, and you would be guessing.
 - **Ears and nose beside or under the implant**: place them only if you can see part of them or
   their outline. Otherwise they are hidden, even if the head shows roughly where they must be.
-- Leave a point out only if this guide does not cover what you see. Say why in your notes.
+- **Under a rail, carriage or cable**: leave the point out, even if you can guess where it is.
+- A faint line away from the body is not proof of a tail. Leave it out unless you can follow it to the rat.
+- Otherwise leave a point out only if this guide does not cover what you see. Say why in your notes.
 
 Work out which way the rat faces first: the LEDs are on the head, the tail is at the other end.
 
@@ -29,13 +31,13 @@ Use them to understand the definition, then place by what you see.
 | Name | Along | Where |
 | --- | --- | --- |
 | `greenLED` | - | centre of the green LED's light. It often looks cyan or blue-white. If it is a ring or row of lights, the middle of them. |
-| `redLED` | - | centre of the red LED's light. It often looks pink or white with a red edge. |
+| `redLED_C` | - | centre of the red LED's light. It often looks pink or white with a red edge. |
 | `redLED_L`, `redLED_R` | 2-4% | a pair of red lights on either side of the head, on headstages that have two. Not yet checked with the people who used them. |
 | `nose` | - | tip of the snout. Usually in front of the front LED and often under the implant, then hidden. |
 | `earL`, `earR` | 10-20% | middle of each ear, beside the back of the implant. |
 | `head` | 0% | the middle of the LEDs. Do not add more: it repeats the LEDs. |
-| `back` | 30-50% | on the midline of the back. Its place varies between labels, so do not add more until someone defines it. |
-| `hoodBase` | 30% | middle of the neck, where the back edge of the implant or hood meets the body. Used in other projects than `spine1` and `spine2`, and lies about between them. |
+| `back` | 30-50% | on the midline of the back. Its place varies between labels, so do not add more until someone defines it. Not saved in tracks. |
+| `hoodBase` | 30% | middle of the neck, where the back edge of the implant or hood meets the body. Used in other projects than `spine1` and `spine2`, and lies about between them. Not saved in tracks, so do not add more. |
 | `spine1` | 25% | on the midline just behind the head, between the shoulders. |
 | `spine2` | 35% | on the midline just behind `spine1`, only about a tenth of the body length further back. |
 | `hindJointL`, `hindJointR` | 60% | the hip: outer edge of the body on each side, on the haunch. Not the far end of the white patch. |

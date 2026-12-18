@@ -1,0 +1,281 @@
+{
+ "recrop": {},
+ "left_out": [],
+ "points": {
+  "01": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "02": {
+   "earL": "drop",
+   "earR": "drop",
+   "spine1": "drop",
+   "spine2": "drop",
+   "tailTip": [
+    447,
+    605
+   ]
+  },
+  "03": {
+   "earL": "drop",
+   "earR": "drop",
+   "spine1": "drop",
+   "hindJointR": "drop"
+  },
+  "04": {
+   "spine1": "drop"
+  },
+  "05": {
+   "earL": "drop"
+  },
+  "06": {
+   "tailBase": [
+    403,
+    565
+   ],
+   "tailTip": [
+    542,
+    535
+   ]
+  },
+  "07": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailTip": [
+    418,
+    555
+   ]
+  },
+  "08": {
+   "nose": "drop",
+   "greenLED": [
+    224,
+    336
+   ],
+   "tailBase": [
+    268,
+    218
+   ],
+   "tailTip": [
+    444,
+    260
+   ],
+   "hindJointL": "drop",
+   "hindJointR": "drop"
+  },
+  "09": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "12": {
+   "redLED": null,
+   "tailBase": "drop"
+  },
+  "13": {
+   "earL": "drop"
+  },
+  "14": {
+   "nose": "drop",
+   "spine1": "drop",
+   "spine2": "drop"
+  },
+  "15": {
+   "spine1": "drop"
+  },
+  "17": {
+   "spine1": "drop",
+   "tailMid": "drop"
+  },
+  "18": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": [
+    474,
+    576
+   ],
+   "tailTip": "drop",
+   "tailMid": "drop",
+   "hindJointL": [
+    530,
+    530
+   ]
+  },
+  "19": {
+   "redLED": [
+    365,
+    455
+   ],
+   "tailTip": [
+    330,
+    565
+   ],
+   "tailMid": "drop",
+   "spine1": "drop",
+   "spine2": "drop"
+  },
+  "20": {
+   "tailBase": [
+    595,
+    412
+   ],
+   "tailTip": [
+    572,
+    620
+   ],
+   "spine1": "drop",
+   "spine2": "drop"
+  },
+  "21": {
+   "earL": "drop",
+   "earR": "drop",
+   "spine1": "drop",
+   "spine2": "drop",
+   "tailTip": [
+    517,
+    588
+   ]
+  },
+  "22": {
+   "nose": "drop",
+   "tailTip": "drop",
+   "tailBase": [
+    380,
+    350
+   ]
+  },
+  "23": {
+   "nose": "drop",
+   "tailBase": [
+    507,
+    425
+   ],
+   "tailTip": [
+    465,
+    285
+   ],
+   "spine1": "drop",
+   "spine2": "drop"
+  },
+  "24": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": "drop",
+   "tailTip": "drop"
+  },
+  "25": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "26": {
+   "nose": "drop"
+  },
+  "27": {
+   "earL": "drop"
+  },
+  "28": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "29": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "30": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "32": {
+   "earL": "drop",
+   "earR": "drop",
+   "tailTip": [
+    537,
+    135
+   ]
+  },
+  "33": {
+   "earL": "drop",
+   "tailTip": [
+    158,
+    532
+   ]
+  },
+  "34": {
+   "nose": "drop",
+   "spine1": "drop",
+   "spine2": "drop"
+  },
+  "35": {
+   "nose": "drop",
+   "tailMid": "drop"
+  },
+  "36": {
+   "nose": "drop"
+  },
+  "37": {
+   "tailBase": [
+    375,
+    312
+   ],
+   "tailTip": [
+    355,
+    155
+   ]
+  },
+  "38": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailTip": [
+    326,
+    484
+   ]
+  },
+  "39": {
+   "nose": "drop",
+   "greenLED": [
+    193,
+    206
+   ],
+   "redLED": [
+    232,
+    188
+   ]
+  },
+  "40": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": [
+    343,
+    605
+   ]
+  },
+  "41": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "42": {
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "43": {
+   "nose": "drop",
+   "earL": "drop",
+   "earR": "drop"
+  },
+  "44": {
+   "nose": "drop",
+   "tailBase": "drop",
+   "tailMid": "drop",
+   "tailTip": "drop",
+   "hindJointR": "drop"
+  }
+ }
+}

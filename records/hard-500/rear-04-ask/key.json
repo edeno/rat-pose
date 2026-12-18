@@ -1,0 +1,131 @@
+{
+ "10-jump-rs63": {
+  "image_id": "dcb00b2827111f0c614cb32231b0fb73",
+  "video": "20260504_rs63_8",
+  "recording": "20260504_RS63_08_r4",
+  "frame": 4062,
+  "why": "jump",
+  "lab_track": null,
+  "model": "added_without_a",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "tailBase": "shared model",
+   "tailMid": "claude",
+   "tailTip": "claude"
+  },
+  "x": 148.43281633161226,
+  "y": 105.445579197733,
+  "side": 345.2128143550877,
+  "size": 800
+ },
+ "15-models-differ-sc100": {
+  "image_id": "1d2decfe56b1796fa96ce0e335dd7cb5",
+  "video": "20250519_sc100_6",
+  "recording": "20250519_SC100_06_r3",
+  "frame": 2252,
+  "why": "models differ",
+  "lab_track": "20250519_sc100_6--IHKA_run_SA_SA_params_01",
+  "model": "added_without_a",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model",
+   "tailBase": "claude",
+   "tailMid": "claude",
+   "tailTip": "claude"
+  },
+  "x": 755.6456348847919,
+  "y": 34.549848553565994,
+  "side": 246.41607130832392,
+  "size": 800
+ },
+ "16-models-differ-sc144": {
+  "image_id": "c6489e4b4701185ba9533f4b46188bed",
+  "video": "20260416_sc144_10",
+  "recording": "20260416_SC144_10_r5",
+  "frame": 303,
+  "why": "models differ",
+  "lab_track": "20260416_sc144_10--IHKA_run_SC144_SC142_SA_SA_params_01",
+  "model": "added_without_a",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointL": "shared model",
+   "hindJointR": "shared model",
+   "tailBase": "shared model"
+  },
+  "x": 324.21159474490617,
+  "y": 401.3991695099177,
+  "side": 220.13662236484413,
+  "size": 800
+ },
+ "24-rear-unsure-fig": {
+  "image_id": "20cbb7384f70d29bb66c31787746599b",
+  "video": "20211103_fig_4",
+  "recording": "20211103_fig_04_r2",
+  "frame": 6975,
+  "why": "rear unsure",
+  "lab_track": null,
+  "model": "added_without_a",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "hindJointR": "shared model",
+   "tailBase": "shared model",
+   "tailMid": "claude",
+   "tailTip": "claude"
+  },
+  "x": -24.933262740269967,
+  "y": 209.600934284695,
+  "side": 281.7427958995093,
+  "size": 800
+ },
+ "33-ordinary-marcus": {
+  "image_id": "1eab32ce48ee9950d2fd36d3f871e42f",
+  "video": "20260802_marcus_5",
+  "recording": "20260802_Marcus_05_s3",
+  "frame": 7924,
+  "why": "ordinary",
+  "lab_track": null,
+  "model": "added_without_a",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "tailBase": "shared model"
+  },
+  "x": 111.26494742408471,
+  "y": 141.6102178315292,
+  "side": 375.6185119183807,
+  "size": 800
+ },
+ "34-ordinary-peter": {
+  "image_id": "6f62119f816d806f16deebab5f12217a",
+  "video": "20260920_peter_3",
+  "recording": "20260920_Peter_03_s2",
+  "frame": 3831,
+  "why": "ordinary",
+  "lab_track": null,
+  "model": "added_without_a",
+  "from": {
+   "greenLED": "shared model",
+   "redLED": "shared model",
+   "spine1": "shared model",
+   "spine2": "shared model",
+   "tailBase": "shared model"
+  },
+  "x": 132.05240873253678,
+  "y": -16.26787347847801,
+  "side": 370.67483025377226,
+  "size": 800
+ }
+}

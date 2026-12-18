@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 COLORS = {
     "greenLED": "lime",
-    "redLED": "red",
+    "redLED_C": "red",
     "tailBase": "yellow",
     "nose": "magenta",
     "head": "cyan",

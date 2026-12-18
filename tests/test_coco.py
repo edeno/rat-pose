@@ -3,7 +3,8 @@ import pandas as pd
 import pytest
 
 from rat_pose.coco import body_lengths, estimate_body_length, make_box, to_coco
-from rat_pose.keypoints import KEYPOINTS, SWAP_PAIRS
+from rat_pose.keypoints import KEYPOINTS
+from rat_pose.train import mirror_images
 
 GREEN, TAIL, NOSE = (KEYPOINTS.index(k) for k in ("greenLED", "tailBase", "nose"))
 
@@ -25,7 +26,7 @@ def tables(points):
 
 PLACED = [
     ("greenLED", 350.0, 300.0, "placed"),
-    ("redLED", 360.0, 300.0, "placed"),
+    ("redLED_C", 360.0, 300.0, "placed"),
     ("tailBase", 455.0, 300.0, "placed"),
 ]
 
@@ -37,7 +38,9 @@ def test_coco_flags():
     flat = np.reshape(coco["annotations"][0]["keypoints"], (-1, 3))
     assert flat[GREEN].tolist() == [350, 300, 2]
     assert flat[NOSE].tolist() == [0, 0, 0]
-    unlabelled = np.delete(flat, [GREEN, KEYPOINTS.index("redLED"), TAIL, NOSE], axis=0)
+    unlabelled = np.delete(
+        flat, [GREEN, KEYPOINTS.index("redLED_C"), TAIL, NOSE], axis=0
+    )
     assert (unlabelled == -1).all()
     assert coco["categories"][0]["keypoints"] == list(KEYPOINTS)
 
@@ -195,16 +198,25 @@ def test_training_target(tmp_path, dlc_dataset):
 
 
 @pytest.mark.slow
-def test_left_right_flip(tmp_path, dlc_dataset):
-    sided = [(k, 350.0 + 5 * i, 300.0, "placed") for i, k in enumerate(KEYPOINTS)]
-    flip = {"hflip": {"p": 1.0, "symmetries": [list(p) for p in SWAP_PAIRS]}}
-    plain = np.asarray(dlc_dataset(tmp_path, sided, {})[0]["annotations"]["keypoints"])
-    flipped = np.asarray(
-        dlc_dataset(tmp_path, sided, flip)[0]["annotations"]["keypoints"]
-    )
-    order = np.arange(len(KEYPOINTS))
-    for a, b in SWAP_PAIRS:
-        order[[a, b]] = b, a
-    spacing = np.diff(plain[0, order, 0])
-    # cropping rounds the box to whole pixels, so the scale may differ slightly
-    np.testing.assert_allclose(np.diff(flipped[0, :, 0]), -spacing, rtol=0.01)
+def test_mirrored_images_swap_left_and_right(tmp_path, dlc_dataset):
+    placed = [("greenLED", 390.0), ("redLED_C", 410.0), ("tailBase", 400.0)]
+    hips = [("hindJointL", 360.0), ("hindJointR", 450.0), ("earL", 370.0)]
+    points = [(name, x, 300.0, "placed") for name, x in placed + hips]
+    points.append(("earR", np.nan, np.nan, "hidden"))
+
+    def keypoints(changes):
+        item = dlc_dataset(tmp_path, points, changes)[0]
+        found = np.asarray(item["annotations"]["keypoints"])[0]
+        return dict(zip(KEYPOINTS, found, strict=True))
+
+    plain = keypoints({})
+    mirrored = keypoints({"hflip": mirror_images() | {"p": 1.0}})
+    names = {k: k for k in KEYPOINTS}
+    names |= {"hindJointL": "hindJointR", "hindJointR": "hindJointL"}
+    names |= {"earL": "earR", "earR": "earL"}
+    for name in ("greenLED", "redLED_C", "tailBase", "hindJointL", "hindJointR"):
+        assert mirrored[name][0] == pytest.approx(255 - plain[names[name]][0], abs=2)
+        assert mirrored[name][1] == pytest.approx(plain[names[name]][1], abs=1)
+    states = {name: mirrored[name][2] for name in KEYPOINTS}
+    assert states == {name: plain[names[name]][2] for name in KEYPOINTS}
+    assert states["earR"] == 2 and states["earL"] != 2

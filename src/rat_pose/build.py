@@ -10,6 +10,7 @@ import yaml
 
 from rat_pose.added import add_labels, load_added
 from rat_pose.coco import export_coco
+from rat_pose.keypoints import canonical_name
 from rat_pose.lab import source_roots
 from rat_pose.merge import merge_labels
 from rat_pose.metadata import environment_lookup, parse_video
@@ -36,7 +37,7 @@ def load_swapped() -> set[str]:
 
 def fix_swapped_leds(points: pd.DataFrame, swapped: set[str]) -> pd.DataFrame:
     """Exchange the names of the red and green LED in the ``swapped`` images."""
-    other = {"greenLED": "redLED", "redLED": "greenLED"}
+    other = {"greenLED": "redLED_C", "redLED_C": "greenLED"}
     corrected = points.keypoint.replace(other)
     return points.assign(
         keypoint=points.keypoint.mask(points.image_id.isin(swapped), corrected)
@@ -44,18 +45,18 @@ def fix_swapped_leds(points: pd.DataFrame, swapped: set[str]) -> pd.DataFrame:
 
 
 def load_corrections() -> pd.DataFrame:
-    """Read the labels that a person corrected, from ``label_corrections.csv``."""
+    """Read the labels that were wrong, from ``label_corrections.csv``."""
     return pd.read_csv(files(__package__).joinpath("label_corrections.csv"))
 
 
 def correct_labels(points: pd.DataFrame, corrections: pd.DataFrame) -> pd.DataFrame:
-    """Replace single labels that a person found to be wrong.
+    """Replace single labels that were found to be wrong.
 
     Parameters
     ----------
     corrections : pd.DataFrame
-        image_id, keypoint, x and y in image pixels. Without x and y the label is
-        removed, so the point is neither taught nor scored.
+        image_id, keypoint, x and y in image pixels, and decided_by (human or claude).
+        Without x and y the label is removed, so the point is neither taught nor scored.
     """
     keys = ["image_id", "keypoint"]
     if corrections.duplicated(keys).any():
@@ -64,7 +65,8 @@ def correct_labels(points: pd.DataFrame, corrections: pd.DataFrame) -> pd.DataFr
     kept = points[~pd.MultiIndex.from_frame(points[keys]).isin(wrong)]
     new = corrections.dropna(subset="x")
     new = new[new.image_id.isin(points.image_id)]
-    new = new.assign(state="placed", labeler_kind="human", checked_by="correction")
+    new = new.rename(columns={"decided_by": "labeler_kind"})
+    new = new.assign(state="placed", checked_by="correction")
     return pd.concat([kept, new], ignore_index=True)
 
 
@@ -82,22 +84,16 @@ def describe_images(images: pd.DataFrame, epochs: pd.DataFrame) -> pd.DataFrame:
     views = load_views()
     keys = images.all_videos.map(lambda names: [parse_video(n) for n in names])
 
-    def animal(videos):
-        found = {v[1] for v in videos if v}
-        return found.pop() if len(found) == 1 else None
-
-    def environment(videos):
-        found = {environments.get(v) for v in videos}
-        return found.pop() if len(found) == 1 else None
-
-    def view(names):
-        found = {views.get(n, "unknown") for n in names}
-        return found.pop() if len(found) == 1 else "unknown"
+    def the_one(values, otherwise=None):
+        found = set(values)
+        return found.pop() if len(found) == 1 else otherwise
 
     return images.assign(
-        animal=keys.map(animal),
-        environment=keys.map(environment),
-        view=images.all_videos.map(view),
+        animal=keys.map(lambda videos: the_one(v[1] for v in videos if v)),
+        environment=keys.map(lambda videos: the_one(map(environments.get, videos))),
+        view=images.all_videos.map(
+            lambda names: the_one((views.get(n, "unknown") for n in names), "unknown")
+        ),
     )
 
 
@@ -171,12 +167,25 @@ def build_dataset(out: Path, roots: Iterable[Path] | None = None) -> pd.DataFram
     return images
 
 
-def summarize(out: Path) -> str:
-    """Counts per split, animal, environment and keypoint."""
+def read_dataset(out: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Images, points and conflicts of a built dataset, with the present point names.
+
+    Always read the tables through here. A dataset that was built with other names would
+    otherwise lose those points without a message when names are compared.
+    """
     images = pd.read_parquet(out / "images.parquet")
     points = pd.read_parquet(out / "points.parquet")
-    report = pd.read_csv(out / "report.csv")
     conflicts = pd.read_csv(out / "conflicts.csv")
+    for table in (points, conflicts):
+        now = {name: canonical_name(name) for name in table.keypoint.unique()}
+        table["keypoint"] = table.keypoint.map(now)
+    return images, points, conflicts
+
+
+def summarize(out: Path) -> str:
+    """Counts per split, animal, environment and keypoint."""
+    images, points, conflicts = read_dataset(out)
+    report = pd.read_csv(out / "report.csv")
     counts = images.groupby("split").agg(
         images=("image_id", "size"), animals=("animal", "nunique")
     )

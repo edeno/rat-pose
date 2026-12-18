@@ -21,8 +21,10 @@ def table(**columns):
 
 
 def test_only_training_images_are_selected():
-    images = table(image_id=["a", "b"], split=["train", "val"])
+    splits = ["train", "val", "test_new_rig", "test_new_animal", "excluded"]
+    images = table(image_id=list("abcde"), split=splits)
     assert list(select_training(images).image_id) == ["a"]
+    assert list(select_training(images, every_split=True).image_id) == list("abcd")
 
 
 def coco_of(animals):
@@ -62,6 +64,17 @@ def test_rats_with_many_images_lose_none():
     assert entries.count("many") == 30
 
 
+def test_our_own_frames_can_be_shown_more_often():
+    animals = ["rare"] + ["common"] * 9 + ["many"] * 9
+    by_file = {f"{i}.png": a for i, a in enumerate(animals, start=1)}
+    coco = balance(coco_of(animals), by_file, {"1.png": 4, "2.png": 5})
+    entries = pd.Series([i["file_name"] for i in coco["images"]]).value_counts()
+    # the rare rat is already shown three times
+    assert entries["1.png"] == 12
+    assert entries["2.png"] == 5
+    assert entries["3.png"] == 1
+
+
 def test_the_rat_finder_learns_only_from_boxes_around_one_whole_rat():
     images = table(image_id=list("abc"), video=["v", "v", "20211128_ch65_1"])
     points = table(
@@ -72,27 +85,40 @@ def test_the_rat_finder_learns_only_from_boxes_around_one_whole_rat():
     assert finder_images(images, points).image_id.tolist() == ["a"]
 
 
+def test_a_blank_beside_another_red_led_is_not_taught_as_absent():
+    """People often label one of the red LEDs of a holder and leave the others."""
+    images = table(image_id=list("abcd"), video="v")
+    points = table(
+        image_id=list("abcabc"), keypoint=["redLED_C"] * 3 + ["greenLED"] * 3
+    )
+    other = table(image_id=["d"], keypoint=["redLED_L"])
+    points = pd.concat([points, other]).assign(x=1.0, y=1.0, state="placed")
+    result = hide_led_blanks(images, points, NONE)
+    hidden = result[result.state == "hidden"]
+    assert hidden[["image_id", "keypoint"]].to_numpy().tolist() == [["d", "greenLED"]]
+
+
 def test_disputed_leds_are_not_taught_as_absent():
     """Two people placed it, in different spots, so it can be seen."""
     images = table(image_id=list("abcd"), video="v")
-    points = table(image_id=list("abc"), keypoint="redLED", x=1.0, y=1.0)
+    points = table(image_id=list("abc"), keypoint="redLED_C", x=1.0, y=1.0)
     points = points.assign(state="placed")
     assert (hide_led_blanks(images, points, NONE).state == "hidden").sum() == 1
-    disputed = table(image_id=["d", "d"], keypoint=["redLED", "redLED"])
+    disputed = table(image_id=["d", "d"], keypoint=["redLED_C", "redLED_C"])
     assert (hide_led_blanks(images, points, disputed).state == "placed").all()
 
 
 @pytest.mark.parametrize(("labelled", "hidden"), [(2, 0), (4, 6)])
 def test_blanks_count_only_if_three_in_ten_frames_have_the_label(labelled, hidden):
     images = table(image_id=list("abcdefghij"), video="v")
-    points = table(image_id=list("abcdefghij")[:labelled], keypoint="redLED")
+    points = table(image_id=list("abcdefghij")[:labelled], keypoint="redLED_C")
     result = hide_led_blanks(images, points.assign(x=1.0, y=1.0, state="placed"), NONE)
     assert (result.state == "hidden").sum() == hidden
 
 
 def test_led_blanks_are_hidden_only_where_that_led_is_usually_labelled():
     images = table(image_id=list("abcdefgh"), video=["v"] * 5 + ["w"] * 3)
-    rows = [(i, "redLED") for i in "abcd"] + [(i, "greenLED") for i in "abcdefgh"]
+    rows = [(i, "redLED_C") for i in "abcd"] + [(i, "greenLED") for i in "abcdefgh"]
     rows = [r for r in rows if r != ("e", "greenLED")] + [("e", "tailBase")]
     points = table(
         image_id=[r[0] for r in rows],
@@ -105,7 +131,7 @@ def test_led_blanks_are_hidden_only_where_that_led_is_usually_labelled():
     hidden = result[result.state == "hidden"]
     # both LEDs in e; nothing in w, whose red LED nobody labelled
     assert set(zip(hidden.image_id, hidden.keypoint, strict=True)) == {
-        ("e", "redLED"),
+        ("e", "redLED_C"),
         ("e", "greenLED"),
     }
     assert hidden[["x", "y"]].isna().all(axis=None)

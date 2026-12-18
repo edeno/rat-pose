@@ -3,6 +3,7 @@
 from importlib.resources import files
 from pathlib import Path
 
+import pandas as pd
 import yaml
 
 from rat_pose.lab import labeller_name
@@ -14,11 +15,6 @@ HEAD: frozenset[str] = frozenset(
     k["name"] for k in _SPEC["keypoints"] if k["part"] == "head"
 )
 LEDS: frozenset[str] = frozenset(k for k in KEYPOINTS if "LED" in k)
-SWAP_PAIRS: tuple[tuple[int, int], ...] = tuple(
-    (i, KEYPOINTS.index(k[:-1] + "R"))
-    for i, k in enumerate(KEYPOINTS)
-    if k.endswith("L")
-)
 _CANONICAL = {
     alias: k["name"]
     for k in _SPEC["keypoints"]
@@ -40,9 +36,23 @@ def canonical_name(source_name: str, project: str = "") -> str | None:
     """
     if source_name in _DROPPED:
         return None
-    for alias, names in _BY_SCORER.items():
+    for alias, names in _BY_SCORER.items() if project else ():
         if source_name in names and f"-{labeller_name(alias)}-" in Path(project).name:
             source_name = names[source_name]
     if source_name not in _CANONICAL:
         raise KeyError(f"{source_name!r} is not mapped or dropped in keypoints.yaml")
     return _CANONICAL[source_name]
+
+
+def name_points(table: pd.DataFrame) -> pd.DataFrame:
+    """Add the shared ``keypoint`` of each source label, without the dropped points.
+
+    ``table`` needs the columns source_keypoint and source_project.
+    """
+    named = ["source_keypoint", "source_project"]
+    names = table[named].drop_duplicates()
+    names = names.assign(
+        keypoint=[canonical_name(*row) for row in names.itertuples(index=False)]
+    )
+    table = table.merge(names, on=named, how="left", validate="many_to_one")
+    return table.dropna(subset="keypoint")

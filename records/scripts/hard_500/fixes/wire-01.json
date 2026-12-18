@@ -1,0 +1,211 @@
+{
+ "recrop": {
+  "15": [
+   410,
+   -205,
+   0.7
+  ],
+  "43": [
+   440,
+   520,
+   1
+  ]
+ },
+ "left_out": [],
+ "points": {
+  "01": {
+   "spine1": null
+  },
+  "03": {
+   "hindJointR": "drop"
+  },
+  "08": {
+   "redLED": null,
+   "redLED_L": "drop",
+   "redLED_R": "drop",
+   "nose": null
+  },
+  "11": {
+   "tailTip": null,
+   "tailMid": [
+    328,
+    470
+   ]
+  },
+  "12": {
+   "nose": "drop"
+  },
+  "13": {
+   "tailTip": [
+    388,
+    250
+   ]
+  },
+  "14": {
+   "earL": "drop",
+   "earR": "drop",
+   "hindJointL": "drop",
+   "hindJointR": "drop",
+   "spine1": "drop",
+   "spine2": "drop",
+   "tailTip": [
+    432,
+    565
+   ]
+  },
+  "15": {
+   "greenLED": "drop",
+   "redLED": "drop",
+   "nose": "drop",
+   "spine1": "drop",
+   "spine2": "drop",
+   "hindJointL": "drop",
+   "hindJointR": "drop",
+   "tailBase": null,
+   "tailMid": [
+    384,
+    560
+   ],
+   "tailTip": [
+    393,
+    735
+   ]
+  },
+  "17": {
+   "nose": "drop",
+   "hindJointR": "drop"
+  },
+  "19": {
+   "nose": null,
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": null,
+   "tailTip": null
+  },
+  "20": {
+   "spine1": "drop",
+   "spine2": "drop",
+   "nose": "drop"
+  },
+  "21": {
+   "nose": "drop"
+  },
+  "22": {
+   "tailBase": [
+    530,
+    378
+   ],
+   "hindJointL": [
+    466,
+    468
+   ]
+  },
+  "23": {
+   "nose": "drop",
+   "tailBase": [
+    435,
+    567
+   ]
+  },
+  "27": {
+   "hindJointL": "drop"
+  },
+  "29": {
+   "earL": "drop",
+   "earR": "drop",
+   "tailBase": null
+  },
+  "30": {
+   "hindJointR": [
+    345,
+    375
+   ]
+  },
+  "31": {
+   "spine1": null
+  },
+  "32": {
+   "spine1": "drop"
+  },
+  "34": {
+   "spine1": "drop",
+   "spine2": "drop",
+   "nose": "drop"
+  },
+  "35": {
+   "nose": "drop",
+   "spine2": null
+  },
+  "36": {
+   "redLED": "drop",
+   "greenLED": "drop"
+  },
+  "37": {
+   "tailBase": [
+    360,
+    338
+   ]
+  },
+  "38": {
+   "nose": "drop"
+  },
+  "40": {
+   "tailBase": null,
+   "tailTip": null,
+   "tailMid": [
+    390,
+    230
+   ]
+  },
+  "42": {
+   "tailBase": null,
+   "tailTip": [
+    440,
+    190
+   ],
+   "tailMid": [
+    391,
+    262
+   ]
+  },
+  "43": {
+   "tailBase": [
+    378,
+    505
+   ],
+   "tailTip": [
+    478,
+    680
+   ],
+   "hindJointL": [
+    352,
+    420
+   ],
+   "hindJointR": [
+    430,
+    420
+   ]
+  },
+  "44": {
+   "tailTip": [
+    511,
+    50
+   ]
+  },
+  "45": {
+   "hindJointL": null,
+   "hindJointR": null,
+   "spine2": null,
+   "tailBase": [
+    515,
+    500
+   ]
+  },
+  "46": {
+   "earL": "drop",
+   "earR": "drop",
+   "hindJointL": "drop",
+   "hindJointR": "drop"
+  }
+ }
+}

@@ -94,7 +94,8 @@ def read_image(path: Path) -> dict:
     }
 
 
-def _read_project(project: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+def read_project(project: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Read every label in one project. See ``read_sources`` for the two tables."""
     tables, problems = [], []
     for h5 in sorted(project.glob("labeled-data/*/CollectedData_*.h5")):
         if not h5.with_suffix(".csv").exists():
@@ -152,7 +153,7 @@ def read_sources(
     closed = pd.DataFrame({"path": map(str, _unreadable_folders(roots))})
     closed = closed.assign(problem="folder not readable", detail="")
     with ProcessPoolExecutor(workers) as pool:
-        results = list(pool.map(_read_project, projects))
+        results = list(pool.map(read_project, projects))
     tables = [t for t, _ in results if not t.empty]
     report = pd.concat([closed, *(r for _, r in results)], ignore_index=True)
     return pd.concat(tables, ignore_index=True), report

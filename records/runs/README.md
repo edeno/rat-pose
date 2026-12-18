@@ -17,3 +17,4 @@ code that decides the training (`train.py`, `coco.py`, `train_shared.py`) has ch
 | `practice`, `practice_vary` | pose, finder; pose | `8ec554d` | the same |
 | `practice_imagenet` | pose | `1e44969` | the same |
 | `practice_room`, `practice_vary_room`, `practice_vary_room384` | finder; pose; pose | `a492fc9` | the same |
+| `scene296`, `scene296_seed1`, `all296_seed1` | pose | `5e79e2a` | changed: a wrong LED label that was removed no longer counts as hidden |

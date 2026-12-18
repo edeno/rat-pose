@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from rat_pose.build import read_dataset
+
 LIST = Path("records/dataset-images.csv")
 
 
@@ -47,10 +49,8 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--write", action="store_true", help="replace the list")
     args = parser.parse_args()
-    now = list_images(
-        pd.read_parquet(args.data / "images.parquet"),
-        pd.read_parquet(args.data / "points.parquet"),
-    )
+    images, points, _ = read_dataset(args.data)
+    now = list_images(images, points)
     if args.write:
         now.to_csv(LIST, index=False)
         print(f"wrote {len(now)} images to {LIST}")
