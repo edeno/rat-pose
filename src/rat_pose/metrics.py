@@ -81,21 +81,25 @@ def score(
     return table[[*keep, "confidence", "error", "usable", "wrong"]]
 
 
+def at_threshold(scored: pd.DataFrame, threshold: float) -> pd.DataFrame:
+    """The scores of a model that keeps silent up to this confidence.
+
+    ``usable`` and ``wrong`` then say what each point counts as, and ``points`` is 1.
+    """
+    confident = scored.confidence > threshold
+    return scored.assign(
+        usable=scored.usable & confident, wrong=scored.wrong & confident, points=1
+    )
+
+
 def rates(scored: pd.DataFrame, threshold: float) -> pd.DataFrame:
     """Usable and wrong rates for each animal and keypoint.
 
     Usable is out of placed points; wrong is out of placed and hidden points.
     """
-    confident = scored.confidence > threshold
-    table = scored.assign(
-        usable=scored.usable & confident, wrong=scored.wrong & confident
-    )
-    sums = table.groupby(["animal", "keypoint"]).agg(
-        usable=("usable", "sum"),
-        placed=("placed", "sum"),
-        wrong=("wrong", "sum"),
-        points=("placed", "size"),
-    )
+    table = at_threshold(scored, threshold)
+    counts = ["usable", "placed", "wrong", "points"]
+    sums = table.groupby(["animal", "keypoint"])[counts].sum()
     sums["usable"] /= sums.placed.where(sums.placed > 0)
     sums["wrong"] /= sums.points
     return sums.reset_index()
@@ -152,7 +156,7 @@ def right_animal_rate(
 
 
 def bootstrap(
-    scored: pd.DataFrame, threshold: float, n: int = 2000, seed: int = 0
+    scored: pd.DataFrame, threshold: float, *, n: int = 2000, seed: int = 0
 ) -> pd.DataFrame:
     """Resample animals, then videos within each, at a fixed threshold.
 
@@ -164,10 +168,7 @@ def bootstrap(
     pd.DataFrame
         ``n`` rows with the average usable and wrong rates of each draw.
     """
-    confident = scored.confidence > threshold
-    table = scored.assign(
-        usable=scored.usable & confident, wrong=scored.wrong & confident, points=1
-    )
+    table = at_threshold(scored, threshold)
     names = ["usable", "placed", "wrong", "points"]
     counts = table.pivot_table(
         index=["animal", "video"],
@@ -201,6 +202,7 @@ def paired_difference(
     first_threshold: float,
     second: pd.DataFrame,
     second_threshold: float,
+    *,
     n: int = 2000,
     seed: int = 0,
 ) -> pd.DataFrame:
@@ -216,5 +218,5 @@ def paired_difference(
     one, two = (pd.MultiIndex.from_frame(t[keys]) for t in (first, second))
     if len(one) != len(two) or len(one.symmetric_difference(two)):
         raise ValueError("both models must be scored on the same points")
-    draws = bootstrap(first, first_threshold, n, seed)
-    return draws - bootstrap(second, second_threshold, n, seed)
+    draws = bootstrap(first, first_threshold, n=n, seed=seed)
+    return draws - bootstrap(second, second_threshold, n=n, seed=seed)

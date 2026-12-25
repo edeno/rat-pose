@@ -18,7 +18,8 @@ from rat_pose.build import read_dataset
 from rat_pose.coco import body_lengths, estimate_body_length, to_coco
 from rat_pose.predict import model_points, to_table, use_one_thread
 from rat_pose.splits import hold_out_practice_rigs, load_split_config
-from rat_pose.train import saved_version, select_training
+from rat_pose.train import saved_version
+from rat_pose.training_data import select_training
 
 root, run, epoch = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
 images, points, _ = read_dataset(root / "data-next")

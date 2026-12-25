@@ -1,0 +1,39 @@
+image_id,keypoint,why
+779cb57c40ea202205f693798d238528,tailMid,on the bar
+d37ab6cabeefdc7cef35ba02adc1e8b1,tailMid,at the edge of the bar
+0d1c7baa45d03a1bdeb7b1e13803bda3,tailMid,"under a cable, on the reward well"
+ae47961ed8af6cfd2418c34211921e0e,tailBase,the line may be the edge of the track
+ae47961ed8af6cfd2418c34211921e0e,tailMid,the line may be the edge of the track
+ae47961ed8af6cfd2418c34211921e0e,tailTip,the line may be the edge of the track
+f8653833b8c1e6e8ef6cf299c983d8c7,tailMid,at the edge of the bar
+3d215e3515eb3f5e0e0e56eefab6fe0f,tailMid,on the bar
+0c457e8f98a56cd323114d314ab6f229,tailBase,the tail and cables run together along the bar
+0c457e8f98a56cd323114d314ab6f229,tailTip,the tail and cables run together along the bar
+d2ee7ff71adf6e29e6701f892f9bb115,tailMid,at the edge of the overhead bar
+a3ad9daa602b8a6354b5807c80e09aac,tailMid,the tail meets the edge of the track
+a3ad9daa602b8a6354b5807c80e09aac,tailTip,the tail meets the edge of the track
+0092cdc74424bb9d21e361a9da1de8d0,hindJointL,called off by a reviewer (review-01)
+25eae042de48d3e71b2109a1c2abe633,hindJointR,called off by a reviewer (review-01)
+7e555b9277942c3f55023d25151c20ee,spine2,called off by a reviewer (review-01)
+406d859fcd3659078cdf65ff71f689bd,hindJointR,called off by a reviewer (review-01)
+1cee290b6b7f8980a8bec62d378971f9,tailTip,called off by a reviewer (review-01)
+3f4598b4fcf7ed85edebdd9b7e227f16,hindJointL,called off by a reviewer (review-01)
+515c491e275ff76e21ad608d56d03c81,tailBase,on a cable across the rat
+8cf3cc59619ee5fe7d3ce8d50fc31741,tailBase,on the overhead bar
+5124bfbec38a2aece15ab9f02ea9aaf1,tailMid,the tail cannot be followed past the well
+5124bfbec38a2aece15ab9f02ea9aaf1,tailTip,the tail cannot be followed past the well
+389fdd9d3eac3d14be65a766f17fe9c6,hindJointL,called off by a reviewer (review-02)
+7ed1e78e556cc6e27a3c50cd55745c70,spine2,called off by a reviewer (review-02)
+264e31e1e6d268319aba5c51015c39b7,tailBase,called off by a reviewer (review-02)
+264e31e1e6d268319aba5c51015c39b7,tailMid,called off by a reviewer (review-02)
+264e31e1e6d268319aba5c51015c39b7,tailTip,called off by a reviewer (review-02)
+4ff722a84a24c70f8dcb1e9c2123ccf8,hindJointL,called off by a reviewer (review-04)
+e4d289b670103891a0a2803a863af3a4,spine1,called off by a reviewer (review-04)
+e8eca759bd89b3294bf803c0ce466cc2,spine1,called off by a reviewer (review-04)
+b354fe2ddf476db6c2a2b15cec86f861,spine1,called off by a reviewer (review-04)
+2f73eb3036306d95008c37ce9050b236,spine1,called off by a reviewer (review-04)
+8205ba9fc82ba814854ad2429e4f156c,spine1,called off by a reviewer (review-04)
+e4d289b670103891a0a2803a863af3a4,spine2,called off by a reviewer (review-04)
+7f9608c64ed1da4107d2aa51bd3d2a19,spine2,called off by a reviewer (review-04)
+aa383811eec23f2df7aa8dee9251ac57,tailTip,called off by a reviewer (review-04)
+df03d7007f6ddcc22e886d1baf0e8c82,tailTip,called off by a reviewer (review-04)

@@ -48,7 +48,13 @@ def keep_keypoints(coco: dict, names: list[str], blanks: str) -> dict:
 
 
 def build_config(
-    names: list[str], folder: Path, epochs: int, seed: int, workers: int, rate: float
+    names: list[str],
+    folder: Path,
+    *,
+    epochs: int,
+    seed: int,
+    workers: int,
+    rate: float,
 ) -> PoseConfig:
     """DeepLabCut's default single-animal ResNet-50, trained for ``epochs``.
 
@@ -100,7 +106,7 @@ if __name__ == "__main__":
 
     images, points, _ = read_dataset(args.data)
     videos = load_adaptation_videos()[args.animal]
-    chosen = choose_frames(images, videos, args.frames, args.seed)
+    chosen = choose_frames(images, videos, args.frames, seed=args.seed)
     train_images = images[images.image_id.isin(chosen)]
     labelled = set(points[points.image_id.isin(chosen)].keypoint)
     names = [name for name in KEYPOINTS if name in labelled]
@@ -120,10 +126,10 @@ if __name__ == "__main__":
     config = build_config(
         names,
         folder,
-        math.ceil(args.steps / batches),
-        args.seed,
-        args.workers,
-        args.rate,
+        epochs=math.ceil(args.steps / batches),
+        seed=args.seed,
+        workers=args.workers,
+        rate=args.rate,
     )
     assert config["train_settings"]["batch_size"] == 8
     loader = COCOLoader(folder, folder / "train" / "pytorch_config.yaml")

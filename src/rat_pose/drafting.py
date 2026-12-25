@@ -33,8 +33,11 @@ class Crop:
         corner = np.array([self.x, self.y])
         return (np.asarray(xy, float) + 0.5) * self.side / self.size + corner - 0.5
 
-    def render(self, image: Image.Image) -> Image.Image:
-        """Draw the crop, brightened, with a ruler mark every 100 pixels."""
+    def render(self, image: Image.Image, *, brighten: bool = True) -> Image.Image:
+        """Draw the crop with a ruler mark every 100 pixels.
+
+        Brightening shows a dark rat, but hides the shape of its lights.
+        """
         corners = (self.x, self.y, self.x + self.side, self.y + self.side)
         scale = self.side / self.size
         picture = image.convert("RGB").transform(
@@ -43,10 +46,11 @@ class Crop:
             (scale, 0, corners[0], 0, scale, corners[1]),
             Image.Resampling.BICUBIC,
         )
-        pixels = np.asarray(picture, float)
-        white = max(np.percentile(pixels, 99), 1)
-        pixels = np.clip(pixels / white, 0, 1) ** 0.55 * 255
-        picture = Image.fromarray(pixels.astype(np.uint8))
+        if brighten:
+            pixels = np.asarray(picture, float)
+            white = max(np.percentile(pixels, 99), 1)
+            pixels = np.clip(pixels / white, 0, 1) ** 0.55 * 255
+            picture = Image.fromarray(pixels.astype(np.uint8))
         draw = ImageDraw.Draw(picture)
         for mark in range(100, self.size, 100):
             draw.line([mark, 0, mark, 8], fill="yellow")
@@ -66,7 +70,8 @@ def choose_crop(
     xy = np.asarray(xy, float)
     span = max(np.ptp(xy, axis=0).max() * 1.5, body_length * 1.8)
     middle = (xy.min(0) + xy.max(0)) / 2 + rng.uniform(-0.15, 0.15, 2) * span
-    return Crop(*(middle - span / 2), side=span, size=size)
+    x, y = middle - span / 2
+    return Crop(x, y, side=span, size=size)
 
 
 def parse_draft(text: str, crops: dict[str, Crop]) -> pd.DataFrame:
@@ -95,7 +100,7 @@ def parse_draft(text: str, crops: dict[str, Crop]) -> pd.DataFrame:
                 last = crops[frame].size - 1
                 if not (0 <= label["x"] <= last and 0 <= label["y"] <= last):
                     raise ValueError(f"{frame}: {name} is outside the crop")
-                x, y = crops[frame].to_image([[label["x"], label["y"]]])[0]
+                x, y = crops[frame].to_image(np.array([[label["x"], label["y"]]]))[0]
             elif label["state"] != "hidden":
                 raise ValueError(f"{frame}: {name} has state {label['state']}")
             rows.append((frame, name, label["state"], x, y, label["confidence"]))

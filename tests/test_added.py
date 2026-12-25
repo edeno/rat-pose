@@ -9,7 +9,7 @@ from PIL import Image
 from rat_pose import build
 from rat_pose.added import COLUMNS, add_labels, load_added
 from rat_pose.splits import SplitError
-from rat_pose.train import hide_led_blanks
+from rat_pose.training_data import hide_led_blanks
 
 IMAGES = pd.DataFrame(
     {
@@ -91,3 +91,24 @@ def test_our_table_has_the_expected_columns():
     table = load_added()
     assert list(table.columns) == COLUMNS
     assert set(table.state) <= {"placed", "hidden"}
+
+
+def test_the_build_trains_on_our_own_frames(projects, frame, tmp_path, monkeypatch):
+    folder, added = frame
+    out, (name, *_) = tmp_path / "data", added.image_id
+    (out / "added").mkdir(parents=True)
+    (folder / f"{name}.png").rename(out / "added" / f"{name}.png")
+    epochs = {"nwb_file_name": ["ratA20230101_.nwb", "RS2520250129_.nwb"]}
+    epochs = pd.DataFrame(epochs | {"epoch": [2, 4], "task_environment": "sleep-box"})
+    epochs.to_parquet(out / "epochs.parquet")
+    views = {"20230101_rata_2": "top", "20250129_rs25_4": "top"}
+    monkeypatch.setattr(build, "load_added", lambda: added)
+    monkeypatch.setattr(build, "load_views", lambda: views)
+    images = build.build_dataset(out, [projects])
+    assert images.split[images.image_id == name].tolist() == ["train"]
+    points = pd.read_parquet(out / "points.parquet")
+    assert set(points.state[points.image_id == name]) == {"placed", "hidden"}
+
+    del views["20250129_rs25_4"]
+    with pytest.raises(SplitError, match=name):
+        build.build_dataset(out, [projects])

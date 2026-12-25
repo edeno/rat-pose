@@ -39,19 +39,19 @@ class EmptyScene:
         light = np.array([self._light(frame) for frame in frames])
         order = np.argsort(light)
         jumps = np.flatnonzero(light[order][1:] > LIGHT_STEP * light[order][:-1]) + 1
-        self.states = [
-            (
-                light[g].min(),
-                light[g].max(),
-                np.median(frames[g], axis=0).astype(np.float32),
-            )
-            for g in np.split(order, jumps)
-            if len(g) >= MIN_FRAMES
-        ]
+        self.states = []  # darkest, brightest, and the median rounded down and up
+        for g in np.split(order, jumps):
+            if len(g) >= MIN_FRAMES:
+                typical = np.median(frames[g], axis=0)
+                around = [
+                    edge(typical).astype(np.uint8) for edge in (np.floor, np.ceil)
+                ]
+                self.states.append((light[g].min(), light[g].max(), *around))
 
     @staticmethod
     def _light(frame: np.ndarray) -> float:
-        return float(frame.mean()) + 1  # the 1 keeps noise in black frames small
+        # the mean, much faster than numpy's; the 1 keeps noise in black frames small
+        return sum(cv2.sumElems(frame)) / frame.size + 1
 
     def difference(self, frame: np.ndarray) -> np.ndarray:
         """Largest difference over the colours, shape (height, width), 8 bit.
@@ -59,12 +59,12 @@ class EmptyScene:
         All zero when the frame's light was not seen often enough.
         """
         light = self._light(frame)
-        for low, high, typical in self.states:
+        for low, high, down, up in self.states:
             if low / LIGHT_STEP <= light <= high * LIGHT_STEP:
-                gap = np.abs(frame - typical)
-                # the same as gap.max(axis=2), about four times faster
-                most = np.maximum(np.maximum(gap[..., 0], gap[..., 1]), gap[..., 2])
-                return most.astype(np.uint8)
+                # subtracting stops at 0, so this is the distance, rounded down
+                gap = cv2.max(cv2.subtract(frame, up), cv2.subtract(down, frame))
+                red, green, blue = cv2.split(gap)
+                return cv2.max(cv2.max(red, green), blue)
         return np.zeros(frame.shape[:2], np.uint8)
 
 
@@ -183,10 +183,12 @@ class LoadWithScene(LoadImage):
     def __call__(self, image, context):
         if isinstance(image, (str, Path)):
             image = load_with_scene(image)
+        elif self.scene is None:
+            raise TypeError("a video frame needs the empty scene of its video")
         else:
             difference = self.scene.difference(image)
             self.unknown += not difference.any()
-            image = np.dstack([image, difference])
+            image = cv2.merge([image, difference])
         return super().__call__(image, context)
 
 

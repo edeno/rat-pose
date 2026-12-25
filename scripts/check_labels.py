@@ -22,12 +22,12 @@ SPINE = ["nose", "hoodBase", "tailBase", "tailMid", "tailTip"]
 
 
 def definitions(guide: str) -> dict[str, str]:
-    """Where each point goes, from the tables in the labelling guide."""
+    """Where each point goes, from the table in the labelling guide."""
     found = {}
     for line in guide.splitlines():
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if line.startswith("| `") and len(cells) == 3:
-            found.update(dict.fromkeys(re.findall(r"`(\w+)`", cells[0]), cells[2]))
+        if line.startswith("| `") and len(cells) == 2:
+            found.update(dict.fromkeys(re.findall(r"`(\w+)`", cells[0]), cells[1]))
     return found
 
 

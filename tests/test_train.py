@@ -1,143 +1,18 @@
 import numpy as np
-import pandas as pd
 import pytest
 import yaml
 
 from rat_pose.keypoints import KEYPOINTS
 from rat_pose.train import (
-    balance,
     build_config,
-    finder_images,
-    hide_led_blanks,
-    select_training,
+    mirror_images,
+    varied_finder_transform,
     varied_transform,
+    varied_whole_transform,
 )
 
-NONE = pd.DataFrame({"image_id": [], "keypoint": []})  # no disputed points
 
-
-def table(**columns):
-    return pd.DataFrame(columns)
-
-
-def test_only_training_images_are_selected():
-    splits = ["train", "val", "test_new_rig", "test_new_animal", "excluded"]
-    images = table(image_id=list("abcde"), split=splits)
-    assert list(select_training(images).image_id) == ["a"]
-    assert list(select_training(images, every_split=True).image_id) == list("abcd")
-
-
-def coco_of(animals):
-    """One annotated image per entry of ``animals``."""
-    ids = range(1, len(animals) + 1)
-    return {
-        "images": [{"id": i, "file_name": f"{i}.png"} for i in ids],
-        "annotations": [{"id": i, "image_id": i, "bbox": [0, 0, i, i]} for i in ids],
-        "categories": [],
-    }
-
-
-def test_rare_animals_are_repeated_at_most_three_times():
-    animals = ["rare"] + ["some"] * 4 + ["many"] * 9 + ["common"] * 9
-    by_file = {f"{i}.png": a for i, a in enumerate(animals, start=1)}
-    coco = balance(coco_of(animals), by_file)
-    entries = pd.Series([by_file[i["file_name"]] for i in coco["images"]])
-    # the median animal has 6.5 images
-    assert entries.value_counts().to_dict() == {
-        "rare": 3,
-        "some": 8,
-        "many": 9,
-        "common": 9,
-    }
-    ids = [i["id"] for i in coco["images"]]
-    assert len(set(ids)) == len(ids)
-    files = {i["id"]: i["file_name"] for i in coco["images"]}
-    for a in coco["annotations"]:
-        assert files[a["image_id"]] == f"{a['bbox'][2]}.png"
-
-
-def test_rats_with_many_images_lose_none():
-    animals = ["many"] * 30 + ["few"] * 4 + ["fewer"] * 4
-    by_file = {f"{i}.png": a for i, a in enumerate(animals, start=1)}
-    coco = balance(coco_of(animals), by_file)
-    entries = [by_file[i["file_name"]] for i in coco["images"]]
-    assert entries.count("many") == 30
-
-
-def test_our_own_frames_can_be_shown_more_often():
-    animals = ["rare"] + ["common"] * 9 + ["many"] * 9
-    by_file = {f"{i}.png": a for i, a in enumerate(animals, start=1)}
-    coco = balance(coco_of(animals), by_file, {"1.png": 4, "2.png": 5})
-    entries = pd.Series([i["file_name"] for i in coco["images"]]).value_counts()
-    # the rare rat is already shown three times
-    assert entries["1.png"] == 12
-    assert entries["2.png"] == 5
-    assert entries["3.png"] == 1
-
-
-def test_the_rat_finder_learns_only_from_boxes_around_one_whole_rat():
-    images = table(image_id=list("abc"), video=["v", "v", "20211128_ch65_1"])
-    points = table(
-        image_id=list("aabbc"),
-        keypoint=["nose", "tailBase", "nose", "tailBase", "tailBase"],
-        state=["placed", "placed", "placed", "hidden", "placed"],
-    )
-    assert finder_images(images, points).image_id.tolist() == ["a"]
-
-
-def test_a_blank_beside_another_red_led_is_not_taught_as_absent():
-    """People often label one of the red LEDs of a holder and leave the others."""
-    images = table(image_id=list("abcd"), video="v")
-    points = table(
-        image_id=list("abcabc"), keypoint=["redLED_C"] * 3 + ["greenLED"] * 3
-    )
-    other = table(image_id=["d"], keypoint=["redLED_L"])
-    points = pd.concat([points, other]).assign(x=1.0, y=1.0, state="placed")
-    result = hide_led_blanks(images, points, NONE)
-    hidden = result[result.state == "hidden"]
-    assert hidden[["image_id", "keypoint"]].to_numpy().tolist() == [["d", "greenLED"]]
-
-
-def test_disputed_leds_are_not_taught_as_absent():
-    """Two people placed it, in different spots, so it can be seen."""
-    images = table(image_id=list("abcd"), video="v")
-    points = table(image_id=list("abc"), keypoint="redLED_C", x=1.0, y=1.0)
-    points = points.assign(state="placed")
-    assert (hide_led_blanks(images, points, NONE).state == "hidden").sum() == 1
-    disputed = table(image_id=["d", "d"], keypoint=["redLED_C", "redLED_C"])
-    assert (hide_led_blanks(images, points, disputed).state == "placed").all()
-
-
-@pytest.mark.parametrize(("labelled", "hidden"), [(2, 0), (4, 6)])
-def test_blanks_count_only_if_three_in_ten_frames_have_the_label(labelled, hidden):
-    images = table(image_id=list("abcdefghij"), video="v")
-    points = table(image_id=list("abcdefghij")[:labelled], keypoint="redLED_C")
-    result = hide_led_blanks(images, points.assign(x=1.0, y=1.0, state="placed"), NONE)
-    assert (result.state == "hidden").sum() == hidden
-
-
-def test_led_blanks_are_hidden_only_where_that_led_is_usually_labelled():
-    images = table(image_id=list("abcdefgh"), video=["v"] * 5 + ["w"] * 3)
-    rows = [(i, "redLED_C") for i in "abcd"] + [(i, "greenLED") for i in "abcdefgh"]
-    rows = [r for r in rows if r != ("e", "greenLED")] + [("e", "tailBase")]
-    points = table(
-        image_id=[r[0] for r in rows],
-        keypoint=[r[1] for r in rows],
-        x=1.0,
-        y=1.0,
-        state="placed",
-    )
-    result = hide_led_blanks(images, points, NONE)
-    hidden = result[result.state == "hidden"]
-    # both LEDs in e; nothing in w, whose red LED nobody labelled
-    assert set(zip(hidden.image_id, hidden.keypoint, strict=True)) == {
-        ("e", "redLED_C"),
-        ("e", "greenLED"),
-    }
-    assert hidden[["x", "y"]].isna().all(axis=None)
-    assert len(result) == len(points) + 2
-
-
+@pytest.mark.usefixtures("dlc")
 def test_config_teaches_hidden_points_and_starts_from_superanimal(tmp_path):
     weights = {"pose": tmp_path / "pose.pt", "detector": tmp_path / "detector.pt"}
     config = build_config(tmp_path, epochs=10, seed=3, weights=weights, crop=384)
@@ -155,6 +30,24 @@ def test_config_teaches_hidden_points_and_starts_from_superanimal(tmp_path):
     assert str(finder["detector_snapshot_path"]) == str(weights["detector"])
 
 
+@pytest.mark.usefixtures("dlc")
+def test_a_whole_frame_model_has_no_finder_and_the_same_label_rules(tmp_path):
+    config = build_config(tmp_path, epochs=10, seed=3, weights=None, whole_frame=True)
+    saved = yaml.safe_load((tmp_path / "train" / "pytorch_config.yaml").read_text())
+    assert saved["method"] == "bu" and saved["detector"] is None
+    assert saved["data"]["train"]["top_down_crop"] is None
+    assert list(config["metadata"]["bodyparts"]) == list(KEYPOINTS)
+    head = saved["model"]["heads"]["bodypart"]
+    assert head["target_generator"]["gradient_masking"] is False
+    assert saved["train_settings"]["epochs"] == 10
+    assert saved["runner"]["snapshots"]["save_epochs"] == 2
+    with pytest.raises(ValueError, match="SuperAnimal"):
+        build_config(
+            tmp_path / "b", 10, 3, {"pose": "p", "detector": "d"}, whole_frame=True
+        )
+
+
+@pytest.mark.usefixtures("dlc")
 def test_hidden_points_are_trained_and_unlabelled_ones_are_not(tmp_path):
     torch = pytest.importorskip("torch")
     from deeplabcut.pose_estimation_pytorch.models.target_generators import (
@@ -180,6 +73,7 @@ def test_hidden_points_are_trained_and_unlabelled_ones_are_not(tmp_path):
     assert (weights[0, 2] == 0).all()
 
 
+@pytest.mark.usefixtures("dlc")
 def test_both_halves_get_their_settings(tmp_path):
     """Read back from the file that DeepLabCut trains from."""
     build_config(tmp_path, 100, 3, None, batch=16)
@@ -194,6 +88,7 @@ def test_both_halves_get_their_settings(tmp_path):
         assert runner["snapshots"]["max_snapshots"] == 6
 
 
+@pytest.mark.usefixtures("dlc")
 def test_varied_images_keep_labels_on_the_rat(tmp_path):
     """A bright dot marks the first point; its label has to follow it."""
     pytest.importorskip("torch")
@@ -224,3 +119,81 @@ def test_varied_images_keep_labels_on_the_rat(tmp_path):
         places.add((x > out["image"].shape[1] / 2, y > out["image"].shape[0] / 2))
     assert min(widths) < 55 < 65 < max(widths)  # zoom
     assert len(places) == 4  # the dot visits every quarter, so every heading
+
+
+@pytest.mark.usefixtures("dlc")
+def test_varied_finder_images_keep_the_box_on_the_rat(tmp_path):
+    """A bright square stands for the rat; its box has to follow it at every size."""
+    pytest.importorskip("torch")
+    from deeplabcut.pose_estimation_pytorch.utils import fix_seeds
+
+    config = build_config(tmp_path, epochs=1, seed=0, weights=None)
+    settings = config["detector"]["data"]["train"]
+    plain = {"normalize_images": False}
+    transform = varied_finder_transform({**settings, **plain})
+    fix_seeds(0)
+    image = np.zeros((300, 400, 3), np.uint8)
+    image[130:171, 180:221] = 255  # in the middle, so that no zoom pushes it out
+    widths, shapes = set(), set()
+    for _ in range(80):
+        out = transform(
+            image=image,
+            keypoints=[(200, 150, 2)],
+            class_labels=["a"],
+            bboxes=[[180, 130, 40, 40]],
+            bbox_labels=[0],
+        )
+        (x, y, width, height), red = out["bboxes"][0], out["image"][..., 0]
+        rows, columns = np.nonzero(red > red.max() / 2)
+        assert (columns.mean(), rows.mean()) == pytest.approx(
+            (x + width / 2, y + height / 2), abs=2
+        )
+        # the box holds the whole square and little else, even when turned
+        assert np.ptp(columns) <= width + 2 and np.ptp(rows) <= height + 2
+        assert width * height < 2.2 * (np.ptp(columns) + 1) * (np.ptp(rows) + 1)
+        widths.add(round(np.sqrt(len(rows))))  # the side of the square as drawn
+        shapes.add(out["image"].shape[:2])
+    assert min(widths) < 30 < 52 < max(widths)  # shrunk and enlarged in the image
+    assert shapes <= {(300, 400), (400, 300)}  # the image itself keeps its size
+
+
+@pytest.mark.usefixtures("dlc")
+def test_varied_whole_images_keep_labels_and_sides(tmp_path):
+    """Three bright dots are a nose and two hips; each label has to stay on its dot."""
+    pytest.importorskip("torch")
+    from deeplabcut.pose_estimation_pytorch.utils import fix_seeds
+
+    config = build_config(tmp_path, epochs=1, seed=0, weights=None, whole_frame=True)
+    settings = config["data"]["train"]
+    plain = {"motion_blur": False, "gaussian_noise": None, "normalize_images": False}
+    transform = varied_whole_transform({**settings, **plain, "hflip": mirror_images()})
+    fix_seeds(0)
+    image = np.zeros((600, 800, 3), np.uint8)
+    dots = {"nose": (400, 250), "hindJointL": (370, 350), "hindJointR": (430, 350)}
+    for x, y in dots.values():
+        image[y - 8 : y + 9, x - 8 : x + 9] = 255
+    points = [(*dots[k], 2) if k in dots else (-1, -1, -1) for k in KEYPOINTS]
+    headings, seen = set(), 0
+    for _ in range(80):
+        out = transform(
+            image=image,
+            keypoints=points,
+            class_labels=list(KEYPOINTS),
+            bboxes=[[350, 230, 100, 140]],
+            bbox_labels=[0],
+        )
+        height, width = out["image"].shape[:2]
+        assert height % 32 == width % 32 == 0
+        found = dict(zip(KEYPOINTS, out["keypoints"], strict=True))
+        nose, left, right = places = [np.array(found[k][:2]) for k in dots]
+        if not all((p >= 0).all() and (p < (width, height)).all() for p in places):
+            continue  # the picture is a part of the whole image
+        for x, y in places:
+            assert out["image"][int(y), int(x), 0] > out["image"].max() / 2
+        ahead = nose - (left + right) / 2
+        side = right - left
+        assert ahead[0] * side[1] - ahead[1] * side[0] > 0  # the right hip is right
+        seen += 1
+        headings.add(round(np.degrees(np.arctan2(*ahead)) / 90) % 4)
+    assert headings == {0, 1, 2, 3}
+    assert seen > 40

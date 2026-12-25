@@ -4,7 +4,13 @@ import numpy as np
 import pytest
 
 from rat_pose.keypoints import KEYPOINTS
-from rat_pose.predict import count_frames, model_points, open_video, to_table
+from rat_pose.predict import (
+    count_frames,
+    follow_rat,
+    model_points,
+    open_video,
+    to_table,
+)
 
 
 @pytest.fixture
@@ -16,6 +22,7 @@ def video(tmp_path):
     return path
 
 
+@pytest.mark.usefixtures("dlc")
 def test_video_is_read_the_same_twice_without_rewinding(video):
     reader = open_video(video)
     reader.set_to_frame = None  # what DeepLabCut uses to rewind
@@ -61,10 +68,6 @@ def test_every_image_gets_every_keypoint():
 
 
 def test_one_box_per_frame_is_kept_for_the_pose_model():
-    import numpy as np
-
-    from rat_pose.predict import follow_rat
-
     rat, thing = [0.0, 0, 100, 100], [900.0, 900, 100, 100]
     usual = {"bboxes": np.array([rat, thing]), "bbox_scores": np.array([0.9, 0.2])}
     slip = {"bboxes": np.array([thing, rat]), "bbox_scores": np.array([0.8, 0.3])}

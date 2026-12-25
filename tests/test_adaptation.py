@@ -118,17 +118,23 @@ def test_a_model_is_adapted_with_the_input_it_knows(tmp_path, monkeypatch, scene
         columns=["image_id", "keypoint", "x", "y", "state"],
     )
     coco = to_coco(images, points, body_lengths(images, points))
-    names = []
+    names, runner = [], {}
 
-    def train(loader, *_, transform, snapshot_path, **__):
+    def train(loader, settings, *_, transform, snapshot_path, **__):
         assert snapshot_path.exists()
         assert isinstance(transform, SceneTransform) == scene
+        changes = (transform.transform if scene else transform).transforms
+        assert "RandomRotate90" in {type(change).__name__ for change in changes}
+        runner.update(settings["runner"])
         names.extend(loader.model_cfg["metadata"]["bodyparts"])
         (tmp_path / "new/train" / f"snapshot-{EPOCHS:03}.pt").touch()
 
     monkeypatch.setattr(training, "train", train)
     adapt_pose(tmp_path / "new", coco, config, tmp_path / "start.pt", 1e-5)
     assert names == list(KEYPOINTS)
+    assert runner["optimizer"]["params"]["lr"] == 1e-5
+    rates = [rate for (rate,) in runner["scheduler"]["params"]["lr_list"]]
+    assert rates == pytest.approx([1e-6, 1e-7])
 
 
 def test_the_finder_continues_from_its_weights_at_the_given_rate(tmp_path, monkeypatch):

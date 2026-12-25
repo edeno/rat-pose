@@ -16,6 +16,8 @@ pytest.importorskip("keypoint_draft")
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 import check_labels  # noqa: E402
 
+from rat_pose.keypoints import KEYPOINTS  # noqa: E402
+
 PLACED = {"state": "placed", "x": 100, "y": 200, "confidence": 0.8}
 HIDDEN = {"state": "hidden", "confidence": 0.7}
 
@@ -49,6 +51,12 @@ def test_only_accepted_frames_are_read_back(folder, tmp_path):
     assert list(frames) == ["000"]
     assert (frames["000"]["nose"]["x"], frames["000"]["nose"]["y"]) == (100, 200)
     assert frames["000"]["redLED_C"]["state"] == "hidden"
+
+
+def test_the_guide_tells_where_each_point_goes():
+    found = check_labels.definitions(check_labels.GUIDE.read_text())
+    assert set(KEYPOINTS) - set(found) <= {"whiteLED", "spine3", "spine4", "spine5"}
+    assert "haunch" in found["hindJointL"] and found["hindJointR"]
 
 
 def test_a_bad_point_leaves_nothing_loaded(folder, tmp_path):

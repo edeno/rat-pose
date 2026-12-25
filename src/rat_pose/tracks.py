@@ -4,36 +4,34 @@ Nothing is smoothed. Points are only left out or, for short gaps, filled in. The
 of the tail is the exception: it is worked out from the whole tail.
 """
 
-from itertools import pairwise
-
 import numpy as np
 import pandas as pd
 
 from rat_pose.coco import TYPICAL_LENGTH
-from rat_pose.keypoints import KEYPOINTS, LEDS
+from rat_pose.keypoints import KEYPOINTS, LEDS, STANDARD
 
 SURE = 0.5  # confidence below this counts as not found
 JUMP = 0.5  # body lengths in one frame; about 2 m/s at 30 frames a second
 FILL_SECONDS = 0.5  # a straight line over 0.5 s stays within 0.1 length 95% of the time
 LEDS_APART = 1.5  # times their usual largest distance; they sit on a rigid holder
 TAIL_POINT_SURE = 0.3  # enough for a point that only tells how the tail bends
-NOT_SAVED = frozenset({"hoodBase", "back"})  # not body parts in Spyglass
+MAIN_LEDS = ["greenLED", "redLED_C"]
+LED_SURE = 0.9  # an LED this sure, with a tail base, was the rat in the rigs tried
 DOUBT_COLUMNS = ["keypoint", "first_frame", "last_frame", "what"]
 
 
 def to_dlc(table: pd.DataFrame, scorer: str) -> pd.DataFrame:
     """Arrange tracks as DeepLabCut does: one row per frame, scorer/bodyparts/coords.
 
-    Points in ``NOT_SAVED`` are left out.
+    Points retired from the standard set are left out.
     """
-    names = [k for k in KEYPOINTS if k not in NOT_SAVED]
     wide = table.pivot(
         index="image_id", columns="keypoint", values=["x", "y", "confidence"]
     )
-    columns = [(value, k) for k in names for value in ("x", "y", "confidence")]
+    columns = [(value, k) for k in STANDARD for value in ("x", "y", "confidence")]
     wide = wide.reindex(columns=columns).astype(float)
     wide.columns = pd.MultiIndex.from_product(
-        [[scorer], names, ["x", "y", "likelihood"]],
+        [[scorer], STANDARD, ["x", "y", "likelihood"]],
         names=["scorer", "bodyparts", "coords"],
     )
     return wide.rename_axis(index=None)
@@ -54,6 +52,28 @@ def body_length(x: pd.DataFrame, y: pd.DataFrame, size: tuple[int, int]) -> floa
     return float(reach.quantile(0.9))
 
 
+def confirmed(x: pd.DataFrame, y: pd.DataFrame, confidence: pd.DataFrame) -> pd.Series:
+    """Frames in which the points themselves say that the rat was found.
+
+    The surer of the two main LEDs is very sure, the tail base is found, and the two
+    are about as far apart as in the video's other such frames. Where the rat finder
+    settles on a pump or a cable, the pose model is seldom sure of both.
+
+    Parameters
+    ----------
+    x, y, confidence : pd.DataFrame
+        One row per frame and one column per keypoint, as the model placed them.
+    """
+    leds = [k for k in MAIN_LEDS if k in confidence]
+    rows = np.arange(len(confidence))
+    surer = confidence[leds].fillna(0).to_numpy().argmax(axis=1)
+    led = [table[leds].to_numpy()[rows, surer] for table in (x, y, confidence)]
+    apart = np.hypot(led[0] - x["tailBase"], led[1] - y["tailBase"])
+    found = (led[2] >= LED_SURE) & (confidence["tailBase"] >= SURE)
+    usual = apart[found].median()
+    return found & apart.between(usual / 2, usual * 1.5)
+
+
 def stretches(flags: np.ndarray) -> np.ndarray:
     """First and last index of each run of True, shape (n_runs, 2)."""
     edges = np.flatnonzero(np.diff(np.r_[0, np.asarray(flags, int), 0]))
@@ -63,8 +83,9 @@ def stretches(flags: np.ndarray) -> np.ndarray:
 def drop_short_excursions(xy: np.ndarray, jump: float, longest: int) -> np.ndarray:
     """Remove a point where it briefly goes somewhere else.
 
-    The track is cut at every move over ``jump`` pixels between two frames, and a piece
-    of at most ``longest`` frames that starts or ends in such a jump is left out.
+    The track is cut at every gap and at every move of over ``jump`` pixels a frame,
+    also across a gap. A piece of at most ``longest`` frames that starts or ends in such
+    a move is left out.
 
     Parameters
     ----------
@@ -76,15 +97,15 @@ def drop_short_excursions(xy: np.ndarray, jump: float, longest: int) -> np.ndarr
     np.ndarray, shape (n_frames, 2)
     """
     xy = xy.copy()
-    found = np.isfinite(xy[:, 0])
-    far = np.hypot(*np.diff(xy, axis=0).T) > jump  # between i and i + 1
-    for first, last in stretches(found):
-        cuts = first + np.flatnonzero(far[first:last]) + 1
-        if not len(cuts):
-            continue
-        for a, b in pairwise(np.r_[first, cuts, last + 1]):
-            if b - a <= longest:
-                xy[a:b] = np.nan
+    found = np.flatnonzero(np.isfinite(xy[:, 0]))
+    apart = np.diff(found)
+    far = np.hypot(*np.diff(xy[found], axis=0).T) > jump * apart
+    cuts = np.flatnonzero(far | (apart > 1)) + 1
+    moved = np.r_[False, far[cuts - 1], False]  # whether a move cuts there, not a gap
+    pieces = zip(np.split(found, cuts), moved[:-1], moved[1:], strict=True)
+    for piece, before, after in pieces:
+        if (before or after) and len(piece) <= longest:
+            xy[piece] = np.nan
     return xy
 
 
@@ -150,12 +171,10 @@ def tail_middle(base: np.ndarray, on_tail: np.ndarray, tip: np.ndarray) -> np.nd
     return np.where(contradicted[:, None], np.nan, middle)
 
 
-def place_tail_middle(
-    x: pd.DataFrame, y: pd.DataFrame, c: pd.DataFrame, sure: float
-) -> None:
+def place_tail_middle(x: pd.DataFrame, y: pd.DataFrame, c: pd.DataFrame) -> None:
     """Replace tailMid, in place, in the frames where both ends of the tail are sure."""
     ends = c[["tailBase", "tailTip"]].min(axis=1)
-    rows = ends.index[ends >= sure]
+    rows = ends.index[ends >= SURE]
     base, on_tail, tip = (
         np.c_[x.loc[rows, k], y.loc[rows, k]]
         for k in ("tailBase", "tailMid", "tailTip")
@@ -167,7 +186,7 @@ def place_tail_middle(
 
 
 def clean(
-    table: pd.DataFrame, size: tuple[int, int], fps: float, sure: float = SURE
+    table: pd.DataFrame, size: tuple[int, int], fps: float
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Leave out unsure points and brief jumps, then fill short gaps.
 
@@ -197,14 +216,15 @@ def clean(
     if not np.array_equal(frames, np.arange(len(frames))):
         raise ValueError("the tracks must have every frame, from 0")
     if {"tailBase", "tailMid", "tailTip"} <= set(x):
-        place_tail_middle(x, y, c, sure)
-    ok = c >= sure
+        place_tail_middle(x, y, c)
+    ok = c >= SURE
     x, y = x.where(ok), y.where(ok)
     jump = JUMP * body_length(x, y, size)
     longest = round(FILL_SECONDS * fps)
-    tracks, doubts, rows = {}, [], []
+    tracks, rows = {}, []
+    doubts: list[tuple[str, int, int, str]] = []
 
-    def doubt(keypoint, flags, what):
+    def doubt(keypoint: str, flags: np.ndarray, what: str) -> None:
         doubts.extend((keypoint, a, b, what) for a, b in stretches(flags))
 
     for keypoint in [k for k in KEYPOINTS if k in x]:
@@ -213,10 +233,9 @@ def clean(
         full = fill_gaps(kept, jump, longest)
         found, there = np.isfinite(kept[:, 0]), np.isfinite(full[:, 0])
         filled = there & ~found
-        confidence = np.where(found, c[keypoint], np.nan)
-        known = pd.Series(confidence)
-        ends = np.fmin(known.ffill(), known.bfill())
-        confidence = np.where(there, np.where(found, confidence, ends), 0.0)
+        known = c[keypoint].where(found)
+        ends = np.fmin(known.ffill(), known.bfill())  # its own where it was found
+        confidence = np.where(there, ends, 0.0)
         tracks[keypoint] = pd.DataFrame(
             {
                 "image_id": frames,
@@ -234,8 +253,8 @@ def clean(
             (keypoint, found.mean(), filled.mean(), (~there).mean(), moved.sum())
         )
 
-    if {"greenLED", "redLED_C"} <= set(tracks):
-        a, b = tracks["greenLED"], tracks["redLED_C"]
+    if set(MAIN_LEDS) <= set(tracks):
+        a, b = (tracks[k] for k in MAIN_LEDS)
         gap = np.hypot(a.x - b.x, a.y - b.y)
         if gap.notna().any():
             doubt("LEDs", gap > LEDS_APART * gap.quantile(0.95), "LEDs apart")

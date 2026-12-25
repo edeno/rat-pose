@@ -8,16 +8,16 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from rat_pose.coco import BEYOND_BODY, BodyLengths, to_coco
+from rat_pose.coco import BodyLengths, to_coco
 from rat_pose.predict import model_points
 from rat_pose.train import (
-    finder_images,
     lr_drops,
     saved_version,
     uses_scene,
     varied_transform,
     write_annotations,
 )
+from rat_pose.training_data import entries_of, finder_images, with_entries
 
 EPOCHS = 20  # training is divided into this many equal parts
 BATCH = 8
@@ -30,7 +30,7 @@ def load_adaptation_videos() -> dict[str, list[str]]:
 
 
 def choose_frames(
-    images: pd.DataFrame, videos: list[str], n: int, seed: int = 0
+    images: pd.DataFrame, videos: list[str], n: int, *, seed: int = 0
 ) -> list[str]:
     """Pick up to ``n`` image ids, taking turns between the videos.
 
@@ -56,7 +56,7 @@ def test_frames(images: pd.DataFrame, animal: str, videos: list[str]) -> pd.Data
 
 
 def mix_frames(
-    new: dict, base: dict | None, steps: int, base_share: float, seed: int = 0
+    new: dict, base: dict | None, steps: int, base_share: float, *, seed: int = 0
 ) -> dict:
     """Training entries from the new animal and from the frames the model knows.
 
@@ -79,39 +79,34 @@ def mix_frames(
     rng = np.random.default_rng(seed)
     entries = math.ceil(steps / EPOCHS) * BATCH
     known = round(entries * base_share)
-    images, annotations = [], []
+    shown = []
     for coco, wanted in ((new, entries - known), (base, known)):
-        if not wanted:
-            continue
-        by_image = {a["image_id"]: a for a in coco["annotations"]}
-        order = rng.permutation(len(coco["images"]))
-        for index in np.resize(order, wanted):
-            image, number = coco["images"][index], len(images) + 1
-            images.append({**image, "id": number})
-            annotation = by_image[image["id"]]
-            annotations.append({**annotation, "id": number, "image_id": number})
-    return {**new, "images": images, "annotations": annotations}
+        if coco and wanted:
+            frames = entries_of(coco)
+            order = np.resize(rng.permutation(len(frames)), wanted)
+            shown += [frames[i] for i in order]
+    return with_entries(new, shown)
 
 
 def finder_entries(
     images: pd.DataFrame,
     points: pd.DataFrame,
     lengths: BodyLengths,
+    *,
     steps: int,
     seed: int = 0,
 ) -> dict | None:
     """Training entries that teach the rat finder these labelled frames.
 
-    Frames with labels on the head alone are left out, as in the finder's first
-    training, since they do not say where the body is. Returns None if no frame is
-    left.
+    Frames without a label at the back end of the body are left out, as in the finder's
+    first training, since they do not say how far the rat reaches. Returns None if no
+    frame is left.
     """
-    body = points[~points.keypoint.isin(BEYOND_BODY)]
-    taught = finder_images(images, body)
+    taught = finder_images(images, points)
     if taught.empty:
         return None
     boxes = to_coco(taught, points, lengths, tail_room=True)
-    return mix_frames(boxes, None, steps, 0, seed)
+    return mix_frames(boxes, None, steps, 0, seed=seed)
 
 
 def _start(
@@ -120,6 +115,7 @@ def _start(
     config: Path,
     start: Path,
     rate: float,
+    *,
     seed: int,
     finder: bool = False,
 ):
@@ -174,6 +170,7 @@ def adapt_pose(
     config: Path,
     start: Path,
     rate: float,
+    *,
     seed: int = 0,
     device: str = "cuda:0",
 ) -> Path:
@@ -196,7 +193,7 @@ def adapt_pose(
     from deeplabcut.pose_estimation_pytorch.task import Task
 
     folder = Path(folder).resolve()
-    loader, first = _start(folder, coco, config, start, rate, seed)
+    loader, first = _start(folder, coco, config, start, rate, seed=seed)
     transform = varied_transform(loader.model_cfg["data"]["train"])
     if uses_scene(loader.model_cfg):
         from rat_pose.scene import train_with_scene
@@ -223,6 +220,7 @@ def adapt_finder(
     config: Path,
     start: Path,
     rate: float,
+    *,
     seed: int = 0,
     device: str = "cuda:0",
 ) -> Path:
@@ -236,7 +234,7 @@ def adapt_finder(
     from deeplabcut.pose_estimation_pytorch.task import Task
 
     folder = Path(folder).resolve()
-    loader, first = _start(folder, coco, config, start, rate, seed, finder=True)
+    loader, first = _start(folder, coco, config, start, rate, seed=seed, finder=True)
     train(
         loader,
         loader.model_cfg["detector"],

@@ -14,7 +14,6 @@ import time
 from pathlib import Path
 
 import pandas as pd
-import yaml
 
 from rat_pose.adaptation import (
     adapt_finder,
@@ -27,15 +26,10 @@ from rat_pose.adaptation import (
 )
 from rat_pose.build import read_dataset
 from rat_pose.coco import body_lengths, to_coco
-from rat_pose.predict import run_shared
+from rat_pose.predict import model_images, run_shared
 from rat_pose.report import common_points, score_run, summarize_run
-from rat_pose.train import (
-    balance,
-    hide_led_blanks,
-    saved_version,
-    select_training,
-    uses_scene,
-)
+from rat_pose.train import saved_version
+from rat_pose.training_data import balance, hide_led_blanks, select_training
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -65,14 +59,7 @@ if __name__ == "__main__":
     config = shared / args.base / "pose/train/pytorch_config.yaml"
     pose = saved_version(shared / args.base / "pose", args.pose)
     finder = saved_version(shared / args.finder_run / "detector", args.finder)
-    scene = uses_scene(yaml.safe_load(config.read_text()))
-
-    def with_input(table: pd.DataFrame) -> pd.DataFrame:
-        """These images as the model reads them, with the scene channel or not."""
-        from rat_pose.scene import scene_images
-
-        return scene_images(table, args.data) if scene else table
-
+    tested = model_images(held_out, config, args.data)
     name = f"{args.base}_{args.animal}_n{args.frames}_s{args.seed}"
     if args.frames:
         name += f"_{args.steps}_{args.rate:g}_{args.base_share:g}"
@@ -84,7 +71,9 @@ if __name__ == "__main__":
     minutes = 0.0
     if args.frames:
         chosen = images[
-            images.image_id.isin(choose_frames(images, videos, args.frames, args.seed))
+            images.image_id.isin(
+                choose_frames(images, videos, args.frames, seed=args.seed)
+            )
         ]
         assert not set(chosen.image_id) & set(held_out.image_id)
         (folder / "frames.txt").write_text("\n".join(chosen.image_id))
@@ -92,7 +81,7 @@ if __name__ == "__main__":
         # only what would be known about a new animal
         lengths = body_lengths(pd.concat([base, chosen]), points)
         new = to_coco(
-            with_input(chosen),
+            model_images(chosen, config, args.data),
             hide_led_blanks(chosen, points, disputed),
             lengths,
             tail_room=True,
@@ -100,19 +89,21 @@ if __name__ == "__main__":
         known = None
         if args.base_share:
             known = to_coco(
-                with_input(base),
+                model_images(base, config, args.data),
                 hide_led_blanks(base, points, disputed),
                 lengths,
                 tail_room=True,
             )
             known = balance(known, dict(zip(base.path, base.animal, strict=True)))
-        mixed = mix_frames(new, known, args.steps, args.base_share, args.seed)
+        mixed = mix_frames(new, known, args.steps, args.base_share, seed=args.seed)
         start = time.time()
-        pose = adapt_pose(folder / "pose", mixed, config, pose, args.rate, args.seed)
+        pose = adapt_pose(
+            folder / "pose", mixed, config, pose, args.rate, seed=args.seed
+        )
         boxes = None
         if args.finder_steps:
             boxes = finder_entries(
-                chosen, points, lengths, args.finder_steps, args.seed
+                chosen, points, lengths, steps=args.finder_steps, seed=args.seed
             )
         if boxes:
             finder = adapt_finder(
@@ -121,12 +112,11 @@ if __name__ == "__main__":
                 config,
                 finder,
                 args.finder_rate,
-                args.seed,
+                seed=args.seed,
             )
         minutes = (time.time() - start) / 60
-    run_shared(with_input(held_out), config, pose, finder, "cuda:0").to_parquet(
-        folder / "predictions.parquet"
-    )
+    table = run_shared(tested, config, pose, finder, "cuda:0")
+    table.to_parquet(folder / "predictions.parquet")
     scored = common_points(score_run(folder, args.data, held_out))
     table = summarize_run(scored)
     table.to_csv(folder / "scores.csv", index=False)

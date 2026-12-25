@@ -183,7 +183,7 @@ the run's settings.
 | `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
 | `conflicts.csv` | `f3fafa305745d296303e3cf3765cf6b3` |
 
-`data-next`: the label corrections of 2026-12-17, 40 points of our own frames changed
+`data-next` as it was on 2026-12-17 (the name was used again, see the end): the label corrections of that day, 40 points of our own frames changed
 from hidden to no label and 2 placed, and the red LED named `redLED_C`. Built from the branch
 `position-v2-names`.
 
@@ -201,5 +201,16 @@ removed after the label check of 2026-12-17. `images.parquet` differs only in th
 | --- | --- |
 | `images.parquet` | `5fc86af7419d7b5fb4a20768f6bbd396` |
 | `points.parquet` | `809271773a5c0e41418a861789148f1b` |
+| `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
+| `conflicts.csv` | `036104884dfae1ed2e8784b12df51fe2` |
+
+`data-next` of 2026-12-23, which `next` and `next_finder` (`shared-2`) used: `data-final` with 364 more pictures from
+batches we labelled ourselves, and the corrections up to commit `23bfaef`. Made by `extend_dataset.py`, not by
+building again ([reproduce.md](../docs/reproduce.md#the-dataset-of-shared-2)).
+
+| File | MD5 |
+| --- | --- |
+| `images.parquet` | `7da6e33457c7ed07f0a524312d55c32e` |
+| `points.parquet` | `8a7bc9e4f5c953ad7bd2b29907586363` |
 | `sources.parquet` | `bc787ea2448fc39a82ad20c5f0c08888` |
 | `conflicts.csv` | `036104884dfae1ed2e8784b12df51fe2` |

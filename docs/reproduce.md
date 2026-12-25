@@ -15,14 +15,28 @@ uv run rat-pose build-dataset
 uv run scripts/check_dataset.py      # what changed in the lab's projects since our build
 ```
 
-Our builds are listed in [records/dataset.md](../records/dataset.md), and the newest one (`data-final`) image
-by image in `records/dataset-images.csv`. When comparing with our runs:
+Our builds are listed in [records/dataset.md](../records/dataset.md), and `data-final`, the newest one built from the
+lab's projects, image by image in `records/dataset-images.csv`. When comparing with our runs:
 
 - The runs up to `practice_vary_room384` had none of our own frames: empty `added_labels.csv` for them. They
   were also trained before 61 wrong names were corrected on 2026-12-16, 40 of them in 8 training frames.
 - The later runs had 161, 205 or 296 of our frames. Some of those labels changed afterwards, so take
   `added_labels.csv` and `label_corrections.csv` from the commit in the run's settings.
 - Datasets and models made with older point names can be used: the names are translated when they are read.
+
+### The dataset of `shared-2`
+
+`data-next` is `data-final` with the pictures of our own batches added. Use the two scripts and `left_out.csv`,
+`label_corrections.csv` as they were at commit `23bfaef`: later corrections would change it. Checked on
+2026-12-24: the second command gives the same `train_labels.csv` and `held_frames.csv`, byte for byte.
+
+```bash
+S=records/scripts/rig_bodies
+PYTHONPATH=src python $S/extend_dataset.py data-final data-next bent-train spoke-train hard-clips dark-lights fan-train
+PYTHONPATH=src python $S/haunch_labels.py next-01 opus-test-02 body-people body-rooms body-hex \
+    bent-train spoke-train hard-clips hard-dataset dark-lights fan-train \
+    data=data-next held=body-score-01,body-score-02 without=spine3,spine4
+```
 
 ## Baselines
 
@@ -55,8 +69,13 @@ command to choose the GPU. Settings as recorded are in [records/runs](../records
 | `corrected296` | as `all296` with `--data data-final`; `records/scripts/label_check/train.sh` |
 | `final_both` | as `corrected296` with `--scene --mirror` |
 | `release` | as `final_both` with `--every-split`, and `release --part detector --epochs 10 --tail-room --data data-final --every-split`; needs the scene pictures of the test images |
+| `next` | `next --data data-next --part pose --epochs 30 --vary --tail-room --repeat-added 10 --scene --mirror --every-split --standard --extra-labels runs/rig_bodies/next-01/train_labels.csv --without-frames runs/rig_bodies/next-01/held_frames.csv` |
+| `next_finder` | `next_finder --data data-next --part detector --epochs 10 --vary --tail-room --repeat-added 5 --every-split --standard --head-rigs spoke-maze fan-maze`, with the same two tables of labels |
 
 Each run from `scene296` on also has a `_seed1` with `--seed 1`.
+
+`shared-2` is then `scripts/save_model.py next runs/models/shared-2 --pose 30 --finder-run next_finder --finder 10`,
+and `shared-1` the same from `release` and `release`.
 
 The number in a name says how many of our own frames the dataset had. From `added_none` on, runs are scored
 with the finder of `room` (`--finder-run room`), and those that start with `practice` with `practice_room`.
@@ -67,7 +86,8 @@ Runs named `practice` leave four rigs out of training, to compare settings on ri
 ## Scores
 
 `uv run scripts/choose_snapshot.py RUN --finder-run FINDER_RUN` predicts the validation frames with every
-saved version and scores them. It takes about 5 minutes a version.
+saved version and scores them. It takes about 5 minutes a version. Give it and `score_test.py` the `--data` that
+the run was trained with, as recorded in `records/runs`: without it they read `data`, whose labels may differ.
 
 | Result | Command |
 | --- | --- |
@@ -78,10 +98,14 @@ saved version and scores them. It takes about 5 minutes a version.
 | Middle of the tail | `records/scripts/hard_500/tail_middle.py`, and `tail_curves.py` by how much it bends |
 | Our own frames | `records/scripts/hard_500/score_added.py`, `score_added_again.py` |
 | Adapting to one rat | `records/scripts/adapting/*.sh`, then `compare_settings.py` |
-| Test rats and rigs, once, for the chosen model | `add_scene.py --splits test_new_animal test_new_rig`, then `score_test.py RUN --pose 30 --finder-run room --finder 10` |
+| Test rats and rigs, once, for the chosen model | `add_scene.py --splits test_new_animal test_new_rig`, then `score_test.py RUN --pose 30 --finder-run room --finder 10`, both with the run's `--data` |
 | A new rat with 0, 10 and 50 labelled frames | `records/scripts/release/new_rats.sh GPU BASE RAT...`, then `new_rats_table.py` |
 | A new rig with 0, 10 and 50 labelled frames | `records/scripts/release/new_rig.sh GPU BASE RIG RAT...`; in a known rig, `known_rig.sh` |
+| The rat finder teaching itself a rig, without labels | `records/scripts/release/self_taught.py RAT 50 0 one [rig=maze]`, after `check_videos.sh` for the rat's first two recordings. For the command itself: `rat-pose track` and `rat-pose adapt --tracked` from a folder of the scored model (`scripts/save_model.py`), then `self_taught_check.py MODEL RAT` |
 | Whole recordings of a test rig | `records/scripts/release/rig_videos.py`, `rig_videos.sh`, then `rig_videos_score.py` |
+| Thirteen rats no version had seen, for `shared-2` | `records/scripts/release/pick_final.py`, `pick_final_frames.py`; `rig_bodies/make_batch.py`, `make_assignments.py`, `collect_pairs.py`; `check_videos.sh`; then `rig_bodies/score_held.py final RUN-with-FINDER...` |
+| Teaching the one that failed ten labelled frames | `records/scripts/release/labels_project.py`, `adapt_l12.sh`, `adapted_score.py` |
+| Our tracking beside another model's | `records/scripts/release/compare_video.py` |
 | The released weights on whole recordings | `records/scripts/release/check_videos.sh`, then `score_tracks.py`, `compare_finders.py` and `first_run/check_tracks.py` |
 | One change against the base, two seeds each | `records/scripts/guide/compare.py ROOT BASE,BASE_seed1 RUN,RUN_seed1` |
 

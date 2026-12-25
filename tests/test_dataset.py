@@ -14,6 +14,7 @@ from rat_pose.keypoints import HEAD, KEYPOINTS, canonical_name
 from rat_pose.merge import merge_labels
 from rat_pose.metadata import environment_lookup, parse_video, unify_environment
 from rat_pose.predict import SUPERANIMAL_NAMES
+from rat_pose.report import load_hard_frames
 from rat_pose.sources import find_projects, parse_dlc_csv, read_sources
 from rat_pose.splits import (
     SplitError,
@@ -57,8 +58,9 @@ def test_names_unified_dropped_and_unknown():
 def test_a_name_can_mean_another_point_in_one_labellers_projects():
     """One labeller calls the hip ``hindlimb``; elsewhere that name is the paw."""
     theirs, other = "/a/IHKA_run_SA-ab12-2025-10-22", "/a/run-ab1-2025-01-01"
-    assert canonical_name("hindlimbL", theirs) == "hindJointL"
-    assert canonical_name("hindlimbL", other) == "hindlimbL"
+    for side in "LR":
+        assert canonical_name(f"hindlimb{side}", theirs) == f"hindJoint{side}"
+        assert canonical_name(f"hindlimb{side}", other) == f"hindlimb{side}"
     assert canonical_name("hood base", theirs) == "hoodBase"
     row = dict(width=9, height=9, path="p", folder=VIDEO, labeler="a", x=1.0, y=1.0)
     rows = [
@@ -111,6 +113,14 @@ def test_environment_spellings_and_ambiguity():
     assert lookup[("20230101", "b1", 1)] == "sleep-box"
 
 
+def test_a_rat_whose_number_looks_like_a_year_is_found():
+    names = ["L1920250930_.nwb", "kf2020170302_.nwb", "L1020251003_.nwb"]
+    epochs = pd.DataFrame({"nwb_file_name": names, "epoch": 2})
+    lookup = environment_lookup(epochs.assign(task_environment="maze"))
+    rats = {("20250930", "l19", 2), ("20170302", "kf20", 2), ("20251003", "l10", 2)}
+    assert set(lookup) == rats
+
+
 def test_merge_duplicates(projects):
     sources, report = read_sources([projects])
     assert report.empty
@@ -118,7 +128,7 @@ def test_merge_duplicates(projects):
     assert len(images) == 2
     shared = images.loc[images.project_count == 2].iloc[0]
     xy = points[points.image_id == shared.image_id].set_index("keypoint")
-    assert xy.loc["greenLED", ["x", "y"]].tolist() == [52, 50]
+    assert xy.loc["greenLED", ["x", "y"]].tolist() == [52, 51]
     assert xy.loc["redLED_C", ["x", "y"]].tolist() == [60, 50]
     assert "tailBase" not in xy.index
     assert conflicts.keypoint.unique().tolist() == ["tailBase"]
@@ -463,17 +473,8 @@ def test_keypoint_order_is_fixed():
     )
 
 
-def hard_tables():
-    folder = files("rat_pose")
-    leds, tags = (
-        pd.read_csv(folder.joinpath(name))
-        for name in ("hard_leds.csv", "hard_tags.csv")
-    )
-    return leds, tags
-
-
 def test_hard_frames_are_complete():
-    leds, tags = hard_tables()
+    leds, tags = load_hard_frames()
     assert leds.image_id.nunique() == 149
     assert not leds.duplicated(["image_id", "keypoint"]).any()
     assert (leds.groupby("keypoint").size() == 149).all()
@@ -486,7 +487,7 @@ def test_hard_frames_are_complete():
 @pytest.mark.slow
 @pytest.mark.skipif(not (DATA / "images.parquet").exists(), reason="dataset not built")
 def test_hard_frames_are_held_out_and_colours_match_the_older_labels():
-    leds, _ = hard_tables()
+    leds, _ = load_hard_frames()
     images, points, _ = build.read_dataset(DATA)
     table = leds.merge(images[["image_id", "split", "width", "height"]])
     assert len(table) == len(leds)

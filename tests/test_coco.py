@@ -75,6 +75,50 @@ def test_box_with_room_for_the_tail_ignores_tail_labels():
     assert annotation["box_source"] == "head_only"
 
 
+def test_filled_points_are_taught_inside_the_box_and_never_move_it():
+    lengths = {("r1", "maze", 800, 600): 100.0}
+    images, points = tables(PLACED)
+    filled = pd.DataFrame(
+        [
+            ("i", "nose", 340.0, 300.0),  # inside the box
+            ("i", "tailTip", 700.0, 300.0),  # outside it
+            ("i", "greenLED", 400.0, 280.0),  # a person labelled this one
+            ("other", "nose", 340.0, 300.0),
+        ],
+        columns=["image_id", "keypoint", "x", "y"],
+    )
+    plain = to_coco(images, points, lengths)["annotations"][0]
+    with_filled = to_coco(images, points, lengths, filled=filled)["annotations"][0]
+    assert with_filled["bbox"] == plain["bbox"] == [315, 265, 175, 70]
+    flat = np.reshape(with_filled["keypoints"], (-1, 3))
+    assert flat[NOSE].tolist() == [340, 300, 2]
+    assert flat[KEYPOINTS.index("tailTip")].tolist() == [-1, -1, -1]
+    assert flat[GREEN].tolist() == [350, 300, 2]
+    changed = np.flatnonzero((flat != np.reshape(plain["keypoints"], (-1, 3))).any(1))
+    assert changed.tolist() == [NOSE]
+
+
+def test_untaught_points_still_place_the_box_and_keep_the_frame():
+    lengths = {("r1", "maze", 800, 600): 100.0}
+    hidden = ("nose", np.nan, np.nan, "hidden")
+    images, points = tables([*PLACED, ("back", 400.0, 320.0, "placed"), hidden])
+    pairs = [("i", "back"), ("i", "tailBase"), ("other", "greenLED")]
+    untaught = pd.DataFrame(pairs, columns=["image_id", "keypoint"])
+    plain = to_coco(images, points, lengths)["annotations"][0]
+    made = to_coco(images, points, lengths, untaught=untaught)["annotations"][0]
+    assert made["bbox"] == plain["bbox"]
+    flat = np.reshape(made["keypoints"], (-1, 3))
+    assert flat[KEYPOINTS.index("back")].tolist() == [-1, -1, -1]
+    assert flat[TAIL].tolist() == [-1, -1, -1]
+    assert flat[GREEN].tolist() == [350, 300, 2]
+    assert flat[NOSE].tolist() == [0, 0, 0]
+    # without a taught point left, only the hidden ones say anything
+    images, points = tables([("back", 400.0, 320.0, "placed"), hidden])
+    only = to_coco(images, points, lengths, untaught=untaught)["annotations"]
+    flat = np.reshape(only[0]["keypoints"], (-1, 3))
+    assert (flat[:, 2] == 2).sum() == 0 and flat[NOSE, 2] == 0
+
+
 def test_body_length_is_led_midpoint_to_tail_base():
     images, points = tables(PLACED)
     assert body_lengths(images, points) == {("r1", "maze", 800, 600): 100.0}
@@ -169,7 +213,6 @@ def dlc_dataset():
     return build
 
 
-@pytest.mark.slow
 def test_training_target(tmp_path, dlc_dataset):
     import torch
     from deeplabcut.pose_estimation_pytorch.models.target_generators import (
@@ -197,7 +240,6 @@ def test_training_target(tmp_path, dlc_dataset):
     assert peak[ear] == 0 and weight[ear] == 0
 
 
-@pytest.mark.slow
 def test_mirrored_images_swap_left_and_right(tmp_path, dlc_dataset):
     placed = [("greenLED", 390.0), ("redLED_C", 410.0), ("tailBase", 400.0)]
     hips = [("hindJointL", 360.0), ("hindJointR", 450.0), ("earL", 370.0)]

@@ -7,7 +7,7 @@ import pandas as pd
 VideoKey = tuple[str, str, int]
 
 _VIDEO = re.compile(r"((?:19|20)\d{6})_([A-Za-z]+\d*)_(\d+)")
-_SESSION = re.compile(r"([A-Za-z]+\d*?)((?:19|20)\d{6})")
+_SESSION = re.compile(r"([A-Za-z]+\d*)((?:19|20)\d{6})")
 
 _SPELLINGS = {
     "sleepbox": "sleep-box",
@@ -45,7 +45,8 @@ def environment_lookup(epochs: pd.DataFrame) -> dict[VideoKey, str]:
             key = (match[2], match[1].lower(), int(row.epoch))
             found.setdefault(key, set()).add(unify_environment(row.task_environment))
     return {
-        key: next(iter(names))
+        key: name
         for key, names in found.items()
-        if len(names) == 1 and None not in names
+        for name in names
+        if len(names) == 1 and name is not None
     }

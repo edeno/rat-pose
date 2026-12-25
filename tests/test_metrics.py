@@ -47,7 +47,7 @@ def scored(*parts):
 
 def test_rates_known_answer():
     # 6 exact, 1 between the limits, 2 wrong, 1 wrong but not confident
-    offset = np.array([0, 0, 0, 0, 0, 10, 11, 26, 400, 400.0])
+    offset = np.array([0, 0, 0, 0, 0, 10, 24, 26, 400, 400.0])
     confidence = np.array([0.9] * 9 + [0.1])
     row = rates(scored(make(offset=offset, confidence=confidence)), 0.5).iloc[0]
     assert row.usable == pytest.approx(0.6)

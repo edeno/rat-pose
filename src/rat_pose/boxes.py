@@ -45,7 +45,7 @@ def rat_odds(
     np.add.at(won, tuple(cell[~far].T), 1)
     around = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
     total_won, total_seen = (
-        sum(counts[cell[:, 0] + dx, cell[:, 1] + dy] for dx, dy in around)
+        np.sum([counts[cell[:, 0] + dx, cell[:, 1] + dy] for dx, dy in around], axis=0)
         for counts in (won, seen)
     )
     return (total_won + 1) / (total_seen + 2)

@@ -1,5 +1,6 @@
 """The shared keypoint list and the source names that map onto it."""
 
+from collections.abc import Iterable
 from importlib.resources import files
 from pathlib import Path
 
@@ -22,6 +23,12 @@ _CANONICAL = {
 }
 _BY_SCORER = _SPEC["by_scorer"]
 _DROPPED = frozenset(_SPEC["dropped"])
+RETIRED: frozenset[str] = frozenset(_SPEC["retired"])
+STANDARD: tuple[str, ...] = tuple(k for k in KEYPOINTS if k not in RETIRED)
+OTHER_SPOT: dict[str, frozenset[str]] = {
+    rig: frozenset(names) for rig, names in _SPEC["other_spot"].items()
+}
+REDEFINED: frozenset[str] = frozenset(_SPEC["redefined"])
 
 
 def canonical_name(source_name: str, project: str = "") -> str | None:
@@ -42,6 +49,11 @@ def canonical_name(source_name: str, project: str = "") -> str | None:
     if source_name not in _CANONICAL:
         raise KeyError(f"{source_name!r} is not mapped or dropped in keypoints.yaml")
     return _CANONICAL[source_name]
+
+
+def unknown_names(source_names: Iterable[str]) -> list[str]:
+    """The names that ``canonical_name`` would refuse."""
+    return sorted(set(source_names) - set(_CANONICAL) - _DROPPED)
 
 
 def name_points(table: pd.DataFrame) -> pd.DataFrame:

@@ -3,6 +3,8 @@ import pytest
 from rat_pose.model import CONFIG, check_name, load_model, save_model
 from rat_pose.train import build_config
 
+pytestmark = pytest.mark.usefixtures("dlc")
+
 
 @pytest.fixture
 def parts(tmp_path):

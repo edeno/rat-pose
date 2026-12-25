@@ -1,9 +1,9 @@
 # rat-pose
 
 One DeepLabCut model for the lab's implanted rats, built from labels people have already
-made. The first model, `shared-1`, is described in its [model card](docs/model-card.md): for a new rat in a rig
-it knows, the LEDs are usable in 97 to 99% of frames without labelling; a rig it has not seen can need 10
-to 50 labelled frames. [docs/notes.md](docs/notes.md) says how it was made and what we learned, and
+made. The current model, `shared-2`, is described in its [model card](docs/model-card.md): in nine rats
+it had never seen it placed 98% of the head lights right without any labelling. Where a model fails, 10 to 50
+labelled frames of the rat or rig have repaired it so far. [docs/quick-guide.md](docs/quick-guide.md) is one page on using it. [docs/notes.md](docs/notes.md) says how it was made and what we learned, and
 [docs/baselines.md](docs/baselines.md) has the scores it had to beat. The weights are not in this repo.
 
 ## Setup
@@ -11,7 +11,18 @@ to 50 labelled frames. [docs/notes.md](docs/notes.md) says how it was made and w
 ```bash
 uv sync
 uv run pytest                 # -m "not slow" skips the slowest ones
+uv run ruff check . && uv run mypy
 cp lab.example.yaml lab.yaml  # then fill in where your lab keeps its files; git ignores it
+```
+
+That installs DeepLabCut, which the model and every command below use. Work on a SLEAP model
+([docs/sleap-practices.md](docs/sleap-practices.md)) has its own environment, because the two tools cannot
+be installed together:
+
+```bash
+export UV_PROJECT_ENVIRONMENT=.venv-sleap
+uv sync --no-group dlc --group sleap
+uv run --no-group dlc --group sleap pytest   # the DeepLabCut tests are skipped here
 ```
 
 ## Track your own videos

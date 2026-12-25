@@ -33,3 +33,13 @@ keypoints:
 by_scorer:
   labeller1: {hindlimbL: hindJointL, hindlimbR: hindJointR}
 dropped: [body, tail, jaw, driveFront, driveBack]
+# Names left out of the standard set (docs/standard-points.md): `head` marks two spots by project,
+# `back` is loose, `hoodBase` is near spine2. Not trained with --standard, and not saved in tracks.
+retired: [head, back, hoodBase]
+# Rigs whose labels under a name mark another spot than the name's. The hex maze's forelimb
+# labels are at the shoulders. Not trained with --standard.
+other_spot: {hexmaze: [forelimbL, forelimbR]}
+# Names whose definition was settled after the dataset's labels were made: those labels mark the
+# old spot (the hips: the middle of the flank; the name means the haunch). With --standard they
+# are not trained, and labels given with --extra-labels stand alone under the name.
+redefined: [hindJointL, hindJointR]

@@ -4,7 +4,8 @@
 commit, checksums of the dataset's tables, the rats and the number of training entries. `None` or a
 missing setting means the option did not exist yet, and the run used what is now the default.
 
-The commits are from the private history before this repository was published. The table says whether the
+Paths in them are from the server they ran on. The commits are from the private history before this
+repository was published. For the runs until 2026-12-17, the table says whether the
 code that decides the training (`train.py`, `coco.py`, `train_shared.py`) has changed since.
 
 | Run | Parts | Commit | Training code since then |

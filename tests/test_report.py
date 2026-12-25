@@ -87,15 +87,21 @@ def data(tmp_path):
     return folder
 
 
+def save_run(tmp_path, table):
+    """A run folder with the predictions of a model that is sure of every point."""
+    run = tmp_path / "run"
+    run.mkdir()
+    table.assign(confidence=0.9).to_parquet(run / "predictions.parquet")
+    return run
+
+
 def test_a_dataset_with_older_names_is_scored_on_every_point(data, tmp_path):
     points = pd.read_parquet(data / "points.parquet")
     red = points[points.keypoint == "greenLED"].assign(keypoint="redLED")
     points = pd.concat([points, red.assign(y=red.y + 20)])
     points.to_parquet(data / "points.parquet")
-    run = tmp_path / "ours"
-    run.mkdir()
     now = points.assign(keypoint=points.keypoint.replace("redLED", "redLED_C"))
-    now.assign(confidence=0.9).to_parquet(run / "predictions.parquet")
+    run = save_run(tmp_path, now)
     scored = score_run(run, data)
     assert (scored.keypoint == "redLED_C").sum() == 4
 
@@ -103,9 +109,7 @@ def test_a_dataset_with_older_names_is_scored_on_every_point(data, tmp_path):
 def test_blank_leds_in_our_own_frames_are_not_judged(data, tmp_path):
     images = pd.read_parquet(data / "images.parquet").assign(video="v")
     points = pd.read_parquet(data / "points.parquet")
-    run = tmp_path / "ours"
-    run.mkdir()
-    points.assign(confidence=0.9).to_parquet(run / "predictions.parquet")
+    run = save_run(tmp_path, points)
     blank = points.image_id.isin(["v1", "v2"]) & (points.keypoint == "greenLED")
     points[~blank].to_parquet(data / "points.parquet")
     ours = images.image_id == "v1"
@@ -144,12 +148,8 @@ def test_a_lab_model_is_scored_on_rats_it_has_not_seen(data, tmp_path, monkeypat
 
 
 def test_a_new_model_is_scored_on_every_held_out_split(data, tmp_path):
-    run = tmp_path / "ours"
-    run.mkdir()
     points = pd.read_parquet(data / "points.parquet")
-    points.assign(x=points.x + 20, confidence=0.9).to_parquet(
-        run / "predictions.parquet"
-    )
+    run = save_run(tmp_path, points.assign(x=points.x + 20))
     scored = score_run(run, data)
     assert "test_new_rig" in set(scored.split)
     images = pd.read_parquet(data / "images.parquet").head(1)
@@ -197,11 +197,7 @@ def test_inventing_a_blank_led_counts_as_wrong(data, tmp_path):
     pd.DataFrame(columns=["image_id", "keypoint"]).to_csv(
         data / "conflicts.csv", index=False
     )
-    run = tmp_path / "ours"
-    run.mkdir()
-    pd.concat([points, red]).assign(confidence=0.9).to_parquet(
-        run / "predictions.parquet"
-    )
+    run = save_run(tmp_path, pd.concat([points, red]))
     assert not score_run(run, data).wrong.any()
     scored = score_run(run, data, hide_blanks=True)
     wrong = scored[scored.wrong]
@@ -239,17 +235,13 @@ def test_hidden_points_do_not_make_a_keypoint_common():
 
 
 def test_predictions_saved_with_older_names_are_scored(data, tmp_path):
-    run = tmp_path / "old"
-    run.mkdir()
     points = pd.read_parquet(data / "points.parquet")
     points = pd.concat(
         [points, points[points.keypoint == "greenLED"].assign(keypoint="redLED_C")]
     )
     points.to_parquet(data / "points.parquet")
-    old = points.assign(
-        keypoint=points.keypoint.replace({"redLED_C": "redLED"}), confidence=0.9
-    )
-    old.to_parquet(run / "predictions.parquet")
+    old = points.assign(keypoint=points.keypoint.replace({"redLED_C": "redLED"}))
+    run = save_run(tmp_path, old)
     assert "redLED_C" in set(score_run(run, data).keypoint)
 
 

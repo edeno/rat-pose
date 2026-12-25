@@ -1,7 +1,21 @@
-# Model card: shared-1
+# Model card: shared-2
 
-The first shared model for the lab's implanted rats, filmed from above. [using-the-model.md](using-the-model.md)
-says how to run it, and [notes.md](notes.md) how it was made and what we learned.
+One model for the lab's implanted rats, filmed from above. [using-the-model.md](using-the-model.md) says
+how to run it and [notes.md](notes.md) how it was made. The first one is in
+[model-card-shared-1.md](model-card-shared-1.md).
+
+## In short
+
+- **The lights, in nine rats it had never seen: 98% right** without labelling. Five of them ran in the fan and spoke
+  mazes, of which it had learned 40 labelled frames each from another rat. All its gain over `shared-1` is there.
+  In the other four rats it is as good as `shared-1`: 181 against 183 of 185.
+- **Hips and tail base: 80% right in all, 91% without L12**, the one rat where it failed outright (slanted camera,
+  infrared light).
+- **Nine labelled frames repaired L12**: hips and tail base from 3-10% to 89-94%, in the same recording. That is one
+  rat. How long it lasts on other days was not tested.
+
+"Right" means that the model is confident (0.5 or more) and within a tenth of the rat's body length, which is the
+distance from the lights to the tail base in a stretched-out rat, 88 to 150 pixels here.
 
 ## What it is
 
@@ -15,111 +29,95 @@ Two networks from DeepLabCut 3.0.3 (PyTorch), used one after the other:
 The pose model also sees how much each pixel differs from the video's empty scene. Tracking a video keeps
 the finder's five best boxes in each frame and follows the path that fits one moving animal.
 
-Version `shared-1-4c6910d6`. MD5 of `pose.pt` 602273097e825d14df503f63a452f384, of `finder.pt`
-9bbced302cfc681e60b8a9e91731a9a6.
+Version `shared-2-4885245d`. MD5 of `pose.pt` 084eecd27525adeab5ccd53b9efd5333, of `finder.pt` 0a03d99295f30e87efd4d3cd648b1346.
 
-Points it places: `greenLED`, `redLED_C`, `redLED_L`, `redLED_R`, `earL`, `earR`, `nose`, `head`,
-`hoodBase`, `spine1`, `spine2`, `back`, `hindJointL`, `hindJointR` (the hips), `tailBase`, `tailMid`,
-`tailTip`. It also puts out `whiteLED`, `spine3` to `spine5` and the paws, which had almost no labels:
-ignore them.
+## The points
 
-## What it learned from
+Exact definitions with their reasons are in [standard-points.md](standard-points.md), and how to click them in
+[labelling-guide.md](labelling-guide.md). Left and right are the rat's own.
 
-27,429 labelled frames of 56 rats in 671 videos, from the lab's DeepLabCut projects (about 117,400 points
-labelled by people) and 296 frames of hard moments that we labelled ourselves. Our own frames were drafted
-by models and Claude and checked by a person or by Claude.
+| Point | Where |
+| --- | --- |
+| `greenLED`, `redLED_C` | the middle of each light; of a half ring, the middle of its arc |
+| `nose`, `earL`, `earR` | tip of the snout, middle of each ear |
+| `spine1`, `spine2` | midline between the shoulders, and at the rear of the shoulder blades |
+| `hindJointL`, `hindJointR` | the hip: the outer edge of the body where the haunch is widest |
+| `tailBase`, `tailMid`, `tailTip` | where the tail leaves the body, halfway along it, its end |
+| `redLED_L`, `redLED_R` | the side red lights, on headstages with three |
 
-| Rig | Frames | Rats |
-| --- | --- | --- |
-| fork-maze | 8,331 | 17 |
-| sleep-box | 5,405 | 29 |
-| haight-right | 3,257 | 16 |
-| fork-track | 2,588 | 7 |
-| hexmaze | 2,450 | 1 |
-| maze | 2,140 | 4 |
-| haight-left | 1,001 | 7 |
-| y-maze, linear-track, home-box, saleft, saright, open-field | 80 to 334 each | 1 to 3 each |
-
-How many frames have each point: the LEDs about 25,400, tail base 22,300, `head` and `back` 7,400, tail tip
-4,400, hips 3,400, tail middle 3,100, spine, ears and `hoodBase` 1,400 to 2,100, nose 1,600.
-
-Not in it: rats with a white LED (9 rats), and views from the side or below.
+**The hip has moved** since `shared-1`, from the middle of the flank to the haunch, about 0.13 body lengths
+further back. Do not mix hips of the two versions. `head` is no longer trained: use the middle of the lights.
+Ignore `whiteLED`, `spine3` to `spine5` and the paws, which had no labels or almost none.
 
 ## How well it works
 
-The released weights were trained on every labelled frame we have, so no frame is left to score them on.
-The numbers below are from the same recipe trained without the test rats and rigs (`final_both`), scored
-once on them. A point is *usable* if the model is confident and within a tenth of the rat's body length,
-and *wrong* if it is confident and more than a quarter off, or confident about a point that is hidden.
+Thirteen rats that no version had trained on, one recording each, 24 random frames per recording. Two Claude
+labellers placed the points separately, without seeing any model's; the points they agree on are scored. How
+to pass was written down before any score.
 
-**A new rat in a rig the model knows** (6 rats, 1,129 frames), without any labelling:
+| Rat | Rig | Lights right | Hips and tail base right |
+| --- | --- | --- | --- |
+| Fievel | fan maze | 47 of 48 (98%) | 13 of 16 (81%) |
+| Pippin | fan maze | 48 of 48 (100%) | - |
+| Remy | fan maze | 47 of 48 (98%) | 38 of 42 (90%) |
+| Julio | spoke maze | 44 of 44 (100%) | 6 of 7 |
+| Klein | spoke maze | 38 of 40 (95%) | - |
+| SC18 | haight rooms | - | 59 of 69 (86%) |
+| SC94 | haight rooms | - | 66 of 71 (93%) |
+| Fern | haight rooms, first with ring lights | 48 of 48 (100%) | 64 of 67 (96%) |
+| Shylu | hexagonal maze, first with ring lights | 43 of 45 (96%) | 48 of 50 (96%) |
+| Laurent | a single track, **new** | 48 of 48 (100%) | 64 of 66 (97%) |
+| Isaac | a dark room, **new** | 42 of 44 (95%) | - |
+| L19 | another fork maze, **new** | - | 58 of 67 (87%) |
+| L12 | another fork maze, slanted camera, **new** | - | 2 of 63 (3%) |
+| **All** | | **405 of 413 (98%)** | **420 of 523**; without L12 418 of 460 (91%) |
 
-| | Usable | Range over rats and videos |
-| --- | --- | --- |
-| Rat found | 99.3% | |
-| Green LED | 99.1% | 97.4 to 100 |
-| Red LED | 97.4% | 92.0 to 100 |
-| Ears, spine, hips | 96 to 100% | |
-| Nose | 90% | |
-| Tail base | 86.1% | 68.6 to 99.3 |
-| Tail tip | 70% | 38 to 97 |
-| Tail middle | 47% | two rats |
-| Wrong, all points | 0.7% | 0.2 to 1.3 |
+SC18, SC94, L12 and L19 do not wear a red and a green light. A dash means that the body is too dark to judge: five labels or fewer, which the last row counts.
+The mark for the body was 85% in a rat. L12 missed it, and so did Fievel, with 16 labels.
+The frames of one rat are alike, so judge by the number of rats, nine for the lights, and not by the 413 labels.
+A second training with another random start gives 406 of 413 and 428 of 523.
 
-Over rats, rigs and points it was usable in 80.5% without labelling, against 59.7% for the best of the
-lab's own models and 62.0% for a model trained on 50 frames of that rat alone.
-
-**A rig the model has not seen** (3 rigs, 12 rats, 7,178 frames) depends on the rig:
-
-| Rig | Rat found | Green, red LED usable |
-| --- | --- | --- |
-| hexmaze | 99.4% | 97.6, 97.0% |
-| maze | 89.0% | 93.2, 98.7% |
-| fork-track | 55.9% | 54.1, 47.7% |
-
-In fork-track the rat finder settled on a syringe pump and cables. Labelled frames of the rig repair that:
-with 10 frames of one rat the rat was found in 89 to 99.5% of frames of its other videos, and with 50 in
-94.5 to 100%, with the LEDs usable in 91 to 100% and the tail base in 85 to 98% (7 rats, one pick of frames
-each). The released weights have seen these three rigs, so this is what to expect in the next new one.
-
-**The released weights on whole recordings.** With no frames left to score, they were compared with the
-scored model on recordings:
-
-- Four videos of the validation rats (164,725 frames): both LEDs found in 93.2 to 99.0% of frames by video,
-  against 93.1 to 99.1%. Frames with an impossible pose (a jump, LEDs too far apart, sides swapped): 510
-  against 556.
-- Four fork-track recordings of two rats (117,742 frames): both LEDs found in 73 to 98% of frames by
-  recording, against 8 to 95%. The rat is in the box in all 180 labelled frames, against 39%. The released
-  weights learned from those frames, so this shows that the rig was learned, not how a new one will go.
-- In the validation videos the released rat finder and the scored one (`room`) agree: where both find the
-  LEDs they are under 8 px apart (median 0.2 to 0.4), and each finds them in 0.1 to 0.4% of frames where the other does not.
+- **Against `shared-1`** on the same frames: lights 405 of 413 against 369. The gain is in the fan and spoke mazes
+  (Pippin 48 of 48 against 31, Julio 44 of 44 against 35). In the four rats of the other rigs the two are level, and
+  `shared-1` has two lights more in Shylu and one more in Isaac. Tail base is level too, 135 of 160 against 134.
+  Hips cannot be compared, because their definition moved.
+- **It missed one of the marks set before the test.** To replace `shared-1` it had to find lights at least as often in
+  the known rigs (224 of 228 against 186: met) and be at most one light short in any recording. In Shylu it is two
+  short: the points lie right, beside a reflection, but with a confidence of 0.29 and 0.36. The second training is one
+  short there. It is recommended all the same, for the 36 lights it gains.
+- **Other points, without L12**: spine 86%, tail middle 97%, tail tip 96%. Too few noses and ears could be
+  seen to score them (2 and 8), so they are not tested here.
+- **Steadiness**: over whole recordings, the lights jump by half a body length between two frames 78 times in
+  Pippin's 54,000 frames (a clear wall mirrors its lights; `shared-1` 1,648 times), and at most 27 times in the other
+  eight rats with lights (`shared-1` up to 1,095).
 
 ## Where it is weak
 
-- **A new rig.** Watch the clip. If the points sit on equipment, label 10 to 50 frames and adapt.
-- **The home box.** Only 155 frames. For a new rat the tail base was usable in a third of frames and the red
-  LED in 58%, and 50 labelled frames did not help the tail base.
-- **Sleep boxes.** Tail base usable in 59% for a new rat: a curled-up rat hides it. Hips and spine are worse
-  in the dark.
-- **The tail.** The tip and middle are the least reliable points. Check them on your own video.
-- **Covered and tilted LEDs.** In 57 hard frames the model was rarely wrong (2 of 109 points) but often gave no
-  LED. A hidden green LED is sometimes put on white fur or a reflection.
-- **People.** The rat finder follows a person in a few frames.
-- **Confident and wrong** happens in about 1 of 140 points. Cleaned tracks drop unsure points and brief
-  jumps, but only a person watching the clip sees a steady mistake.
+- **A camera at a slant, infrared light, a dark-headed rat without lights** (L12). It fails there without labels.
+  After ten labelled frames the body is right, but the nose and ears are still guesses, sometimes confident ones.
+- **Reflections beside the rat.** Where a ring of lights stands next to its reflection in a clear wall, the
+  model can change between them for a second or two. Cleaned tracks leave the lights out there.
+- **A dark room** (Isaac): both lights in 93% of frames, `shared-1` in 96%; the second training in 89%.
+- **Hidden lights are left out**, for instance under an overhead bar. That is meant: other models may put a
+  confident guess there.
+- **White lights.** A rat with one white light gets a red or green one on it at random.
+- **The body in dark mazes** (fan maze, spoke maze) is found only now and then.
+- **A rat doubled over in the dark**: the hips can change sides in a few frames in a thousand.
+- **The home box**: only 174 frames of three rats to learn from.
+- **Only rats seen from above.** Views from the side or below are not covered.
 
-## Adapting it
+## What it learned from
 
-`rat-pose adapt` continues both parts on 10 to 50 labelled frames of one rat, in a few minutes. For a new
-rat in a known rig, 50 frames added 2 points on average (80.5 to 82.9%), and 10 none. Some picks of 10
-frames made a rat slightly worse, so keep a video out and compare. An adapted version is for that rat.
+27,576 labelled frames of 58 rats, of which the pose model could use 27,138 (the others have only points that were
+retired or redefined), from the lab's DeepLabCut projects and our own rounds; people's labels for the
+lights, tail base, ears and spine, and 1,415 hips in 779 frames that we labelled anew by one definition. Mostly fork
+maze (8,332 frames), sleep box (5,432), haight-right (3,283), fork track (2,573), hexmaze (2,434) and maze (2,125); also
+haight-left, y-maze, linear track, home box, and 40 frames each of the fan maze and the spoke maze.
 
 ## Repeating it
 
-Trained with `records/scripts/release/train.sh` on the dataset `data-final`: pose 30 epochs with varied
-and mirrored images, a roomy 256 px crop, the empty scene and our own frames shown ten times; finder 10
-epochs. `model.json` in the model folder has the settings, the commit and the checksums of data and weights.
-[reproduce.md](reproduce.md) lists every command.
+`next` and `next_finder` in [reproduce.md](reproduce.md): dataset `data-next`, pose 30 epochs, finder 10.
+`model.json` in the model folder has the settings, the commit and the checksums of data and weights.
 
 ## Licence
 

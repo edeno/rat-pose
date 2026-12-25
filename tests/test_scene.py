@@ -6,8 +6,10 @@ import cv2
 import numpy as np
 import pytest
 import torch
+from conftest import write_film
 from deeplabcut.pose_estimation_pytorch.models.backbones.hrnet import HRNet
 
+from rat_pose.predict import open_video
 from rat_pose.scene import (
     EmptyScene,
     HRNetWithScene,
@@ -38,6 +40,18 @@ def test_difference_shows_only_what_moves(room):
     assert difference[20:28, 40:48].min() > 100
     difference[20:28, 40:48] = 0
     assert not difference.any()
+
+
+def test_the_difference_is_exact():
+    """Released models learned it as the distance from the median, rounded down."""
+    rng = np.random.default_rng(1)
+    for n in (59, 60):  # with an even number, medians can end in a half
+        frames = rng.integers(0, 256, (n, 60, 90, 3), dtype=np.uint8)
+        frame = rng.integers(0, 256, (60, 90, 3), dtype=np.uint8)
+        gap = np.abs(frame - np.median(frames, axis=0))
+        expected = gap.max(axis=2).astype(np.uint8)
+        difference = EmptyScene(frames).difference(frame)
+        np.testing.assert_array_equal(difference, expected)
 
 
 def test_each_light_has_its_own_empty_scene(room):
@@ -146,3 +160,31 @@ def test_missing_copies_are_reported(tmp_path):
 def test_unreadable_video_is_reported(tmp_path):
     with pytest.raises(ValueError, match="can be read"):
         spread_frames(tmp_path / "none.mp4")
+
+
+def test_the_empty_scene_has_the_colours_of_the_frames(tmp_path):
+    """Both must be read as RGB, or everything coloured would seem to move."""
+    frames = np.zeros((70, 64, 64, 3), np.uint8)
+    frames[...] = (200, 30, 90)  # blue, green, red
+    video = write_film(tmp_path / "v.mp4", frames)
+    seen = spread_frames(video)
+    np.testing.assert_allclose(seen[0].mean((0, 1)), (90, 30, 200), atol=4)
+    first = next(iter(open_video(video)))
+    assert EmptyScene(seen).difference(first).max() <= 3
+
+
+def test_the_scale_of_the_scene_channel():
+    """Released models learned this scale."""
+    image = np.zeros((8, 8, 4), np.uint8)
+    image[..., 3] = 51
+
+    def same(image, mask):
+        return {"image": image, "mask": mask}
+
+    shown = SceneTransform(same)(image=image)["image"]
+    np.testing.assert_allclose(shown[..., 3], 4 * np.sqrt(0.2), rtol=1e-6)
+
+
+def test_scene_frames_are_spread_over_the_whole_video(tracked):
+    frames = spread_frames(tracked[0], 5)
+    assert frames.mean(axis=(1, 2, 3)) == pytest.approx([0, 59, 119, 179, 239], abs=2)

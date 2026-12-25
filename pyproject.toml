@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "deeplabcut[modelzoo]==3.0.3",
+    "numpy>=2",
     "pandas>=2.2,<3",
     "pillow>=13.0.0",
     "pyarrow>=26.0.1",
@@ -24,17 +24,33 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mypy>=2.5.0",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+dlc = ["deeplabcut[modelzoo]==3.0.3"]
+sleap = ["sleap-io==0.9.6", "sleap-nn[backbones]==0.3.5"]
+
+[tool.uv]
+default-groups = ["dev", "dlc"]
+# One tool to an environment: each installs its own build of OpenCV over the other's.
+conflicts = [[{ group = "dlc" }, { group = "sleap" }]]
 
 [tool.ruff]
 line-length = 88
 extend-exclude = ["exploration", "records"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "NPY"]
+select = ["E", "F", "I", "UP", "B", "FBT", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+"private/make_public.py" = ["E501"]  # sentences to replace
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "private"]
 markers = ["slow: needs DeepLabCut or the built real dataset"]
+
+[tool.mypy]
+files = ["src"]
+ignore_missing_imports = true
+check_untyped_defs = true

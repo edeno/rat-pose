@@ -13,10 +13,24 @@ TAIL_ROOM = 0.9  # the same around the body alone; holds 99% of labelled tail ti
 BEYOND_BODY = frozenset({"tailMid", "tailTip"})
 HEAD_ONLY_SIDE = 2.2  # box side in body lengths when only the head is labelled
 TYPICAL_LENGTH = 0.13  # body length over image long side, for unmeasured rigs
-MEASURED_BY_EYE = {("toby", "hexmaze"): 135.0}  # 20 frames; no tail base labels
+MEASURED_BY_EYE: dict[
+    tuple[str, str | None], float
+] = {  # rats without tail base labels
+    ("toby", "hexmaze"): 135.0,  # 20 frames
+    ("lewis", "spoke-maze"): 98.0,  # 90th percentile of a model's tracks
+    ("chip", "fan-maze"): 88.0,  # lewis's, by the size of the same ring of lights
+}
 
 # (animal, environment, image width, image height) -> pixels
 BodyLengths = dict[tuple[str, str | None, int, int], float]
+
+
+def leds_to_tail(placed: pd.DataFrame) -> pd.Series:
+    """Pixels from LED midpoint to tail base, by image id, where a frame has both."""
+    leds = placed[placed.keypoint.isin(LEDS)].groupby("image_id")[["x", "y"]].mean()
+    tail = placed[placed.keypoint == "tailBase"].set_index("image_id")[["x", "y"]]
+    offset = (leds - tail).dropna()
+    return np.hypot(offset.x, offset.y).rename("length")
 
 
 def body_lengths(images: pd.DataFrame, points: pd.DataFrame) -> BodyLengths:
@@ -31,11 +45,7 @@ def body_lengths(images: pd.DataFrame, points: pd.DataFrame) -> BodyLengths:
     dict
         Groups without both points in any frame are absent.
     """
-    placed = points[points.state == "placed"]
-    leds = placed[placed.keypoint.isin(LEDS)].groupby("image_id")[["x", "y"]].mean()
-    tail = placed[placed.keypoint == "tailBase"].set_index("image_id")[["x", "y"]]
-    offset = (leds - tail).dropna()
-    length = np.hypot(offset.x, offset.y).rename("length")
+    length = leds_to_tail(points[points.state == "placed"])
     table = images.join(length, on="image_id").dropna(subset="length")
     keys = ["animal", "environment", "width", "height"]
     stretched = table.groupby(keys, dropna=False).length.quantile(0.9)
@@ -100,28 +110,71 @@ def make_box(
     return np.round([*low, *(high - low)], 2).tolist()
 
 
+def _rat_box(
+    xy: np.ndarray,
+    names: list[str],
+    size: tuple[int, int],
+    length: float,
+    *,
+    tail_room: bool,
+) -> tuple[list[float], bool]:
+    """Box around the placed points of one frame, and whether they are all on the head.
+
+    ``xy``, shape (n_points, 2), are the places of ``names``. For ``tail_room`` see
+    ``to_coco``; tail points then count only where there are no others.
+    """
+    if tail_room:
+        body = [i for i, name in enumerate(names) if name not in BEYOND_BODY]
+        if body:
+            xy, names = xy[body], [names[i] for i in body]
+    head_only = set(names) <= HEAD
+    margin = TAIL_ROOM if tail_room else BOX_MARGIN
+    return make_box(xy, size, length, head_only=head_only, margin=margin), head_only
+
+
+def _fill(flat: np.ndarray, extra: pd.DataFrame, box: list[float]) -> None:
+    """Place the points of ``extra`` that lie in the box and that nobody labelled.
+
+    ``flat``, shape (n_keypoints, 3), has x, y and visibility, and is changed in place.
+    """
+    spot = extra[["x", "y"]].to_numpy()
+    inside = ((spot >= box[:2]) & (spot <= np.add(box[:2], box[2:]))).all(1)
+    at = extra.keypoint.map(KEYPOINTS.index).to_numpy()
+    free = inside & (flat[at, 2] == -1)
+    flat[at[free], :2], flat[at[free], 2] = spot[free], 2
+
+
 def to_coco(
     images: pd.DataFrame,
     points: pd.DataFrame,
     lengths: BodyLengths,
     *,
     tail_room: bool = False,
+    filled: pd.DataFrame | None = None,
+    untaught: pd.DataFrame | None = None,
 ) -> dict:
     """Build a COCO dictionary for images that have at least one placed point.
 
     Visibility is 2 for placed points and 0 for hidden ones, which teaches the model
     the point is not there. It is -1 for points nobody labelled, which DeepLabCut
-    ignores.
+    ignores. ``filled`` (image_id, keypoint, x, y) gives such points a place that a
+    model found, see ``rat_pose.training_data.replay_points``: they are taught like
+    placed ones where they lie inside the box, and never move the box.
+    ``untaught`` (image_id, keypoint) names labels that are not to be trained, see
+    ``rat_pose.training_data.standard_points``: they still place the box and keep the
+    frame, and are then marked as unlabelled.
 
     Boxes are drawn around all placed points, so they hold the tail only where somebody
     labelled it. With ``tail_room`` they are drawn around the body alone, with enough
     room on every side for the tail, so that they do not depend on tail labels.
     """
-    margin = TAIL_ROOM if tail_room else BOX_MARGIN
     column = points.keypoint.map({k: i for i, k in enumerate(KEYPOINTS)}).to_numpy()
     xy = points[["x", "y"]].to_numpy()
     placed, hidden = ((points.state == s).to_numpy() for s in ("placed", "hidden"))
     rows_of = points.groupby("image_id").indices
+    filled_of = {} if filled is None else dict(tuple(filled.groupby("image_id")))
+    untaught_of = {} if untaught is None else untaught.groupby("image_id").keypoint
+    untaught_of = {i: [KEYPOINTS.index(k) for k in names] for i, names in untaught_of}
     coco_images, annotations = [], []
     for number, image in enumerate(images.itertuples(), start=1):
         rows = rows_of.get(image.image_id)
@@ -133,12 +186,11 @@ def to_coco(
         flat[column[rows], :2], flat[column[rows], 2] = xy[rows], 2
         size = (image.width, image.height)
         length = estimate_body_length(lengths, image.animal, image.environment, size)
-        boxed = rows
-        if tail_room:
-            body = [r for r in rows if KEYPOINTS[column[r]] not in BEYOND_BODY]
-            boxed = body or rows
-        head_only = {KEYPOINTS[c] for c in column[boxed]} <= HEAD
-        box = make_box(xy[boxed], size, length, head_only=head_only, margin=margin)
+        names = [KEYPOINTS[c] for c in column[rows]]
+        box, head_only = _rat_box(xy[rows], names, size, length, tail_room=tail_room)
+        if image.image_id in filled_of:
+            _fill(flat, filled_of[image.image_id], box)
+        flat[untaught_of.get(image.image_id, [])] = -1
         coco_images.append(
             {
                 "id": number,

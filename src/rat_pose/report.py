@@ -1,4 +1,7 @@
-"""Score model runs on the held-out frames. All reported numbers come through here."""
+"""Score model runs on the dataset's held-out frames.
+
+Later labelled batches are scored by ``records/scripts/rig_bodies/score_held.py``.
+"""
 
 from importlib.resources import files
 from pathlib import Path
@@ -9,9 +12,15 @@ from rat_pose.adaptation import load_adaptation_videos
 from rat_pose.build import load_corrections, read_dataset
 from rat_pose.coco import body_lengths
 from rat_pose.keypoints import LEDS, canonical_name, name_points
-from rat_pose.metrics import bootstrap, match_rate_at_wrong, rates, score
+from rat_pose.metrics import (
+    at_threshold,
+    bootstrap,
+    match_rate_at_wrong,
+    rates,
+    score,
+)
 from rat_pose.splits import TEST
-from rat_pose.train import hide_lab_blanks
+from rat_pose.training_data import hide_lab_blanks
 
 HELD_OUT = ("val", *TEST)
 MIN_POINTS = 20  # fewer say little about a keypoint
@@ -73,8 +82,8 @@ def with_checked_leds(points: pd.DataFrame, checked: pd.DataFrame) -> pd.DataFra
     older = points.image_id.isin(checked.image_id) & points.keypoint.isin(
         checked.keypoint.unique()
     )
-    clear = checked.loc[checked.state != "unclear", ["image_id", "keypoint", "x", "y"]]
-    clear = clear.assign(state=checked.state)
+    columns = ["image_id", "keypoint", "x", "y", "state"]
+    clear = checked.loc[checked.state != "unclear", columns]
     return pd.concat([points[~older], clear], ignore_index=True)
 
 
@@ -82,6 +91,7 @@ def score_run(
     run: Path,
     data: Path,
     images: pd.DataFrame | None = None,
+    *,
     hide_blanks: bool = False,
     checked_leds: bool = False,
 ) -> pd.DataFrame:
@@ -154,7 +164,7 @@ def summarize_at(
     rows = []
     for name, part in parts:
         mean = rates(part, threshold).groupby("keypoint")[["usable", "wrong"]].mean()
-        ends = bootstrap(part, threshold, draws).quantile([0.025, 0.975])
+        ends = bootstrap(part, threshold, n=draws).quantile([0.025, 0.975])
         row = {"keypoint": name, "animals": part.animal.nunique(), "points": len(part)}
         for rate in ("usable", "wrong"):
             row[rate] = mean[rate].mean()
@@ -172,10 +182,7 @@ def summarize_hard(
     confident and far off, or confident where the LED is hidden.
     """
     leds = scored[scored.keypoint.isin(LEDS)].merge(tags, on="image_id")
-    confident = leds.confidence > threshold
-    leds = leds.assign(
-        usable=leds.usable & confident, wrong=leds.wrong & confident, points=1
-    )
+    leds = at_threshold(leds, threshold)
     table = leds.groupby("tag").agg(
         frames=("image_id", "nunique"),
         points=("points", "sum"),

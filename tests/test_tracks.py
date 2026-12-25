@@ -8,6 +8,7 @@ from rat_pose.keypoints import KEYPOINTS
 from rat_pose.tracks import (
     body_length,
     clean,
+    confirmed,
     drop_short_excursions,
     fill_gaps,
     stretches,
@@ -63,6 +64,33 @@ def test_short_piece_between_gaps_is_kept():
     xy = line(30)
     xy[10:12] = xy[14:16] = NAN
     np.testing.assert_array_equal(drop_short_excursions(xy, 50, 15), xy)
+
+
+@pytest.mark.parametrize("unsure", [0, 1, 4])
+def test_a_jump_is_left_out_also_beside_unsure_frames(unsure):
+    xy = np.full((100, 2), 200.0)
+    xy[40:45] = 600
+    xy[40 - unsure : 40] = xy[45 : 45 + unsure] = np.nan
+    out = drop_short_excursions(xy, jump=50, longest=15)
+    assert np.isnan(out[40 - unsure : 45 + unsure]).all()
+    assert (out[: 40 - unsure] == 200).all() and (out[45 + unsure :] == 200).all()
+
+
+def test_a_rat_that_moved_while_it_was_not_seen_is_kept():
+    xy = np.full((100, 2), 200.0)
+    xy[40:45, 0] = 200 + 45 * 5  # 5 frames unseen, at 45 pixels a frame
+    xy[36:40] = xy[45:49] = np.nan
+    np.testing.assert_array_equal(drop_short_excursions(xy, 50, 15), xy)
+
+
+@pytest.mark.parametrize(("length", "kept"), [(15, False), (16, True)])
+def test_a_piece_that_lasts_is_no_jump(length, kept):
+    """It may start with a jump, or end with one, at the start of a video."""
+    xy = np.full((100, 2), 200.0)
+    xy[:length] = 600
+    for track in (xy, xy[::-1]):
+        out = drop_short_excursions(track, jump=50, longest=15)
+        assert np.isfinite(out).all() == kept
 
 
 def test_gaps_are_filled_up_to_the_limit():
@@ -134,6 +162,9 @@ def test_body_length_needs_enough_frames():
     wide = video().pivot(index="image_id", columns="keypoint", values=["x", "y"])
     wide = wide.reindex(columns=pd.MultiIndex.from_product([["x", "y"], KEYPOINTS]))
     assert body_length(wide["x"], wide["y"], (1000, 600)) == pytest.approx(100)
+    curled = wide.copy()
+    curled.loc[: len(wide) * 0.7, "x"] = curled["x", "tailBase"].iloc[0]  # most frames
+    assert body_length(curled["x"], curled["y"], (1000, 600)) == pytest.approx(100)
     few = wide[:50]
     assert body_length(few["x"], few["y"], (1000, 600)) == pytest.approx(130)
 
@@ -150,12 +181,28 @@ def test_dlc_layout(tmp_path):
     assert read["model-1", "nose", "x"].isna().all() and len(read) == 5
 
 
+def test_every_saved_column_is_the_point_it_names():
+    rows = [
+        (f, k, 100.0 * i + f, 100.0 * i + 50 + f, 0.5 + i / 100)
+        for f in range(3)
+        for i, k in enumerate(KEYPOINTS)
+    ]
+    columns = ["image_id", "keypoint", "x", "y", "confidence"]
+    wide = to_dlc(pd.DataFrame(rows, columns=columns), "m")["m"]
+    names = wide.columns.get_level_values("bodyparts").unique()
+    assert {"greenLED", "redLED_C", "earL", "hindJointR"} <= set(names)
+    for name in names:
+        i = KEYPOINTS.index(name)
+        assert wide[name].loc[2].tolist() == [100 * i + 2, 100 * i + 52, 0.5 + i / 100]
+
+
 def test_saved_points_have_names_that_spyglass_knows():
     """All but the hips, for which its list has no name."""
     file = Path(__file__).with_name("spyglass_bodyparts.txt")
     known = {k for k in file.read_text().splitlines() if not k.startswith("#")}
     saved = set(to_dlc(video(5), "model-1").columns.get_level_values("bodyparts"))
     assert saved - known == {"hindJointL", "hindJointR"}
+    assert not saved & {"head", "back", "hoodBase"}  # retired from the standard set
 
 
 @pytest.mark.parametrize("bend", [0.3, 1.5, 3.0, -2.0])
@@ -239,3 +286,20 @@ def test_gaps_are_judged_in_seconds(fps, filled):
     tracks = clean(table, (1000, 600), fps=fps)[0]
     gap = (tracks.keypoint == "greenLED") & tracks.image_id.between(50, 57)
     assert tracks.x[gap].notna().all() == filled
+
+
+def test_a_frame_is_confirmed_by_a_sure_led_about_a_body_from_the_tail_base():
+    wide = video(100).pivot(
+        index="image_id", columns="keypoint", values=["x", "y", "confidence"]
+    )
+    x, y, c = wide["x"].copy(), wide["y"].copy(), wide["confidence"].copy()
+    c.loc[0, "greenLED"] = 0.6  # the other LED is enough
+    c.loc[1, ["greenLED", "redLED_C"]] = 0.6
+    c.loc[2, "tailBase"] = 0.3
+    x.loc[3, "tailBase"] += 90  # the tail base beside the LEDs: not a body
+    x.loc[4, "tailBase"] -= 100  # twice a body away: one of the two is not the rat
+    x.loc[5, "redLED_C"], c.loc[5, "redLED_C"] = NAN, 0.0  # a rat with one LED
+    found = confirmed(x, y, c)
+    assert found[[0, 5]].all() and not found[[1, 2, 3, 4]].any()
+    assert found[6:].all()
+    assert not confirmed(x, y, c * 0.5).any()

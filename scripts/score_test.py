@@ -21,12 +21,11 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-import yaml
 
 from rat_pose.adaptation import load_adaptation_videos
 from rat_pose.build import read_dataset
 from rat_pose.metrics import match_rate_at_wrong, right_animal_rate
-from rat_pose.predict import run_shared
+from rat_pose.predict import model_images, run_shared
 from rat_pose.report import (
     common_points,
     load_hard_frames,
@@ -38,7 +37,7 @@ from rat_pose.report import (
 )
 from rat_pose.splits import TEST
 from rat_pose.tracks import SURE
-from rat_pose.train import saved_version, uses_scene
+from rat_pose.train import saved_version
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -61,11 +60,7 @@ if __name__ == "__main__":
     file = folder / "predictions.parquet"
     if not file.exists():
         config = run / "pose/train/pytorch_config.yaml"
-        shown = held
-        if uses_scene(yaml.safe_load(config.read_text())):
-            from rat_pose.scene import scene_images
-
-            shown = scene_images(held, args.data)
+        shown = model_images(held, config, args.data)
         folder.mkdir(parents=True, exist_ok=True)
         run_shared(
             shown,

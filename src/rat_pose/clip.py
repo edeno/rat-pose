@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 
 SIDE = 720  # height of the film, and width of each of its two views
-# The points that people judge and correct: those labelled often, without the two that
-# saved tracks leave out. Colours are blue, green, red.
+# The points that people judge and correct: those labelled often, without the retired
+# ones, which saved tracks leave out. Colours are blue, green, red.
 COLORS = {
     "greenLED": (0, 255, 0),
     "redLED_C": (0, 0, 255),
@@ -66,6 +66,7 @@ def write_clip(
     video: Path,
     tracks: pd.DataFrame,
     moments: dict[str, int],
+    *,
     length: int,
     fps: float,
     body: float,
@@ -88,6 +89,7 @@ def write_clip(
     shown = tracks[tracks.keypoint.isin(COLORS)].dropna(subset=["x", "y"])
     half = round(1.5 * body)
     with subprocess.Popen(command, stdin=subprocess.PIPE) as writer:
+        assert writer.stdin is not None  # as it is a PIPE
         # in order and without jumping, which is not exact in every video
         for title, first in sorted(moments.items(), key=lambda item: item[1]):
             piece = shown[shown.image_id.between(first, first + length - 1)]
