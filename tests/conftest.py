@@ -74,6 +74,16 @@ def write_film(path: Path, frames: np.ndarray) -> Path:
     return path
 
 
+def save_raw(video: Path, path: Path) -> None:
+    """Save the pictures of a video as a raw ``.h264`` recording.
+
+    The conversion is named because ffmpeg guesses from the first bytes whether it is
+    needed, and is wrong for some lengths of the first picture.
+    """
+    command = f"ffmpeg -v error -i {video} -c copy -bsf:v h264_mp4toannexb {path}"
+    subprocess.run(command.split(), check=True)
+
+
 def write_image(path: Path, seed: int, size=(200, 160)) -> None:
     rng = np.random.default_rng(seed)
     pixels = rng.integers(0, 255, (size[1], size[0], 3), dtype=np.uint8)

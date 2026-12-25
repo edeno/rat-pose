@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
-from conftest import ONE_CSV, save_shared, save_tracks
+from conftest import ONE_CSV, save_raw, save_shared, save_tracks
 
 from rat_pose import labelling, teaching
 from rat_pose.keypoints import KEYPOINTS
@@ -25,8 +25,7 @@ def test_labelled_frames_get_the_empty_scene_of_their_recording(
     video, size, _, summary = tracked
     raw = tmp_path / "raw" / f"{video.stem}.h264"  # cannot be rewound
     raw.parent.mkdir()
-    command = f"ffmpeg -v error -i {video} -c copy {raw}"
-    subprocess.run(command.split(), check=True)
+    save_raw(video, raw)
     labelling.pick_frames([summary], tmp_path / "p", 2)
     images, _ = labelling.read_labels([tmp_path / "p"], "ratX", checked=True)
     settings = tmp_path / "p/config.yaml"

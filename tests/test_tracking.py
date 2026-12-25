@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import save_raw
 
 from rat_pose import predict, tracking
 
@@ -19,9 +20,7 @@ def test_track_writes_every_file_for_a_raw_recording(
 ):
     raw = tmp_path / "20300101_ratX_02_r1.h264"
     (video,) = tmp_path.glob("*_r1.mp4")
-    subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(video), "-c", "copy", str(raw)], check=True
-    )
+    save_raw(video, raw)
     with pytest.raises(ValueError, match="--fps"):
         tracking.track(model, raw, tmp_path / "results", "cpu")
     monkeypatch.chdir(tmp_path)
