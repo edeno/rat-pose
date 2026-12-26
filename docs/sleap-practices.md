@@ -253,6 +253,32 @@ the released finder, which trained on them.
 - **DeepLabCut stays ahead everywhere measured**, including new rigs once its finder has more variation
   (81.3% against 66%).
 
+### Runs of 2026-12-25: six points, all labelled, trained longer
+
+1,053 training frames with all six points placed or judged hidden, scored on the 13 unseen rats of the final
+test (scored before, so this ranks models). Every run varies light and size (0.6 to 1.4) and has no empty
+frames. "Longer" is 1,000 steps an epoch instead of 264, with patience 10; "pretrained" is ConvNeXtV2 nano.
+Commands: `records/scripts/sleap/full_runs.sh`, `long_runs.txt`, `pair_runs.sh`, `full_score.py`.
+
+| Model | Seeds | Lights (of 413) | Hips + tail base (of 523) | Tail tip (of 143) |
+| --- | --- | --- | --- | --- |
+| Whole-frame | 2 | 397, 400 | 71, 77 | 0, 1 |
+| Whole-frame, longer | 1 | 408 | 283 | 67 |
+| Whole-frame, longer, pretrained | 2 | 407, 409 | 357, 360 | 103, 103 |
+| The same, with 82 frames where it fails | 2 | 399, 405 | 298, 358 | 62, 101 |
+| Centre + crop on the body, longer, pretrained | 2 | 406, 409 | 397, 355 | 105, 90 |
+| DeepLabCut, whole-frame (`next_whole_vary`) | 2 | 406, 407 | 421, 420 | 108, 111 |
+
+- **Train long enough before judging anything.** The first runs stopped with a third of the hips wrong on their
+  own training frames. Longer training brought most of the gain, the pretrained start the next part.
+- **On the lights SLEAP equals DeepLabCut.** On hips and tail base it stays behind.
+- **Centre + crop is not shown to be better.** One seed led by 37 points, the other did not. The centre model
+  again differs between seeds in a rig it does not know: one finds nothing in 23 of the 24 frames of
+  the infrared rig, which no DeepLabCut model of ours knows either.
+- **One round of labelling its own failures did not help.** The 82 frames are mostly ones where the rear can
+  hardly be seen: labellers matched people's tail base in 73% and called 45% of the points hidden. One of
+  the two runs also trained badly, so this does not show that such frames do harm.
+
 ## What a second reader found
 
 An independent review on 2026-12-19 built its own list of SLEAP's advice from their documents and checked
@@ -267,7 +293,8 @@ the written advice. Confirmed against the run settings:
 - **No centre model, and no crop model with the default target, trained with the longer patience.** The
   smallest improvement that counts (`min_delta`) is 1e-6 in the generated settings against 1e-8 in the
   trainer's own default.
-- **No round of labelling SLEAP's own failures,** which is the centre of their method.
+- **No round of labelling SLEAP's own failures,** which is the centre of their method. (One was
+  done on 2026-12-25, see above.)
 
 Reported by the reviewer and not checked by us: their overall score (OKS) at default settings puts a 2
 pixel error on three points below 0.5 in 28% of validation frames, so it should not be read for this

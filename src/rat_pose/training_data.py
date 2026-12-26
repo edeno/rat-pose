@@ -16,6 +16,7 @@ from rat_pose.keypoints import (
 from rat_pose.splits import TEST
 
 MAX_REPEATS = 3
+MAX_RIG_REPEATS = 4  # a rig of a few frames would otherwise be shown a hundred times
 SEVERAL_RATS = {"20211128_ch65_1"}  # videos with rats that nobody labelled
 REAR = frozenset(  # the back end of the body
     {
@@ -181,6 +182,22 @@ def balance(
     for entry in entries_of(coco):
         name = entry[0]["file_name"]
         shown += [entry] * (repeats[animals[name]] * more.get(name, 1))
+    return with_entries(coco, shown)
+
+
+def balance_rigs(coco: dict, rigs: dict[str, str | None]) -> dict:
+    """Repeat the images of rigs that have a small share of the entries.
+
+    Each rig is brought towards an equal share, at most ``MAX_RIG_REPEATS`` times. No
+    image is dropped, so a large rig keeps more than its share. Images whose rig is not
+    known, None in ``rigs`` (by file name), stay as they are.
+    """
+    entries = entries_of(coco)
+    of_entry = pd.Series([rigs[image["file_name"]] for image, _ in entries])
+    count = of_entry.value_counts()  # without the unknown ones
+    repeats = (count.mean() / count).round().clip(1, MAX_RIG_REPEATS).astype(int)
+    times = of_entry.map(repeats).fillna(1).astype(int)
+    shown = [entry for entry, n in zip(entries, times, strict=True) for _ in range(n)]
     return with_entries(coco, shown)
 
 

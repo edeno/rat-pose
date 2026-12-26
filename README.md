@@ -1,10 +1,16 @@
 # rat-pose
 
-One DeepLabCut model for the lab's implanted rats, built from labels people have already
-made. The current model, `shared-2`, is described in its [model card](docs/model-card.md): in nine rats
-it had never seen it placed 98% of the head lights right without any labelling. Where a model fails, 10 to 50
-labelled frames of the rat or rig have repaired it so far. [docs/quick-guide.md](docs/quick-guide.md) is one page on using it. [docs/notes.md](docs/notes.md) says how it was made and what we learned, and
-[docs/baselines.md](docs/baselines.md) has the scores it had to beat. The weights are not in this repo.
+One DeepLabCut model for the lab's implanted rats, built from labels people have already made.
+
+- **The model to use is `next_whole_vary`**, saved as an ordinary DeepLabCut project that runs in DeepLabCut
+  and Spyglass without this package: [docs/deeplabcut-project.md](docs/deeplabcut-project.md). In six rats
+  that were kept aside until the end it placed 278 of 285 head lights right without any labelling.
+- `shared-2` is an experiment that needs this package to run: a rat finder, a pose model and a picture of the
+  empty scene. Its [model card](docs/model-card.md) and [one-page guide](docs/quick-guide.md) describe it. Where it
+  failed, 10 to 50 labelled frames of the rat or rig have repaired it so far.
+
+[docs/notes.md](docs/notes.md) says how the models were made and what we learned, and
+[docs/baselines.md](docs/baselines.md) has the scores they had to beat. The weights are not in this repo.
 
 ## Setup
 
@@ -27,7 +33,8 @@ uv run --no-group dlc --group sleap pytest   # the DeepLabCut tests are skipped 
 
 ## Track your own videos
 
-[docs/using-the-model.md](docs/using-the-model.md) explains how to track a video, and how to adapt the
+[docs/deeplabcut-project.md](docs/deeplabcut-project.md) is about the model as a plain DeepLabCut project, and
+its use in Spyglass. [docs/using-the-model.md](docs/using-the-model.md) explains how to track a video, and how to adapt the
 model to a new rat with a few labelled frames.
 
 ## Build the dataset

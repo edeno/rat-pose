@@ -43,6 +43,7 @@ from rat_pose.train import (
 from rat_pose.training_data import (
     add_labels,
     balance,
+    balance_rigs,
     finder_images,
     hide_lab_blanks,
     replay_points,
@@ -113,6 +114,11 @@ if __name__ == "__main__":
         type=int,
         default=1,
         help="show the frames we labelled ourselves this many times as often",
+    )
+    parser.add_argument(
+        "--balance-rigs",
+        action="store_true",
+        help="show rigs with a small share of the entries more often, see balance_rigs",
     )
     parser.add_argument(
         "--without-added",
@@ -234,6 +240,9 @@ if __name__ == "__main__":
     ours = (chosen.project_count == 0) | chosen.image_id.isin(gained)
     more = dict.fromkeys(chosen.path[ours], args.repeat_added)
     coco = balance(coco, animals, more)
+    if args.balance_rigs:
+        rig = chosen.environment.astype(object).where(chosen.environment.notna(), None)
+        coco = balance_rigs(coco, dict(zip(chosen.path, rig, strict=True)))
 
     folder = (args.runs / args.run / args.part).resolve()
     write_annotations(folder, coco)

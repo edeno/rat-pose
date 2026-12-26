@@ -187,7 +187,7 @@ Before a release:
 - [ ] Ask for the hips to be added to Position V2's list of body parts. A person in the lab decides when.
 - [ ] Decide where the weights live, and whether SuperAnimal's non-commercial licence is acceptable.
 - [x] Try the whole path on a new rat with 0, 10 and 50 labelled frames.
-- [x] Update the public copy (`private/make_public.py`): done 2026-12-18 with `shared-1`.
+- [x] Update the public copy (`private/make_public.py`): done 2026-12-18 with `shared-1`, 2026-12-25 with `shared-2`.
 - [x] Update the labelling guide people read online: done 2026-12-24, same text as [labelling-guide.md](labelling-guide.md).
 
 From the independent review of 2026-12-19 against DeepLabCut's advice (the full list is in the log):
@@ -749,6 +749,27 @@ and `whole_frame_by_rig.py`; the test rats and rigs after the fact):
 - DeepLabCut pads an image to a multiple of 32 pixels at a random place, also when it predicts, so a whole-image
   model gives other points each time and shakes from frame to frame in a video (tail base 2.8 pixels, 1.0 with
   a fixed place). `predict.open_whole` fixes the place. The table above was made before that.
+
+### More body labels, and balancing by rig
+
+Six whole-image models on the 13 test rats, padding fixed, two seeds each (12-26):
+
+| Trained with | Lights of 413 | Sure lights in a wrong place | Hips + tail base of 523 | Tail tip of 143 |
+|---|---|---|---|---|
+| before (`next_whole_vary`) | 408, 405 | 1, 4 | 419, 417 | 111, 113 |
+| 500 more frames with body labels (`full_whole_vary`) | 400, 400 | 7, 7 | 427, 419 | 112, 117 |
+| those, and rigs balanced (`rigs_whole_vary`) | 399, 405 | 3, 3 | 432, 428 | 116, 112 |
+
+- A few body points gained for a few lights lost. The lights matter most, so `next_whole_vary` stays. Balancing
+  is not shown to help: its worse seed beats the better one without it by one body point.
+- **A light found in more frames is not a better light.** One seed was sure of the green light in 89% of a
+  recording against 79 to 82% for the others; the extra frames had the light hidden, and it was put beside the
+  red one. Another found most in a second recording because it took a lamp for the light in 2% of frames. Count
+  steps, points on known lamps, and the two lights closer than half their usual distance.
+- In 72 points looked at that a model was sure of and both labellers called hidden, about 1 in 8 hips and tail
+  bases were plainly wrong and at least 10 of 24 tail tips: under a bar, on a wire's end, outside the picture.
+- Training against test error: the lights and tail base are right as often on new rats, the hips 97 to 99% on
+  training frames and 88 to 93% on new rats.
 
 ## The released weights
 

@@ -5,6 +5,7 @@ import pytest
 from rat_pose.training_data import (
     add_labels,
     balance,
+    balance_rigs,
     finder_images,
     hide_led_blanks,
     replay_points,
@@ -74,6 +75,18 @@ def test_rats_with_many_images_lose_none():
     coco = balance(coco_of(animals), by_file)
     entries = [by_file[i["file_name"]] for i in coco["images"]]
     assert entries.count("many") == 30
+
+
+def test_rigs_with_a_small_share_are_shown_more_often():
+    rigs = ["a"] * 60 + ["b"] * 30 + ["c"] * 10 + ["d"] * 2 + [None] * 3
+    coco = coco_of(["r"] * len(rigs))
+    shown = balance_rigs(coco, {f"{i}.png": rig for i, rig in enumerate(rigs, 1)})
+    names = [int(image["file_name"].removesuffix(".png")) for image in shown["images"]]
+    count = pd.Series([rigs[n - 1] or "none" for n in names]).value_counts()
+    # an equal share is 25.5 of 102 frames; "d" would need 13 times and gets four, and
+    # frames whose rig is not known stay as they are
+    assert count.to_dict() == {"a": 60, "b": 30, "c": 30, "d": 8, "none": 3}
+    assert set(names) == set(range(1, len(rigs) + 1))
 
 
 def test_our_own_frames_can_be_shown_more_often():
